@@ -138,6 +138,7 @@
   // Keep the section hidden until at least one valid video is configured.
   const reviewsSection = document.getElementById("student-reviews");
   const reviewsGrid = document.getElementById("student-review-grid");
+  const reviewsEmpty = document.getElementById("testimonials-empty");
   const reviews = Array.isArray(window.TEETOP_STUDENT_REVIEWS) ? window.TEETOP_STUDENT_REVIEWS : [];
 
   const safeHttpUrl = (value) => {
@@ -224,7 +225,11 @@
       card.append(media, info);
       reviewsGrid.appendChild(card);
     });
-    if (reviewsGrid.children.length > 0) reviewsSection.hidden = false;
+    if (reviewsGrid.children.length > 0) {
+      reviewsSection.hidden = false;
+      reviewsSection.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-visible"));
+      if (reviewsEmpty) reviewsEmpty.hidden = true;
+    }
   }
 
   const year = document.getElementById('year');

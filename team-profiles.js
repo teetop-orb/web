@@ -23,11 +23,11 @@ window.TEETOP_TEAM_PROFILES = {
     { name: "Ayanfe Olaoluwa Moses", position: "Board Advisor", bio: "Hello", imageUrl: "https://teetop-orb.github.io/web/assets/Ayanfe%20Olaoluwa%20Moses.png" }
   ],
   administrator: [
-    { name: "", position: "Administrator", bio: "", imageUrl: "" }
+    { name: "Elizabeth Owoeye", position: "Administrator", bio: "", imageUrl: "https://teetop-orb.github.io/web/assets/Elizabeth%20Owoeye.png" }
   ],
   executive: [
-    { name: "", position: "Executive Council", bio: "", imageUrl: "" },
-    { name: "", position: "Executive Council", bio: "", imageUrl: "" }
+    { name: "Kolapo Owoeye Owoeye", position: "Executive Council", bio: "", imageUrl: "https://teetop-orb.github.io/web/assets/Kolapo%20Owoeye.jpg" },
+    { name: "Elizabeth Owoeye", position: "Executive Council", bio: "", imageUrl: "https://teetop-orb.github.io/web/assets/Elizabeth%20Owoeye.png" }
   ],
   staff: [
     // Add staff profiles below. Duplicate this object for each new person:

@@ -314,6 +314,34 @@
     }
   }
 
-  const year = document.getElementById('year');
+
+  const copyPaymentButton = document.querySelector('[data-copy-payment]');
+  if (copyPaymentButton) {
+    copyPaymentButton.addEventListener('click', async () => {
+      const paymentText = 'Account Name: Teetop Orb\\nAccount Number: 9061195469\\nBank: Moniepoint';
+      const feedback = document.querySelector('[data-copy-feedback]');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(paymentText);
+        } else {
+          const helper = document.createElement('textarea');
+          helper.value = paymentText;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          const copied = document.execCommand('copy');
+          helper.remove();
+          if (!copied) throw new Error('Clipboard unavailable');
+        }
+        if (feedback) feedback.textContent = 'Payment details copied.';
+        copyPaymentButton.textContent = 'Copied ✓';
+      } catch (_) {
+        if (feedback) feedback.textContent = 'Please copy the account details manually.';
+      }
+    });
+  }
+\n  const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

@@ -318,7 +318,7 @@
   const copyPaymentButton = document.querySelector('[data-copy-payment]');
   if (copyPaymentButton) {
     copyPaymentButton.addEventListener('click', async () => {
-      const paymentText = 'Account Name: Teetop Orb\\nAccount Number: 9061195469\\nBank: Moniepoint';
+      const paymentText = 'Account Name: Teetop Orb\nAccount Number: 9061195469\nBank: Moniepoint';
       const feedback = document.querySelector('[data-copy-feedback]');
       try {
         if (navigator.clipboard && window.isSecureContext) {

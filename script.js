@@ -19,12 +19,12 @@
     if (!validImageUrl(remoteUrl)) return;
     img.addEventListener('load', () => {
       img.classList.add('image-loaded');
-      const shell = img.closest('.image-shell');
+      const shell = img.closest('.image-shell') || img.closest('.portfolio-item');
       if (shell) shell.classList.add('has-image');
     }, { once: true });
     img.addEventListener('error', () => {
       img.classList.remove('image-loaded');
-      const shell = img.closest('.image-shell');
+      const shell = img.closest('.image-shell') || img.closest('.portfolio-item');
       if (shell) shell.classList.remove('has-image');
       const fallback = img.dataset.fallbackSrc;
       if (fallback && img.getAttribute('src') !== fallback) img.src = fallback;

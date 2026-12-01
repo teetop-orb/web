@@ -624,3 +624,11 @@
 .portfolio-item:not(.has-image){background:linear-gradient(135deg,#e7effa,#fff0e2)}
 .portfolio-item:not(.has-image)>div{position:relative}
 .portfolio-item:not(.has-image)>div:before{content:"PROJECT IMAGE SLOT";display:inline-block;margin-bottom:8px;color:#8b9bb0;font-size:.58rem;font-weight:800;letter-spacing:.14em}
+
+
+/* HERO CONTENT ALIGNMENT — keep desktop copy inside the site grid */
+.hero-section .hero-content{
+  width:min(var(--container),calc(100% - 48px))!important;
+  max-width:var(--container)!important;
+  margin-inline:auto!important;
+}

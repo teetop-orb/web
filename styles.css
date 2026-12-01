@@ -632,3 +632,13 @@
   max-width:var(--container)!important;
   margin-inline:auto!important;
 }
+
+
+/* Keep the hero copy comfortably inset on narrow screens too. */
+@media(max-width:760px){
+  .hero-section .hero-content{
+    width:calc(100% - 40px)!important;
+    max-width:var(--container)!important;
+    margin-inline:auto!important;
+  }
+}

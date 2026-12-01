@@ -19,7 +19,7 @@
 */
 window.TEETOP_TEAM_PROFILES = {
   advisors: [
-    { name: "", position: "Board Advisor", bio: "", imageUrl: "" },
+    { name: "Dorcas Funmi Adetona", position: "Board Advisor", bio: "", imageUrl: "http://teetop-orb.github.io/web/assets/MRS%20Dorcas%20Funmi%20Adetona.png" },
     { name: "", position: "Board Advisor", bio: "", imageUrl: "" }
   ],
   administrator: [

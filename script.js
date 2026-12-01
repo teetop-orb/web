@@ -134,6 +134,99 @@
     });
   }
 
+  // Render student video reviews from approved URLs in student-reviews.js.
+  // Keep the section hidden until at least one valid video is configured.
+  const reviewsSection = document.getElementById("student-reviews");
+  const reviewsGrid = document.getElementById("student-review-grid");
+  const reviews = Array.isArray(window.TEETOP_STUDENT_REVIEWS) ? window.TEETOP_STUDENT_REVIEWS : [];
+
+  const safeHttpUrl = (value) => {
+    if (typeof value !== "string" || !value.trim()) return "";
+    try {
+      const parsed = new URL(value.trim());
+      return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+    } catch (_) { return ""; }
+  };
+
+  const reviewVideoSource = (rawUrl) => {
+    const safeUrl = safeHttpUrl(rawUrl);
+    if (!safeUrl) return null;
+    try {
+      const url = new URL(safeUrl);
+      const host = url.hostname.replace(/^www\./, "").toLowerCase();
+      if (host === "youtu.be") {
+        const id = url.pathname.split("/").filter(Boolean)[0];
+        return id ? { type: "embed", src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0" } : null;
+      }
+      if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+        const parts = url.pathname.split("/").filter(Boolean);
+        const id = url.searchParams.get("v") || (parts[0] === "embed" || parts[0] === "shorts" ? parts[1] : "");
+        return id ? { type: "embed", src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0" } : null;
+      }
+      if (host === "vimeo.com" || host === "player.vimeo.com") {
+        const id = url.pathname.split("/").filter(Boolean).find(part => /^\d+$/.test(part));
+        return id ? { type: "embed", src: "https://player.vimeo.com/video/" + id } : null;
+      }
+      return { type: "file", src: safeUrl };
+    } catch (_) { return null; }
+  };
+
+  if (reviewsSection && reviewsGrid) {
+    reviews.forEach((review) => {
+      if (!review || typeof review !== "object") return;
+      const source = reviewVideoSource(review.videoUrl);
+      if (!source) return;
+      const card = document.createElement("article");
+      card.className = "student-review-card";
+      const media = document.createElement("div");
+      media.className = "student-review-media";
+      if (source.type === "file") {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.preload = "none";
+        video.playsInline = true;
+        video.src = source.src;
+        const poster = safeHttpUrl(review.posterUrl);
+        if (poster) video.poster = poster;
+        video.setAttribute("aria-label", "Student video review");
+        media.appendChild(video);
+      } else {
+        const frame = document.createElement("iframe");
+        frame.src = source.src;
+        frame.title = "Student video review";
+        frame.loading = "lazy";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+        media.appendChild(frame);
+      }
+      const info = document.createElement("div");
+      info.className = "student-review-info";
+      const label = document.createElement("span");
+      label.className = "student-review-label";
+      label.textContent = "Student video review";
+      info.appendChild(label);
+      const title = document.createElement("h3");
+      title.textContent = typeof review.studentName === "string" && review.studentName.trim() ? review.studentName.trim() : "A Teetop Orb learner";
+      info.appendChild(title);
+      if (typeof review.programme === "string" && review.programme.trim()) {
+        const programme = document.createElement("p");
+        programme.className = "student-review-programme";
+        programme.textContent = review.programme.trim();
+        info.appendChild(programme);
+      }
+      if (typeof review.quote === "string" && review.quote.trim()) {
+        const quote = document.createElement("p");
+        quote.className = "student-review-quote";
+        quote.textContent = review.quote.trim();
+        info.appendChild(quote);
+      }
+      card.append(media, info);
+      reviewsGrid.appendChild(card);
+    });
+    if (reviewsGrid.children.length > 0) reviewsSection.hidden = false;
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

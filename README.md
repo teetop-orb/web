@@ -55,3 +55,27 @@ python -m http.server 8000
 Open `http://localhost:8000` from this folder.
 
 No student statistics, testimonials, prices, job guarantees or accreditation claims are invented in this package.
+
+## Add student video reviews
+
+The homepage includes a student video review section. It stays hidden until at least one valid video URL is added, so visitors never see empty review cards.
+
+Open `student-reviews.js` and add one object per approved student video:
+
+```js
+window.TEETOP_STUDENT_REVIEWS = [
+  {
+    videoUrl: "https://your-video-host.com/student-review-01.mp4",
+    posterUrl: "https://your-image-host.com/student-review-01.webp",
+    studentName: "Student name (optional)",
+    programme: "Programme name (optional)",
+    quote: "Exact student words (optional)"
+  }
+];
+```
+
+Supported links include direct HTTPS MP4/WebM links, YouTube watch/share URLs and Vimeo URLs. YouTube videos use the privacy-enhanced embed domain. Unlisted YouTube videos are suitable when you do not want a video to appear in public search.
+
+For large files, use a video host such as YouTube (Unlisted), Vimeo or a video CDN rather than committing large raw video files to this GitHub repository. Add a poster image URL for a custom thumbnail on direct video files.
+
+Only publish videos, names, programmes and quotes after receiving each student’s permission. Keep names and quotes blank if you prefer anonymous reviews. Any quote must be the student’s exact approved words.

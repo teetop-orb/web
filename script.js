@@ -215,6 +215,14 @@
   renderLeaderCards('team-advisors', teamData.advisors, 'BOARD OF ADVISORS');
   renderLeaderCards('team-administrator', teamData.administrator, 'ADMINISTRATION');
   renderLeaderCards('team-executive', teamData.executive, 'EXECUTIVE COUNCIL');
+  renderLeaderCards('team-staff', teamData.staff, 'STAFF MEMBER');
+  const staffTarget = document.getElementById('team-staff');
+  if (staffTarget && staffTarget.children.length === 0) {
+    const emptyState = document.createElement('p');
+    emptyState.className = 'staff-empty-state';
+    emptyState.textContent = 'Staff profiles will be added here as the academy shares approved details.';
+    staffTarget.appendChild(emptyState);
+  }
 
   // Render student video reviews from approved URLs in student-reviews.js.
   // Keep the section hidden until at least one valid video is configured.

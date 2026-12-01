@@ -233,3 +233,63 @@
 .portfolio-item img{display:none}
 .portfolio-item.has-image img{display:block}
 .portfolio-item.has-image{overflow:hidden}
+
+/* Audit fixes: visible hero photography, continuous marquees and page utilities */
+.hero-section{position:relative;isolation:isolate;overflow:hidden;min-height:690px;background:#071d42}
+.hero-section .hero-art{position:absolute!important;inset:34px 4.5% 34px 53%!important;width:auto!important;height:auto!important;display:block!important;visibility:visible!important;z-index:0!important;opacity:1!important;border-radius:28px;overflow:hidden;background:#153b78;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.hero-section .hero-art img{display:block!important;visibility:visible!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:58% 45%;opacity:1!important}
+.hero-section .hero-art:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,29,66,.42),rgba(7,29,66,.08) 35%,rgba(7,29,66,0) 68%)}
+.hero-section:before{z-index:1;pointer-events:none;background:linear-gradient(90deg,#071d42 0%,#071d42 41%,rgba(7,29,66,.96) 48%,rgba(7,29,66,.52) 60%,rgba(7,29,66,0) 78%)}
+.hero-section .hero-content{position:relative;z-index:2}
+.hero-section .hero-copy{max-width:570px}
+.hero-section .hero-scroll-cue{z-index:3}
+.hero-section .hero-bottom-glow{z-index:1;pointer-events:none}
+.footer-top{grid-template-columns:1.25fr repeat(4,minmax(0,1fr))}
+.footer-column{min-width:0}
+.footer-column a{overflow-wrap:anywhere}
+.fee-amount{font-family:var(--font-head);font-size:1.65rem!important;font-weight:800;color:var(--navy)!important;margin:12px 0 0!important}
+.fee-note{margin:28px 0;padding:24px;border:1px solid #dbe5f1;border-radius:18px;background:#f4f7fb}
+.fee-note>strong{display:block;color:var(--navy);font-family:var(--font-head);font-size:1rem;margin-bottom:6px}
+.fee-note p{margin-bottom:12px;font-size:.88rem}
+.portal-status{padding:34px;border:1px solid #dbe5f1;border-radius:22px;background:#f4f7fb}
+.portal-status-label{display:inline-flex;padding:7px 11px;border-radius:100px;background:#fff0e3;color:#9a4b0c;font-size:.68rem;font-weight:800;letter-spacing:.1em}
+.portal-status h2{margin-top:18px}
+.portal-status p{max-width:700px}
+.footer-legal{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.footer-legal a{font-size:.78rem!important;color:#b8c7dd!important}
+.footer-legal a:hover{color:#ffb15d!important}
+.ticker-track,.skills-track,.project-track,.outcome-track{gap:0!important}
+.ticker-track>*{margin-right:30px}
+.skills-track>*{margin-right:13px}
+.project-track{padding:10px 0!important}
+.project-track>*{margin-right:18px}
+.outcome-track>*{margin-right:14px}
+.ticker-track,.skills-track,.project-track,.outcome-track{width:max-content!important;flex-wrap:nowrap}
+@media(max-width:900px){.footer-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .hero-section{min-height:805px;display:block}
+ .hero-section .hero-art{inset:auto 16px 18px!important;height:260px!important;border-radius:22px}
+ .hero-section .hero-art img{object-position:center 46%}
+ .hero-section .hero-art:after{background:linear-gradient(180deg,rgba(7,29,66,.08),rgba(7,29,66,0) 35%)}
+ .hero-section:before{background:linear-gradient(180deg,#071d42 0%,#071d42 48%,rgba(7,29,66,.72) 68%,rgba(7,29,66,.06) 100%)}
+ .hero-section .hero-content{padding-top:60px;padding-bottom:310px}
+ .hero-section .hero-copy{max-width:590px}
+ .hero-section .hero-scroll-cue{display:none}
+ .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+ .footer-brand-col{grid-column:1/-1}
+}
+@media(max-width:480px){
+ .hero-section{min-height:770px}
+ .hero-section .hero-art{height:235px!important;left:12px!important;right:12px!important;bottom:14px!important}
+ .hero-section .hero-content{padding-top:48px;padding-bottom:275px}
+ .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .footer-column h3{font-size:.85rem}
+ .footer-column a{font-size:.72rem}
+ .footer-legal{gap:10px 14px}
+ .footer-legal a{font-size:.68rem!important}
+ .fee-note{padding:18px}
+ .portal-status{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ticker-track,.skills-track,.project-track,.outcome-track{animation:none!important;transform:none!important}
+}

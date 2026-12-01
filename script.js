@@ -134,6 +134,88 @@
     });
   }
 
+
+  // Render the leadership team from the editable team-profiles.js configuration.
+  const teamData = window.TEETOP_TEAM_PROFILES || {};
+  const safeTeamImage = (value) => {
+    if (typeof value !== 'string' || !value.trim()) return '';
+    try {
+      const url = new URL(value.trim(), window.location.href);
+      return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : '';
+    } catch (_) { return ''; }
+  };
+  const renderLeaderCards = (targetId, members, groupLabel) => {
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    const list = Array.isArray(members) ? members : [];
+    list.forEach((member, index) => {
+      if (!member || typeof member !== 'object') return;
+      const card = document.createElement('article');
+      card.className = 'leader-card';
+      const imagePanel = document.createElement('div');
+      imagePanel.className = 'leader-card-portrait';
+      const imageUrl = safeTeamImage(member.imageUrl);
+      if (imageUrl) {
+        const img = document.createElement('img');
+        img.src = imageUrl;
+        img.alt = member.name ? 'Portrait of ' + member.name : groupLabel + ' portrait';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.addEventListener('error', () => {
+          img.remove();
+          imagePanel.classList.add('is-empty');
+        }, { once: true });
+        imagePanel.appendChild(img);
+      } else {
+        imagePanel.classList.add('is-empty');
+      }
+      if (!imageUrl) {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'leader-photo-placeholder';
+        const mark = document.createElement('span');
+        mark.textContent = String(index + 1).padStart(2, '0');
+        const note = document.createElement('small');
+        note.textContent = 'Portrait to be added';
+        placeholder.append(mark, note);
+        imagePanel.appendChild(placeholder);
+      }
+      const content = document.createElement('div');
+      content.className = 'leader-card-content';
+      const kicker = document.createElement('span');
+      kicker.className = 'leader-card-kicker';
+      kicker.textContent = groupLabel;
+      const name = document.createElement('h3');
+      name.textContent = (typeof member.name === 'string' && member.name.trim()) ? member.name.trim() : 'Profile coming soon';
+      const position = document.createElement('p');
+      position.className = 'leader-card-position';
+      position.textContent = (typeof member.position === 'string' && member.position.trim()) ? member.position.trim() : groupLabel;
+      content.append(kicker, name, position);
+      if (typeof member.bio === 'string' && member.bio.trim()) {
+        const bio = document.createElement('p');
+        bio.className = 'leader-card-bio';
+        bio.textContent = member.bio.trim();
+        content.appendChild(bio);
+      } else {
+        const bio = document.createElement('p');
+        bio.className = 'leader-card-bio';
+        bio.textContent = 'An approved profile introduction will be added here.';
+        content.appendChild(bio);
+        card.classList.add('is-placeholder');
+      }
+      if (!imageUrl || !member.name) {
+        const note = document.createElement('span');
+        note.className = 'leader-profile-note';
+        note.textContent = 'PROFILE DETAILS BEING PREPARED';
+        content.appendChild(note);
+      }
+      card.append(imagePanel, content);
+      target.appendChild(card);
+    });
+  };
+  renderLeaderCards('team-advisors', teamData.advisors, 'BOARD OF ADVISORS');
+  renderLeaderCards('team-administrator', teamData.administrator, 'ADMINISTRATION');
+  renderLeaderCards('team-executive', teamData.executive, 'EXECUTIVE COUNCIL');
+
   // Render student video reviews from approved URLs in student-reviews.js.
   // Keep the section hidden until at least one valid video is configured.
   const reviewsSection = document.getElementById("student-reviews");

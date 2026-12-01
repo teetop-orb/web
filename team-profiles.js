@@ -36,13 +36,13 @@ window.TEETOP_TEAM_PROFILES = {
   executive: [
     {
       name: "Kolapo Owoeye Owoeye",
-      position: "Executive Council",
+      position: "Managing Director",
       bio: "As a member of the Executive Council, Kolapo is part of the leadership that helps turn the academy's purpose into practical priorities. His role points to steady coordination, thoughtful decisions and a commitment to keeping the academy moving with intention.",
       imageUrl: "https://teetop-orb.github.io/web/assets/Kolapo%20Owoeye.jpg"
     },
     {
       name: "Elizabeth Owoeye",
-      position: "Executive Council",
+      position: "Founder/CEO",
       bio: "On the Executive Council, Elizabeth brings an operational perspective to the academy's leadership. Alongside her administrative responsibilities, her role supports continuity between the academy's plans, its day-to-day work and the experience of its learners.",
       imageUrl: "https://teetop-orb.github.io/web/assets/Elizabeth%20Owoeye.png"
     }

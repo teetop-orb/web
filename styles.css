@@ -1090,3 +1090,7 @@ a.contact-detail-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rg
 .site-footer .brand-image,
 .footer .brand-image,
 .brand-footer .brand-image{width:164px;max-height:51px}
+
+/* Reuse the official horizontal logo in the About and Contact feature cards. */
+.about-note-logo{display:block;width:136px;max-width:136px;height:auto;max-height:42px;object-fit:contain;object-position:left center}
+.contact-map-logo{display:block;width:168px;max-width:100%;height:auto;max-height:52px;margin-bottom:22px;object-fit:contain;object-position:left center}

@@ -1028,3 +1028,11 @@ a.contact-detail-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rg
   .site-header .main-nav>a{padding:12px 3px;font-size:.9rem;border-bottom:1px solid #edf1f6}
   .site-header .main-nav .nav-cta{margin-top:12px;text-align:center;border:0;padding:13px}
 }
+
+/* Keep the expanded desktop navigation balanced after adding Student Updates. */
+@media(min-width:1241px){
+  .site-header .header-inner{gap:18px}
+  .site-header .main-nav{gap:14px}
+  .site-header .main-nav>a{font-size:.79rem;white-space:nowrap}
+  .site-header .main-nav .nav-cta{padding:10px 14px}
+}

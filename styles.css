@@ -214,3 +214,22 @@
 @media(max-width:900px){.footer-top{grid-template-columns:repeat(2,1fr);gap:34px}.content-grid,.portfolio-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px;padding-bottom:36px}.footer-brand-col{grid-column:1/-1}.footer-bottom{flex-wrap:wrap;font-size:.68rem}.portfolio-callout-inner,.page-cta{align-items:flex-start;flex-direction:column}.inner-hero{padding:62px 0 72px}.content-section{padding:58px 0}.content-grid,.portfolio-grid{grid-template-columns:1fr}.portfolio-item img{height:220px}.page-cta{padding:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.section-transition{scroll-margin-top:0}.footer-column a{transition:none}}
+
+/* Hero image visibility and cleaner spacing correction */
+.hero-section{position:relative;isolation:isolate;overflow:hidden}
+.hero-section .hero-art{position:absolute!important;display:block!important;visibility:visible!important;z-index:0!important;inset:0!important;width:100%;height:100%;opacity:1!important}
+.hero-section .hero-art img{display:block!important;visibility:visible!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:62% 45%;opacity:1!important}
+.hero-section .hero-art:after{z-index:1!important}
+.hero-section:before{z-index:1}
+.hero-section .hero-content{position:relative;z-index:2}
+.section{padding-top:88px;padding-bottom:88px}
+.section-heading{margin-bottom:30px}
+.section-transition{margin-top:-18px}
+.trust-section.section-transition{margin-top:-22px}
+@media(max-width:760px){.section{padding-top:64px;padding-bottom:64px}.section-transition{margin-top:-14px}.trust-section.section-transition{margin-top:-17px}.hero-section{min-height:620px}}
+@media(max-width:480px){.section{padding-top:54px;padding-bottom:54px}.hero-section{min-height:590px}.hero-section .hero-art img{object-position:68% center}}
+
+.portfolio-item{position:relative}
+.portfolio-item img{display:none}
+.portfolio-item.has-image img{display:block}
+.portfolio-item.has-image{overflow:hidden}

@@ -1036,3 +1036,31 @@ a.contact-detail-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rg
   .site-header .main-nav>a{font-size:.79rem;white-space:nowrap}
   .site-header .main-nav .nav-cta{padding:10px 14px}
 }
+
+/* Official Teetop Orb logo assets */
+.brand-image{display:block;width:150px;max-width:170px;height:auto;max-height:48px;object-fit:contain;object-position:left center}
+.brand-footer .brand-image{width:158px;max-height:50px}
+.team-section-staff{background:#fff}
+.leader-grid-executive{grid-template-columns:repeat(2,minmax(0,1fr))}
+.leader-grid-executive .leader-card{max-width:none}
+.leader-grid-staff{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.leader-grid-staff .leader-card{display:flex;flex-direction:column;max-width:none;grid-template-columns:1fr;min-height:100%}
+.leader-grid-staff .leader-card-portrait{min-height:250px;aspect-ratio:4/3}
+.leader-grid-staff .leader-card-content{flex:1;min-height:195px}
+.staff-empty-state{grid-column:1/-1;margin:0;padding:24px 26px;border:1px dashed #cbd8e8;border-radius:18px;background:#f7f9fc;color:#6d7c91;font-size:.86rem;line-height:1.7}
+@media(max-width:900px){
+  .leader-grid-executive{grid-template-columns:1fr}
+  .leader-grid-staff{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .brand-image{width:137px;max-height:44px}
+  .brand-footer .brand-image{width:148px}
+  .leader-grid-staff{grid-template-columns:1fr}
+  .leader-grid-staff .leader-card{display:grid;grid-template-columns:minmax(120px,.75fr) minmax(0,1.25fr)}
+  .leader-grid-staff .leader-card-portrait{min-height:250px;aspect-ratio:auto}
+  .leader-grid-staff .leader-card-content{min-height:0}
+}
+@media(max-width:420px){
+  .leader-grid-staff .leader-card{grid-template-columns:1fr}
+  .leader-grid-staff .leader-card-portrait{min-height:300px;max-height:340px}
+}

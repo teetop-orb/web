@@ -79,3 +79,11 @@ Supported links include direct HTTPS MP4/WebM links, YouTube watch/share URLs an
 For large files, use a video host such as YouTube (Unlisted), Vimeo or a video CDN rather than committing large raw video files to this GitHub repository. Add a poster image URL for a custom thumbnail on direct video files.
 
 Only publish videos, names, programmes and quotes after receiving each student’s permission. Keep names and quotes blank if you prefer anonymous reviews. Any quote must be the student’s exact approved words.
+
+## Content-page redesign and student testimonials
+
+The older content pages now share a refreshed responsive visual system through `assets/style.css`. Existing programme descriptions, fees, schedules, admissions notes and application flows have been retained.
+
+A dedicated `testimonials.html` page displays approved student video reviews from the shared `student-reviews.js` configuration. The page shows a holding message until at least one valid video URL is configured.
+
+Add the Student Stories navigation/footer link when adding future pages so the testimonials page remains easy to find.

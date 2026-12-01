@@ -87,3 +87,25 @@ The older content pages now share a refreshed responsive visual system through `
 A dedicated `testimonials.html` page displays approved student video reviews from the shared `student-reviews.js` configuration. The page shows a holding message until at least one valid video URL is configured.
 
 Add the Student Stories navigation/footer link when adding future pages so the testimonials page remains easy to find.
+
+## Add team member profiles and portraits
+
+The team page has four profile slots:
+- 2 Board of Advisors
+- 1 Administrator
+- 1 Executive Council member
+
+Edit `team-profiles.js`. For each person, add their approved name, position, short biography and direct public portrait URL:
+
+```js
+{
+  name: "Full name",
+  position: "Board Advisor",
+  bio: "A short approved introduction.",
+  imageUrl: "https://your-image-host.com/person-portrait.webp"
+}
+```
+
+Use one portrait URL for each person. A direct HTTPS image URL is best; do not use a GitHub file-preview page or a cloud-drive preview. Recommended portrait shape is vertical (about 4:5), ideally 900 × 1125 pixels or larger, compressed as WebP or JPG. The page crops portraits consistently and adapts the cards for phones and desktop.
+
+The current file intentionally has blank names, biographies and image URLs. The page displays clear placeholders until the real profiles are supplied. Do not publish a person's name, portrait or biography without their approval. Add further people by adding another object to the relevant array in `team-profiles.js`.

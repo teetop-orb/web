@@ -310,3 +310,19 @@
 @media(max-width:900px){.student-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.student-review-grid{grid-template-columns:1fr;gap:16px}.student-review-info{padding:16px}}
 @media(prefers-reduced-motion:reduce){.student-review-card{transition:none}.student-review-card:hover{transform:none}}
+
+/* Dedicated testimonials page layout */
+.testimonials-page-intro{max-width:720px;margin:0 auto 34px;text-align:center}
+.testimonials-page-intro h2{font-size:clamp(2rem,4vw,3.1rem);margin-bottom:12px}
+.testimonials-page-intro p{max-width:610px;margin-inline:auto;color:var(--muted)}
+.testimonials-empty{max-width:700px;margin:26px auto 42px;padding:clamp(26px,5vw,48px);text-align:center;border:1px solid #dfe8f4;border-radius:26px;background:linear-gradient(145deg,#fff,#f2f6fb);box-shadow:0 18px 48px rgba(16,53,111,.07)}
+.testimonials-empty[hidden]{display:none!important}
+.testimonials-empty-icon{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:21px;background:#10356f;color:#fff;font-size:1.4rem;box-shadow:0 10px 24px rgba(16,53,111,.2)}
+.testimonials-empty h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:10px}
+.testimonials-empty p{max-width:490px;margin:0 auto 22px;color:var(--muted)}
+.testimonials-note{margin:34px 0;padding:19px 22px;border-left:4px solid var(--orange);border-radius:0 14px 14px 0;background:#fff8f1}
+.testimonials-note strong{display:block;color:#7d451b;margin-bottom:4px}
+.testimonials-note p{margin:0;color:#76583e;font-size:.84rem;line-height:1.6}
+.student-review-more{margin-top:24px}
+@media(max-width:900px){.main-nav{gap:14px}.header-inner{gap:18px}}
+@media(max-width:760px){.student-review-more{margin-top:18px}}

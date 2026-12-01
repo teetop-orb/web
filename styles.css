@@ -616,3 +616,11 @@
 .programme-v3-cta p{margin:0;color:#d0def1;font-size:.9rem}
 @media(max-width:900px){.programme-v3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.programmes-overview-inner{gap:30px}.programmes-hero-shape{right:-120px;opacity:.6}}
 @media(max-width:620px){.programmes-hero{padding:58px 0 64px}.programmes-hero h1{font-size:clamp(2.6rem,11vw,3.8rem)}.programmes-hero-shape{width:220px;height:220px;right:-160px}.programmes-overview{padding:42px 0}.programmes-overview-inner{grid-template-columns:1fr;gap:14px}.programmes-catalogue{padding:58px 0}.programmes-catalogue-heading{align-items:flex-start;flex-direction:column;gap:10px}.programme-v3-grid{grid-template-columns:1fr;gap:16px}.programme-v3-image{height:215px}.programme-v3-content{padding:20px}.programme-v3-content>p{min-height:0}.programme-v3-cta>.container{align-items:flex-start;flex-direction:column}.programme-v3-fee-note,.programme-v3-important{padding:18px}}
+
+/* Portfolio URL slots: show every image when its own URL has loaded. */
+.portfolio-item img{display:block!important;opacity:0!important;visibility:hidden!important;transition:opacity .25s}
+.portfolio-item.has-image img{opacity:1!important;visibility:visible!important}
+.portfolio-item:not(.has-image) img{height:0!important;min-height:0!important}
+.portfolio-item:not(.has-image){background:linear-gradient(135deg,#e7effa,#fff0e2)}
+.portfolio-item:not(.has-image)>div{position:relative}
+.portfolio-item:not(.has-image)>div:before{content:"PROJECT IMAGE SLOT";display:inline-block;margin-bottom:8px;color:#8b9bb0;font-size:.58rem;font-weight:800;letter-spacing:.14em}

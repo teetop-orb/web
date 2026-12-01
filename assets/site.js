@@ -5,8 +5,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const requested = new URLSearchParams(window.location.search).get('programme');
   const select = document.getElementById('programme-select');
   if (!requested || !select) return;
-  const match = Array.from(select.options).find(option =>
-    option.textContent.trim().toLowerCase() === requested.trim().toLowerCase()
-  );
+  const normalize = value => String(value || '').trim().toLowerCase().replace(/\\s+/g, ' ');
+  const wanted = normalize(requested);
+  const options = Array.from(select.options);
+  const match = options.find(option => normalize(option.textContent) === wanted)
+    || options.find(option => normalize(option.textContent).includes(wanted))
+    || options.find(option => wanted.includes(normalize(option.textContent)));
   if (match) select.value = match.value;
 });

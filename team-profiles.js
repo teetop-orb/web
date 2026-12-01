@@ -1,47 +1,36 @@
 /*
   TEETOP ORB — TEAM PROFILE CONTENT
   ---------------------------------
-  Add each person's approved name, position, short biography and direct image URL.
-  Use direct public image URLs (HTTPS JPG, PNG or WebP), not a webpage or cloud-drive preview.
-  Keep imageUrl empty until the person's approved portrait is ready.
-  Do not publish a person's photograph or biography without permission.
+  Add approved staff and leadership details here.
+  For every person, add an object with:
+    name: "Person's approved display name",
+    position: "Their role or position",
+    bio: "A short approved introduction",
+    imageUrl: "https://.../portrait.jpg"
 
-  There are currently:
-  - 2 Board of Advisors profile slots
-  - 1 Administrator profile slot
-  - 1 Executive Council profile slot
+  Use a direct public HTTPS image URL (JPG, PNG or WebP).
+  Leave imageUrl empty until an approved portrait is ready.
+  Do not publish anyone's photo or biography without permission.
 
-  You can add more objects to a section's array at any time.
+  The Board of Advisors has 2 profiles.
+  The Administrator has 1 profile.
+  The Executive Council has 2 profiles.
+  Add as many staff objects as needed to the staff array.
 */
 window.TEETOP_TEAM_PROFILES = {
   advisors: [
-    {
-      name: "",
-      position: "Board Advisor",
-      bio: "",
-      imageUrl: ""
-    },
-    {
-      name: "",
-      position: "Board Advisor",
-      bio: "",
-      imageUrl: ""
-    }
+    { name: "", position: "Board Advisor", bio: "", imageUrl: "" },
+    { name: "", position: "Board Advisor", bio: "", imageUrl: "" }
   ],
   administrator: [
-    {
-      name: "",
-      position: "Administrator",
-      bio: "",
-      imageUrl: ""
-    }
+    { name: "", position: "Administrator", bio: "", imageUrl: "" }
   ],
   executive: [
-    {
-      name: "",
-      position: "Executive Council",
-      bio: "",
-      imageUrl: ""
-    }
+    { name: "", position: "Executive Council", bio: "", imageUrl: "" },
+    { name: "", position: "Executive Council", bio: "", imageUrl: "" }
+  ],
+  staff: [
+    // Add staff profiles below. Duplicate this object for each new person:
+    // { name: "Full Name", position: "Staff Role", bio: "Short biography", imageUrl: "https://example.com/portrait.jpg" }
   ]
 };

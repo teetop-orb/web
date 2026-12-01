@@ -458,3 +458,104 @@
   .main-nav>a{padding:12px 3px;font-size:.9rem;border-bottom:1px solid #edf1f6}
   .main-nav .nav-cta{margin-top:12px;text-align:center;border:0;padding:13px}
 }
+
+/* =========================================================
+   HERO RESTORE — full-section background image
+   The photo fills the complete hero section on desktop and mobile.
+   All copy and buttons sit above the image; no separate image panel.
+   ========================================================= */
+.hero-section{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  isolation:isolate!important;
+  min-height:680px!important;
+  overflow:hidden!important;
+  background:#071d42!important;
+}
+.hero-section .hero-art{
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  background-image:none!important;
+}
+.hero-section .hero-art img,
+.hero-section .hero-art .hero-photo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  visibility:visible!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+  opacity:1!important;
+}
+.hero-section .hero-art:after{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  inset:0!important;
+  display:block!important;
+  background:linear-gradient(90deg,rgba(5,22,52,.95) 0%,rgba(5,22,52,.83) 34%,rgba(5,22,52,.48) 59%,rgba(5,22,52,.16) 100%),linear-gradient(0deg,rgba(5,22,52,.44),rgba(5,22,52,.04) 52%)!important;
+}
+.hero-section:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:radial-gradient(circle at 78% 44%,rgba(36,105,199,.16),transparent 35%)!important;
+}
+.hero-section .hero-content{
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  padding-top:96px!important;
+  padding-bottom:118px!important;
+}
+.hero-section .hero-copy{max-width:670px!important}
+.hero-section .hero-copy h1{max-width:680px!important}
+.hero-section .hero-scroll-cue{z-index:3!important}
+.hero-section .hero-bottom-glow{z-index:1!important;pointer-events:none!important}
+@media(max-width:760px){
+  .hero-section{
+    display:flex!important;
+    align-items:flex-start!important;
+    min-height:650px!important;
+  }
+  .hero-section .hero-art{
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    border-radius:0!important;
+  }
+  .hero-section .hero-art img,
+  .hero-section .hero-art .hero-photo{
+    object-position:62% center!important;
+  }
+  .hero-section .hero-art:after{
+    background:linear-gradient(90deg,rgba(5,22,52,.88),rgba(5,22,52,.58) 54%,rgba(5,22,52,.28)),linear-gradient(0deg,rgba(5,22,52,.55),rgba(5,22,52,.12))!important;
+  }
+  .hero-section .hero-content{
+    padding-top:74px!important;
+    padding-bottom:100px!important;
+  }
+  .hero-section .hero-scroll-cue{display:none!important}
+}
+@media(max-width:480px){
+  .hero-section{min-height:620px!important}
+  .hero-section .hero-art img,
+  .hero-section .hero-art .hero-photo{object-position:66% center!important}
+  .hero-section .hero-content{padding-top:60px!important;padding-bottom:85px!important}
+}

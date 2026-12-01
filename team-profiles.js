@@ -29,7 +29,7 @@ window.TEETOP_TEAM_PROFILES = {
     {
       name: "Elizabeth Owoeye",
       position: "Administrator",
-      bio: "As the Founder and Chief Executive Officer (CEO), Elizabeth provides strategic leadership and direction for the academy. She oversees its vision, growth and overall operations, ensuring that its goals, programmes and daily activities align with its mission of delivering practical, accessible and impactful learning experiences. Her leadership is driven by a commitment to empowering learners, developing talent and creating opportunities for individuals to build skills, confidence and a better future.",
+      bio: "At the centre of the academy's daily coordination, Elizabeth helps make the student experience clear, organised and welcoming. From communication to the details that keep activities moving, her administrative role supports an environment where learners can focus on progress.",
       imageUrl: "https://teetop-orb.github.io/web/assets/IMG-20261201-WA0028.jpg"
     }
   ],
@@ -43,7 +43,7 @@ window.TEETOP_TEAM_PROFILES = {
     {
       name: "Elizabeth Owoeye",
       position: "Founder/CEO",
-      bio: "On the Executive Council, Elizabeth brings an operational perspective to the academy's leadership. Alongside her administrative responsibilities, her role supports continuity between the academy's plans, its day-to-day work and the experience of its learners.",
+      bio: "As the Founder and Chief Executive Officer (CEO), Elizabeth provides strategic leadership and direction for the academy. She oversees its vision, growth and overall operations, ensuring that its goals, programmes and daily activities align with its mission of delivering practical, accessible and impactful learning experiences. Her leadership is driven by a commitment to empowering learners, developing talent and creating opportunities for individuals to build skills, confidence and a better future.",
       imageUrl: "https://teetop-orb.github.io/web/assets/Elizabeth%20Owoeye.png"
     }
   ],

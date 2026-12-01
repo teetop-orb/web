@@ -1094,3 +1094,75 @@ a.contact-detail-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rg
 /* Reuse the official horizontal logo in the About and Contact feature cards. */
 .about-note-logo{display:block;width:136px;max-width:136px;height:auto;max-height:42px;object-fit:contain;object-position:left center}
 .contact-map-logo{display:block;width:168px;max-width:100%;height:auto;max-height:52px;margin-bottom:22px;object-fit:contain;object-position:left center}
+
+/* FINAL LOGO PRESENTATION — use the supplied PNG without the added navy badge. */
+.site-header .brand{
+  background:transparent!important;
+  padding:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.site-header .brand-image{width:164px;max-width:164px;max-height:51px}
+.site-footer .brand-image,
+.footer .brand-image,
+.brand-footer .brand-image{
+  width:164px;
+  max-width:164px;
+  max-height:51px;
+  padding:3px;
+  border-radius:7px;
+  background:#fff;
+}
+
+/* Leadership profiles: balanced cards, clear hierarchy and easy-to-read bios. */
+.team-section .team-section-heading{margin-bottom:31px}
+.leader-grid-two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
+.leader-grid-two .leader-card{height:100%;grid-template-columns:1fr}
+.leader-grid-two .leader-card-portrait{min-height:350px;aspect-ratio:4/4.2}
+.leader-grid-two .leader-card-content{min-height:230px;padding:clamp(22px,3vw,32px)}
+.leader-grid-executive{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
+.leader-grid-executive .leader-card{
+  width:100%;
+  max-width:none;
+  height:100%;
+  grid-template-columns:1fr;
+  border-color:#dce6f2;
+}
+.leader-grid-executive .leader-card-portrait{min-height:350px;aspect-ratio:4/4.2}
+.leader-grid-executive .leader-card-content{min-height:230px;padding:clamp(22px,3vw,32px)}
+.leader-grid-featured{display:flex;justify-content:center}
+.leader-grid-featured .leader-card{width:min(100%,900px)}
+.leader-card-content h3{font-size:clamp(1.35rem,2vw,1.75rem)}
+.leader-card-bio{max-width:52ch;font-size:.9rem;line-height:1.82;color:#586b83}
+.leader-card-kicker{margin-bottom:13px}
+.leader-card-position{margin-bottom:14px;font-size:.8rem;letter-spacing:.01em}
+.leader-card:hover .leader-card-portrait img{transform:scale(1.025)}
+.leader-card-portrait img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.team-section-staff{background:#fff}
+.leader-grid-staff{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:22px}
+.leader-grid-staff .leader-card{height:100%}
+.leader-grid-staff .leader-card-portrait{min-height:270px}
+.leader-grid-staff .leader-card-content{min-height:205px}
+.staff-empty-state{grid-column:1/-1;margin:0;padding:24px 26px;border:1px dashed #cbd8e8;border-radius:18px;background:#f7f9fc;color:#6d7c91;font-size:.86rem;line-height:1.7}
+.team-cta-card:after{content:none!important}
+@media(max-width:900px){
+  .leader-grid-two,.leader-grid-executive{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .leader-grid-two .leader-card-portrait,.leader-grid-executive .leader-card-portrait{min-height:290px}
+  .leader-grid-two .leader-card-content,.leader-grid-executive .leader-card-content{padding:21px}
+  .leader-grid-staff{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .site-header .brand-image{width:148px;max-height:47px}
+  .site-footer .brand-image,.footer .brand-image,.brand-footer .brand-image{width:154px;max-height:49px}
+  .leader-grid-two,.leader-grid-executive{grid-template-columns:1fr;gap:16px}
+  .leader-grid-two .leader-card,.leader-grid-executive .leader-card{grid-template-columns:minmax(120px,.8fr) minmax(0,1.2fr)}
+  .leader-grid-two .leader-card-portrait,.leader-grid-executive .leader-card-portrait{min-height:250px;aspect-ratio:auto}
+  .leader-grid-two .leader-card-content,.leader-grid-executive .leader-card-content{min-height:0;padding:18px}
+  .leader-card-bio{font-size:.78rem;line-height:1.68}
+  .leader-grid-staff{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .leader-grid-two .leader-card,.leader-grid-executive .leader-card{grid-template-columns:1fr}
+  .leader-grid-two .leader-card-portrait,.leader-grid-executive .leader-card-portrait{min-height:300px;max-height:340px}
+  .leader-grid-two .leader-card-content,.leader-grid-executive .leader-card-content{min-height:0;padding:22px}
+}

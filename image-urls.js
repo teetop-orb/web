@@ -23,5 +23,7 @@ window.TEETOP_IMAGE_URLS = {
   projectDesign: "",        // Example design project image
   projectWebsite: "",       // Example website project image
   projectSocial: "",        // Example social media design image
-  projectDocument: ""       // Example digital document / office work image
+  projectDocument: "",      // Example digital document / office work image
+  portfolio1: "", portfolio2: "", portfolio3: "",
+  portfolio4: "", portfolio5: "", portfolio6: ""
 };

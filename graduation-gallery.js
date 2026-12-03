@@ -7,7 +7,7 @@
 (() => {
   "use strict";
 
-  const ARCHIVE_URL = "assets/graduation/teetop-orb-graduation-2026.zip";
+  const ARCHIVE_URL = "assets/graduation/teetop-orb-graduation-archive.zip";
   const root = document.getElementById("graduation-gallery-archive");
   const empty = document.getElementById("graduation-gallery-empty");
   const objectUrls = [];
@@ -56,7 +56,7 @@
 
       cursor += 46 + nameLength + extraLength + commentLength;
 
-      if (!/^20\d{2}\/.+\.webp$/i.test(name) || name.endsWith("/")) continue;
+      if (!/^(?:19|20)\d{2}\/.+\.webp$|^year-to-confirm\/.+\.webp$/i.test(name) || name.endsWith("/")) continue;
       if (compression !== 0 || compressedSize !== uncompressedSize) {
         throw new Error("The photo archive must contain stored WebP images.");
       }
@@ -132,7 +132,11 @@
       years.get(file.year).push(file);
     });
 
-    const orderedYears = [...years.keys()].sort((a, b) => Number(b) - Number(a));
+    const orderedYears = [...years.keys()].sort((a, b) => {
+      if (a === "year-to-confirm") return 1;
+      if (b === "year-to-confirm") return -1;
+      return Number(b) - Number(a);
+    });
     if (!orderedYears.length) throw new Error("No graduation photographs were found in the archive.");
 
     empty.hidden = true;
@@ -148,10 +152,10 @@
       const headingText = document.createElement("div");
       const kicker = document.createElement("span");
       kicker.className = "eyebrow";
-      kicker.textContent = "GRADUATION ARCHIVE";
+      kicker.textContent = year === "year-to-confirm" ? "DATE TO BE CONFIRMED" : "GRADUATION ARCHIVE";
       const title = document.createElement("h3");
       title.id = "graduation-year-" + year;
-      title.textContent = year;
+      title.textContent = year === "year-to-confirm" ? "Year to be confirmed" : year;
       headingText.append(kicker, title);
 
       const count = document.createElement("span");
@@ -170,7 +174,8 @@
         open.className = "graduation-photo-open";
         open.type = "button";
         const photoNumber = String(index + 1).padStart(2, "0");
-        const alt = "Graduation photograph " + photoNumber + " from Teetop Orb Tech Academy's " + year + " collection.";
+        const displayYear = year === "year-to-confirm" ? "an unconfirmed year" : year;
+        const alt = "Graduation photograph " + photoNumber + " from Teetop Orb Tech Academy's " + displayYear + " collection.";
 
         const image = document.createElement("img");
         image.src = photo.src;
@@ -180,15 +185,18 @@
         open.setAttribute("aria-label", "View " + alt);
         open.appendChild(image);
         open.addEventListener("click", () => {
-          lightbox.open(photo.src, alt, "Graduation photograph " + photoNumber + " · " + year);
+          const captionText = year === "year-to-confirm" ? "Graduation photograph · Year to be confirmed" : "Graduation photograph " + photoNumber + " · " + year;
+          lightbox.open(photo.src, alt, captionText);
         });
 
         const caption = document.createElement("figcaption");
         const event = document.createElement("span");
         event.className = "graduation-photo-event";
-        event.textContent = "GRADUATION MOMENT";
+        event.textContent = year === "year-to-confirm" ? "DATE TO BE CONFIRMED" : "GRADUATION MOMENT";
         const text = document.createElement("p");
-        text.textContent = "A moment from the Teetop Orb " + year + " graduation collection.";
+        text.textContent = year === "year-to-confirm"
+          ? "The year of this photograph has not yet been confirmed."
+          : "A moment from the Teetop Orb " + year + " graduation collection.";
         caption.append(event, text);
 
         card.append(open, caption);
@@ -203,10 +211,10 @@
   const showArchiveNotice = (message) => {
     const heading = empty.querySelector("h3");
     const description = empty.querySelector("p");
-    if (heading) heading.textContent = "The 2026 graduation photographs are ready.";
+    if (heading) heading.textContent = "The graduation archive is ready to be connected.";
     if (description) {
       description.textContent = message ||
-        "The collection contains 100 optimised photographs. The gallery will display them here as soon as the archive package is published.";
+        "Upload the optimised archive ZIP to the GitHub assets/graduation folder. The photographs will then appear here, organised by year.";
     }
   };
 

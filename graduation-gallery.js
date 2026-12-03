@@ -42,7 +42,7 @@
       const localOffset = view.getUint32(cursor + 42, true);
       const name = decoder.decode(bytes.subarray(cursor + 46, cursor + 46 + nameLength));
       cursor += 46 + nameLength + extraLength + commentLength;
-      if (!/^(?:19|20)\\d{2}\\/.+\\.webp$|^year-to-confirm\\/.+\\.webp$/i.test(name) || name.endsWith("/")) continue;
+      if (!/^(?:19|20)\d{2}\/.+\.webp$|^year-to-confirm\/.+\.webp$/i.test(name) || name.endsWith("/")) continue;
       if (compression !== 0 || compressedSize !== uncompressedSize) {
         throw new Error("The photo archive must contain stored WebP images.");
       }

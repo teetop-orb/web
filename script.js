@@ -19,6 +19,33 @@
     if (headerSlot) headerSlot.replaceWith(document.createRange().createContextualFragment(headerMarkup));
     if (footerSlot) footerSlot.replaceWith(document.createRange().createContextualFragment(footerMarkup));
 
+    // Use the official Teetop & Gen PNG as a real image, with no background treatment.
+    const officialLogoUrl = new URL('assets/TEETOP%20%26%20GEN%20LOGO.png', document.baseURI).href;
+    document.querySelectorAll('img.brand-image').forEach((image) => {
+      image.src = officialLogoUrl;
+      image.alt = 'Teetop & Gen logo';
+      image.style.objectFit = 'contain';
+      image.style.background = 'transparent';
+    });
+    document.querySelectorAll('link[rel~="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach((iconLink) => {
+      iconLink.href = officialLogoUrl;
+      iconLink.type = 'image/png';
+    });
+
+    // Load the newest shared styles even on pages with older stylesheet query strings.
+    document.querySelectorAll('link[rel="stylesheet"][href]').forEach((stylesheet) => {
+      try {
+        const styleUrl = new URL(stylesheet.href);
+        if (styleUrl.pathname.endsWith('/styles.css')) {
+          styleUrl.searchParams.set('v', '20261203-brand-social-icons');
+          stylesheet.href = styleUrl.href;
+        }
+      } catch (_) { /* Keep external font and other stylesheets unchanged. */ }
+    });
+
+    // Remove visible platform labels; each link keeps its accessible aria-label and title.
+    document.querySelectorAll('.social-link > span').forEach((label) => label.remove());
+
     // Apply the current-page state from one shared navigation definition.
     const currentPagePath = window.location.pathname.endsWith('/')
       ? window.location.pathname + 'index.html'
@@ -247,9 +274,7 @@
       icon.setAttribute('viewBox', '0 0 24 24');
       icon.setAttribute('aria-hidden', 'true');
       icon.innerHTML = iconMarkup;
-      const text = document.createElement('span');
-      text.textContent = label;
-      link.append(icon, text);
+      link.appendChild(icon);
       row.appendChild(link);
     });
     return row.children.length ? row : null;

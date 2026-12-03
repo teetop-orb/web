@@ -30,7 +30,7 @@ window.TEETOP_TEAM_PROFILES = {
       name: "Elizabeth Owoeye",
       position: "Administrator",
       bio: "At the centre of the academy's daily coordination, Elizabeth helps make the student experience clear, organised and welcoming. From communication to the details that keep activities moving, her administrative role supports an environment where learners can focus on progress.",
-      imageUrl: "https://teetop-orb.github.io/web/assets/IMG-20261201-WA0028.jpg"
+      imageUrl: "https://teetop-orb.github.io/web/assets/admin image.jpg"
     }
   ],
   executive: [

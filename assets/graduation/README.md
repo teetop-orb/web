@@ -1,16 +1,33 @@
 # Teetop Orb Graduation Archive
 
-Upload the downloaded file `teetop-orb-graduation-archive-q65.zip` to this exact repository path:
+The Graduation Gallery reads two ZIP archives from this folder. Keep the existing archive and add the Highlights archive alongside it; do not replace the original file.
 
-`assets/graduation/teetop-orb-graduation-archive-q65.zip`
+## Existing archive
 
-The ZIP contains 215 WebP photographs, grouped into folders by year:
+`teetop-orb-graduation-archive-q65.zip`
+
+The original collection contains 215 WebP photographs:
 - 2022: 2 photographs (including the image previously held for year confirmation)
 - 2023: 1 photograph
 - 2024: 3 photographs
 - 2025: 109 photographs
 - 2026: 100 photographs
 
-The package is approximately 20 MB and stays below GitHub's 25 MB browser upload limit. Images are optimised WebP files, grouped in a ZIP_STORED archive so the browser gallery can read each image directly without a third-party ZIP library.
+## New 2025 Highlights collection
 
-After the file is uploaded, the Graduation Gallery page will load it and create the year sections and click-to-enlarge photo viewer.
+Upload the additional downloaded file `teetop-orb-graduation-highlights-2025-q65.zip` to this exact repository path:
+
+`assets/graduation/teetop-orb-graduation-highlights-2025-q65.zip`
+
+This add-on contains 92 WebP photographs in the `2025/` folder. They depict Teetop Orb's graduation ceremony, with group portraits, certificate presentations and ceremony moments.
+
+The combined gallery will contain 307 photographs:
+- 2022: 2 photographs
+- 2023: 1 photograph
+- 2024: 3 photographs
+- 2025: 201 photographs
+- 2026: 100 photographs
+
+The new ZIP is approximately 6.5 MB, below GitHub's 25 MB browser upload limit. Both archives use ZIP_STORED entries so the browser can read the optimised WebP photographs directly without a third-party ZIP library.
+
+After the Highlights ZIP is uploaded, the gallery will automatically include it under 2025 alongside the original archive, with the existing year sections and click-to-enlarge photo viewer.

@@ -213,6 +213,48 @@
       return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : '';
     } catch (_) { return ''; }
   };
+  const teamSocialIcons = {
+    facebook: '<path fill="currentColor" d="M13.4 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5V10H7v3h2.8v8h3.6Z"/>',
+    x: '<path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.4l7.3-8.4L1.8 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/>',
+    linkedin: '<path fill="currentColor" d="M5.2 3.3a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.4 9h3.6v11.6H3.4V9Zm5.8 0h3.4v1.6h.05c.48-.9 1.65-1.9 3.4-1.9 3.64 0 4.32 2.4 4.32 5.5v6.4h-3.55v-5.68c0-1.36-.02-3.1-1.9-3.1-1.91 0-2.2 1.48-2.2 3v5.78H9.2V9Z"/>',
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="17.7" cy="6.5" r="1.25" fill="currentColor"/>',
+    tiktok: '<path fill="currentColor" d="M14.2 2h3.1c.16 1.55 1.03 2.94 2.42 3.72.75.43 1.55.65 2.28.68v3.13a9.1 9.1 0 0 1-4.7-1.4v7.15a6.15 6.15 0 1 1-6.15-6.15c.43 0 .86.04 1.27.13v3.25a3.06 3.06 0 1 0 1.77 2.77V2Z"/>'
+  };
+  const renderTeamSocialLinks = (member) => {
+    if (!Array.isArray(member.socialLinks) || !member.socialLinks.length) return null;
+    const row = document.createElement('div');
+    row.className = 'leader-social-links';
+    member.socialLinks.forEach((item) => {
+      if (!item || typeof item !== 'object') return;
+      const platform = typeof item.platform === 'string' ? item.platform.toLowerCase() : '';
+      const iconMarkup = teamSocialIcons[platform];
+      if (!iconMarkup || typeof item.url !== 'string') return;
+      let url;
+      try {
+        url = new URL(item.url.trim());
+        if (url.protocol !== 'https:') return;
+      } catch (_) { return; }
+      const label = typeof item.label === 'string' && item.label.trim() ? item.label.trim() : platform.toUpperCase();
+      const link = document.createElement('a');
+      link.className = 'social-link social-link-' + platform;
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', (member.name || 'Team member') + ' on ' + label);
+      link.title = (member.name || 'Team member') + ' on ' + label;
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('class', 'social-mark');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = iconMarkup;
+      const text = document.createElement('span');
+      text.textContent = label;
+      link.append(icon, text);
+      row.appendChild(link);
+    });
+    return row.children.length ? row : null;
+  };
+
   const renderLeaderCards = (targetId, members, groupLabel) => {
     const target = document.getElementById(targetId);
     if (!target) return;
@@ -271,6 +313,8 @@
         content.appendChild(bio);
         card.classList.add('is-placeholder');
       }
+      const profileSocialLinks = renderTeamSocialLinks(member);
+      if (profileSocialLinks) content.appendChild(profileSocialLinks);
       if (!imageUrl || !member.name) {
         const note = document.createElement('span');
         note.className = 'leader-profile-note';

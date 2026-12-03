@@ -1651,3 +1651,54 @@ a.contact-detail-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rg
   text-align:center;
 }
 @media(prefers-reduced-motion:reduce){.graduation-photo-open img{transition:none}}
+
+
+/* Teetop & Gen identity: use the logo as an image, never as a background. */
+.brand-image{
+  display:block!important;
+  width:160px!important;
+  max-width:175px!important;
+  height:48px!important;
+  max-height:52px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.brand-footer .brand-image{
+  width:168px!important;
+  height:52px!important;
+  max-height:54px!important;
+  object-position:left center!important;
+}
+
+/* Social controls are icon-only; accessible names remain on each anchor. */
+.social-link{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+  padding:9px!important;
+  gap:0!important;
+  border-radius:50%!important;
+}
+.social-link > span{display:none!important}
+.social-link > svg.social-mark{
+  display:block!important;
+  width:20px!important;
+  height:20px!important;
+  min-width:20px!important;
+  min-height:20px!important;
+  max-width:20px!important;
+  max-height:20px!important;
+  flex:0 0 20px!important;
+}
+.social-link-x .social-mark{color:#111!important}
+.social-link-facebook .social-mark{color:#1877f2!important}
+.social-link-linkedin .social-mark{color:#0a66c2!important}
+.social-link-instagram .social-mark{color:#c13584!important}
+.social-link-tiktok .social-mark{color:#111!important}

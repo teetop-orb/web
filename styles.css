@@ -1543,3 +1543,36 @@ a.contact-detail-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rg
 .graduation-photo-card figcaption p{margin:5px 0 0;color:#53657e;font-size:.82rem;line-height:1.55}
 @media(max-width:850px){.graduation-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.graduation-gallery-intro{padding-top:62px}.graduation-photo-grid{grid-template-columns:1fr}.graduation-year-heading{align-items:flex-start;flex-wrap:wrap}.graduation-year-count{margin:0 0 0 auto}.graduation-gallery-heading{text-align:left}.graduation-gallery-heading>p{margin-left:0}}
+
+
+/* Social icons: strict sizing and small, consistent brand pills */
+.social-link{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:36px!important;
+  padding:8px 12px!important;
+  line-height:1!important;
+  vertical-align:middle!important;
+}
+.social-link>svg.social-mark{
+  display:block!important;
+  width:18px!important;
+  height:18px!important;
+  min-width:18px!important;
+  min-height:18px!important;
+  max-width:18px!important;
+  max-height:18px!important;
+  flex:0 0 18px!important;
+}
+.social-link>span{
+  display:inline-block!important;
+  margin:0!important;
+  font-size:12px!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}

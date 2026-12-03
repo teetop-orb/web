@@ -52,7 +52,7 @@ window.TEETOP_TEAM_PROFILES = {
       name: "Olamilekan Muraina",
       position: "Technology & Digital Innovation",
       bio: "Olamilekan Muraina is a technology-driven creative professional, entrepreneur and founder of Freelankarx. With a keen interest in digital innovation, web development, creative solutions and emerging technologies, he is passionate about transforming ideas into meaningful digital experiences. He brings together creativity, technical thinking and an entrepreneurial mindset to support innovation, learning and digital advancement.",
-      imageUrl: "https://teetop-orb.github.io/web/assets/1000172025.png"
+      imageUrl: "https://teetop-orb.github.io/web/assets/olamilekan muraina.png
     }
   ]
 };

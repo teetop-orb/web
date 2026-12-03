@@ -24,26 +24,20 @@ window.TEETOP_STUDENT_REVIEWS = [
     description: "Discover another learner's perspective in their own words."
   },
   {
-    videoUrl: "https://streamable.com/169kar",
-    label: "VIDEO TESTIMONIAL 04",
-    title: "A Learner's Perspective",
-    description: "Hear a member of the Teetop Orb learning community share a personal perspective."
-  },
-  {
     videoUrl: "https://streamable.com/ejr1ol",
-    label: "VIDEO TESTIMONIAL 05",
+    label: "VIDEO TESTIMONIAL 04",
     title: "The Learning Experience",
     description: "A first-hand reflection from the Teetop Orb learning community."
   },
   {
     videoUrl: "https://streamable.com/h0fr4t",
-    label: "VIDEO TESTIMONIAL 06",
+    label: "VIDEO TESTIMONIAL 05",
     title: "A Student's Reflection",
     description: "Listen to a learner's own account of their experience."
   },
   {
     videoUrl: "https://streamable.com/h7ibo8",
-    label: "VIDEO TESTIMONIAL 07",
+    label: "VIDEO TESTIMONIAL 06",
     title: "Hear It from a Learner",
     description: "A first-hand voice from someone connected with the academy."
   }

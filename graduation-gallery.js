@@ -83,10 +83,19 @@
     const buffer = await response.arrayBuffer();
     return { response, bytes: new Uint8Array(buffer) };
   };
+  
+  const requestSuffix = async url => {
+    const response = await fetch(url, {
+      headers: { Range: "bytes=-65557" },
+      cache: "force-cache"
+    });
+    if (!response.ok) throw new Error("A graduation photo archive could not be loaded.");
+    const buffer = await response.arrayBuffer();
+    return { response, bytes: new Uint8Array(buffer) };
+  };
 
   const loadArchiveIndex = async (source) => {
-    const tailStart = Math.max(0, source.size - 65557);
-    const first = await requestRange(source.url, tailStart, source.size - 1);
+    const first = await requestSuffix(source.url);
 
     // If the host ignores Range, it returns the complete archive (HTTP 200).
     // Keep that copy and use it for all image reads rather than downloading again.
@@ -316,10 +325,6 @@
       const collections = await Promise.all(ARCHIVE_SOURCES.map(async config => {
         const source = { ...config, size: 0, fullBytes: null };
         try {
-          const head = await fetch(source.url, { method: "HEAD", cache: "force-cache" });
-          const size = Number(head.headers.get("Content-Length"));
-          if (head.ok && Number.isFinite(size) && size > 0) source.size = size;
-          else throw new Error("The photo archive size could not be determined.");
           const files = await loadArchiveIndex(source);
           return { source, files, available: true };
         } catch (error) {

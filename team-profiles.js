@@ -35,16 +35,16 @@ window.TEETOP_TEAM_PROFILES = {
   ],
   executive: [
     {
-      name: "Kolapo Owoeye",
-      position: "Managing Director",
-      bio: "As the Managing Director, Kolapo plays a key role in driving the academy's strategic objectives and overseeing its day-to-day operations. He provides leadership in coordinating activities, implementing policies and ensuring that the academy's programmes and initiatives are executed effectively. His commitment to sound management, teamwork and sustainable growth helps translate the academy's vision into meaningful results while maintaining a strong focus on delivering quality learning experiences.",
-      imageUrl: "https://teetop-orb.github.io/web/assets/Kolapo%20Owoeye.jpg"
-    },
-    {
       name: "Elizabeth Owoeye",
       position: "Founder/CEO",
       bio: "As the Founder and Chief Executive Officer (CEO), Elizabeth provides strategic leadership and direction for the academy. She oversees its vision, growth and overall operations, ensuring that its goals, programmes and daily activities align with its mission of delivering practical, accessible and impactful learning experiences. Her leadership is driven by a commitment to empowering learners, developing talent and creating opportunities for individuals to build skills, confidence and a better future.",
       imageUrl: "https://teetop-orb.github.io/web/assets/Elizabeth%20Owoeye.png"
+    },
+    {
+      name: "Kolapo Owoeye",
+      position: "Managing Director",
+      bio: "As the Managing Director, Kolapo plays a key role in driving the academy's strategic objectives and overseeing its day-to-day operations. He provides leadership in coordinating activities, implementing policies and ensuring that the academy's programmes and initiatives are executed effectively. His commitment to sound management, teamwork and sustainable growth helps translate the academy's vision into meaningful results while maintaining a strong focus on delivering quality learning experiences.",
+      imageUrl: "https://teetop-orb.github.io/web/assets/Kolapo%20Owoeye.jpg"
     }
   ],
   staff: [

@@ -1,6 +1,6 @@
 /*
   Teetop Orb Tech Academy graduation gallery
-  The image archive is packaged as a ZIP containing 2026/*.webp files.
+  The image archive is packaged as a ZIP containing year/*.webp files.
   The package is deliberately ZIP_STORED (not compressed) so browsers can
   read the optimised WebP images directly without an external ZIP library.
 */
@@ -74,7 +74,8 @@
         throw new Error("The photo archive contains an incomplete image.");
       }
 
-      const year = name.split("/")[0];
+      const archivedYear = name.split("/")[0];
+      const year = archivedYear === "year-to-confirm" ? "2022" : archivedYear;
       const imageBlob = new Blob([bytes.slice(imageStart, imageEnd)], { type: "image/webp" });
       const src = URL.createObjectURL(imageBlob);
       objectUrls.push(src);

@@ -1,6 +1,6 @@
-/* Teetop Orb graduation gallery — indexed ZIP loading for faster first paint.
-   The ZIP files are stored without compression. Read only the ZIP directory first,
-   then request individual WebP images as they approach the viewport. */
+/* Teetop Orb graduation gallery — stream photos into the page as they arrive.
+   The archives contain uncompressed WebP entries, so each image can be displayed
+   as soon as its bytes arrive instead of waiting for the full ZIP download. */
 (() => {
   "use strict";
 
@@ -11,181 +11,50 @@
   const root = document.getElementById("graduation-gallery-archive");
   const empty = document.getElementById("graduation-gallery-empty");
   const objectUrls = [];
-  const queue = [];
-  let activeLoads = 0;
-  const MAX_CONCURRENT_IMAGES = 8;
+  const yearSections = new Map();
+  let loadedPhotos = 0;
 
   if (!root || !empty) return;
 
-  const findEndRecord = (view, length) => {
-    for (let offset = length - 22; offset >= Math.max(0, length - 65557); offset -= 1) {
-      if (view.getUint32(offset, true) === 0x06054b50) return offset;
-    }
-    throw new Error("The photo archive could not be read.");
+  const updateStatus = (message) => {
+    const status = document.getElementById("graduation-gallery-status");
+    if (status) status.textContent = message;
   };
 
-  const parseCentralDirectory = (bytes, entryCount) => {
-    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    const decoder = new TextDecoder("utf-8");
-    const files = [];
-    let cursor = 0;
-    for (let i = 0; i < entryCount; i += 1) {
-      if (view.getUint32(cursor, true) !== 0x02014b50) {
-        throw new Error("A photo archive entry is damaged.");
-      }
-      const compression = view.getUint16(cursor + 10, true);
-      const compressedSize = view.getUint32(cursor + 20, true);
-      const uncompressedSize = view.getUint32(cursor + 24, true);
-      const nameLength = view.getUint16(cursor + 28, true);
-      const extraLength = view.getUint16(cursor + 30, true);
-      const commentLength = view.getUint16(cursor + 32, true);
-      const localOffset = view.getUint32(cursor + 42, true);
-      const name = decoder.decode(bytes.subarray(cursor + 46, cursor + 46 + nameLength));
-      cursor += 46 + nameLength + extraLength + commentLength;
-      if (!/^(?:19|20)\d{2}\/.+\.webp$|^year-to-confirm\/.+\.webp$/i.test(name) || name.endsWith("/")) continue;
-      if (compression !== 0 || compressedSize !== uncompressedSize) {
-        throw new Error("The photo archive must contain stored WebP images.");
-      }
-      const archivedYear = name.split("/")[0];
-      files.push({
-        year: archivedYear === "year-to-confirm" ? "2022" : archivedYear,
-        filename: name.split("/").pop(),
-        localOffset,
-        compressedSize,
-        archiveLength: 0
-      });
-    }
-    return files;
-  };
+  const createYearSection = (year) => {
+    if (yearSections.has(year)) return yearSections.get(year);
+    const section = document.createElement("section");
+    section.className = "graduation-year-section";
+    section.dataset.year = year;
+    section.setAttribute("aria-labelledby", "graduation-year-" + year);
 
-  const parseFullZip = bytes => {
-    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    const endOffset = findEndRecord(view, bytes.length);
-    const disk = view.getUint16(endOffset + 4, true);
-    const centralDisk = view.getUint16(endOffset + 6, true);
-    const entriesOnDisk = view.getUint16(endOffset + 8, true);
-    const entryCount = view.getUint16(endOffset + 10, true);
-    const centralSize = view.getUint32(endOffset + 12, true);
-    const centralOffset = view.getUint32(endOffset + 16, true);
-    if (disk !== 0 || centralDisk !== 0 || entriesOnDisk !== entryCount ||
-        centralOffset + centralSize > bytes.length) {
-      throw new Error("This photo archive format is not supported.");
-    }
-    return parseCentralDirectory(bytes.subarray(centralOffset, centralOffset + centralSize), entryCount);
-  };
+    const heading = document.createElement("div");
+    heading.className = "graduation-year-heading";
+    const headingText = document.createElement("div");
+    const kicker = document.createElement("span");
+    kicker.className = "eyebrow";
+    kicker.textContent = "GRADUATION ARCHIVE";
+    const title = document.createElement("h3");
+    title.id = "graduation-year-" + year;
+    title.textContent = year;
+    headingText.append(kicker, title);
 
-  const requestRange = async (url, start, end) => {
-    const response = await fetch(url, {
-      headers: { Range: "bytes=" + start + "-" + end },
-      cache: "force-cache"
-    });
-    if (!response.ok) throw new Error("A graduation photo could not be loaded.");
-    const buffer = await response.arrayBuffer();
-    return { response, bytes: new Uint8Array(buffer) };
-  };
-  
-  const requestSuffix = async url => {
-    const response = await fetch(url, {
-      headers: { Range: "bytes=-65557" },
-      cache: "force-cache"
-    });
-    if (!response.ok) throw new Error("A graduation photo archive could not be loaded.");
-    const buffer = await response.arrayBuffer();
-    return { response, bytes: new Uint8Array(buffer) };
-  };
+    const count = document.createElement("span");
+    count.className = "graduation-year-count";
+    count.textContent = "0 photographs";
+    heading.append(headingText, count);
 
-  const loadArchiveIndex = async (source) => {
-    const first = await requestSuffix(source.url);
+    const grid = document.createElement("div");
+    grid.className = "graduation-photo-grid";
+    section.append(heading, grid);
 
-    // If the host ignores Range, it returns the complete archive (HTTP 200).
-    // Keep that copy and use it for all image reads rather than downloading again.
-    if (first.response.status !== 206) {
-      source.fullBytes = first.bytes;
-      source.size = first.bytes.length;
-      return parseFullZip(source.fullBytes);
-    }
+    const nextSection = [...root.querySelectorAll(".graduation-year-section")]
+      .find(item => Number(item.dataset.year) < Number(year));
+    root.insertBefore(section, nextSection || null);
 
-    const contentRange = first.response.headers.get("Content-Range") || "";
-    const match = contentRange.match(/bytes\s+(\d+)-(\d+)\/(\d+)/i);
-    if (!match) throw new Error("The photo archive does not support indexed loading.");
-    source.size = Number(match[3]);
-    const endView = new DataView(first.bytes.buffer, first.bytes.byteOffset, first.bytes.byteLength);
-    const endOffset = findEndRecord(endView, first.bytes.length);
-    const entryCount = endView.getUint16(endOffset + 10, true);
-    const centralSize = endView.getUint32(endOffset + 12, true);
-    const centralOffset = endView.getUint32(endOffset + 16, true);
-    const central = await requestRange(source.url, centralOffset, centralOffset + centralSize - 1);
-
-    if (central.response.status !== 206) {
-      source.fullBytes = central.bytes;
-      source.size = central.bytes.length;
-      return parseFullZip(source.fullBytes);
-    }
-    const files = parseCentralDirectory(central.bytes, entryCount);
-    files.forEach(file => { file.archiveLength = source.size; });
-    return files;
-  };
-
-  const getPhotoBlob = async (source, file) => {
-    if (source.fullBytes) {
-      const fullView = new DataView(source.fullBytes.buffer, source.fullBytes.byteOffset, source.fullBytes.byteLength);
-      const offset = file.localOffset;
-      const nameLength = fullView.getUint16(offset + 26, true);
-      const extraLength = fullView.getUint16(offset + 28, true);
-      const start = offset + 30 + nameLength + extraLength;
-      return new Blob([source.fullBytes.slice(start, start + file.compressedSize)], { type: "image/webp" });
-    }
-
-    const header = await requestRange(source.url, file.localOffset, file.localOffset + 29);
-    if (header.response.status !== 206) {
-      source.fullBytes = header.bytes;
-      source.size = header.bytes.length;
-      // A server that stops honouring ranges must return the entire file.
-      if (source.fullBytes.length < file.archiveLength) throw new Error("The photo archive could not be read.");
-      return getPhotoBlob(source, file);
-    }
-    const headerView = new DataView(header.bytes.buffer, header.bytes.byteOffset, header.bytes.byteLength);
-    if (headerView.getUint32(0, true) !== 0x04034b50) throw new Error("A photo in the archive could not be opened.");
-    const nameLength = headerView.getUint16(26, true);
-    const extraLength = headerView.getUint16(28, true);
-    const imageStart = file.localOffset + 30 + nameLength + extraLength;
-    const image = await requestRange(source.url, imageStart, imageStart + file.compressedSize - 1);
-    if (image.response.status !== 206) {
-      source.fullBytes = image.bytes;
-      source.size = image.bytes.length;
-      if (source.fullBytes.length < file.archiveLength) throw new Error("A graduation photo could not be loaded.");
-      return getPhotoBlob(source, file);
-    }
-    return new Blob([image.bytes], { type: "image/webp" });
-  };
-
-  const pumpQueue = () => {
-    while (activeLoads < MAX_CONCURRENT_IMAGES && queue.length) {
-      const task = queue.shift();
-      activeLoads += 1;
-      task().finally(() => {
-        activeLoads -= 1;
-        pumpQueue();
-      });
-    }
-  };
-
-  const scheduleImage = (img, source, file) => {
-    if (img.dataset.requested === "true") return;
-    img.dataset.requested = "true";
-    queue.push(async () => {
-      try {
-        const blob = await getPhotoBlob(source, file);
-        const src = URL.createObjectURL(blob);
-        objectUrls.push(src);
-        img.src = src;
-        img.classList.add("is-loaded");
-      } catch (_) {
-        img.classList.add("is-unavailable");
-        img.alt = "This graduation photograph is temporarily unavailable.";
-      }
-    });
-    pumpQueue();
+    const record = { section, grid, count, total: 0 };
+    yearSections.set(year, record);
+    return record;
   };
 
   const addLightbox = () => {
@@ -198,11 +67,12 @@
     close.textContent = "×";
     close.setAttribute("aria-label", "Close photograph");
     close.addEventListener("click", () => dialog.close());
+
     const image = document.createElement("img");
     image.alt = "";
     const caption = document.createElement("p");
     caption.className = "graduation-lightbox-caption";
-    dialog.addEventListener("click", (event) => {
+    dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();
     });
     dialog.append(close, image, caption);
@@ -219,101 +89,147 @@
   };
   const lightbox = addLightbox();
 
-  const render = (collections) => {
-    const files = collections.flatMap(({ source, files }) => files.map(file => ({ source, ...file })));
-    const years = new Map();
-    files.forEach(file => {
-      if (!years.has(file.year)) years.set(file.year, []);
-      years.get(file.year).push(file);
+  const addPhoto = (year, filename, bytes) => {
+    const record = createYearSection(year);
+    const photoNumber = String(record.total + 1).padStart(2, "0");
+    const blob = new Blob([bytes], { type: "image/webp" });
+    const src = URL.createObjectURL(blob);
+    objectUrls.push(src);
+
+    const card = document.createElement("figure");
+    card.className = "graduation-photo-card";
+    const open = document.createElement("button");
+    open.className = "graduation-photo-open";
+    open.type = "button";
+
+    const image = document.createElement("img");
+    const alt = "Graduation photograph " + photoNumber + " from Teetop Orb Tech Academy's " + year + " collection.";
+    image.src = src;
+    image.alt = alt;
+    image.loading = record.total < 6 ? "eager" : "lazy";
+    image.decoding = "async";
+    image.width = 800;
+    image.height = 600;
+    image.classList.add("is-loaded");
+    open.setAttribute("aria-label", "View " + alt);
+    open.appendChild(image);
+    open.addEventListener("click", () => {
+      lightbox.open(src, alt, "Graduation photograph " + photoNumber + " · " + year);
     });
-    const orderedYears = [...years.keys()].sort((a, b) => Number(b) - Number(a));
-    if (!orderedYears.length) throw new Error("No graduation photographs were found in the archive.");
+
+    const caption = document.createElement("figcaption");
+    const event = document.createElement("span");
+    event.className = "graduation-photo-event";
+    event.textContent = "GRADUATION MOMENT";
+    const description = document.createElement("p");
+    description.textContent = "A moment from the Teetop Orb " + year + " graduation collection.";
+    caption.append(event, description);
+    card.append(open, caption);
+    record.grid.appendChild(card);
+
+    record.total += 1;
+    record.count.textContent = record.total.toLocaleString() +
+      (record.total === 1 ? " photograph" : " photographs");
+    loadedPhotos += 1;
     empty.hidden = true;
-
-    const observer = "IntersectionObserver" in window
-      ? new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const img = entry.target;
-              observer.unobserve(img);
-              scheduleImage(img, img._archiveSource, img._archiveFile);
-            }
-          });
-        }, { rootMargin: "700px 0px" })
-      : null;
-
-    orderedYears.forEach(year => {
-      const photos = years.get(year);
-      const section = document.createElement("section");
-      section.className = "graduation-year-section";
-      section.setAttribute("aria-labelledby", "graduation-year-" + year);
-      const heading = document.createElement("div");
-      heading.className = "graduation-year-heading";
-      const headingText = document.createElement("div");
-      const kicker = document.createElement("span");
-      kicker.className = "eyebrow";
-      kicker.textContent = "GRADUATION ARCHIVE";
-      const title = document.createElement("h3");
-      title.id = "graduation-year-" + year;
-      title.textContent = year;
-      headingText.append(kicker, title);
-      const count = document.createElement("span");
-      count.className = "graduation-year-count";
-      count.textContent = photos.length + (photos.length === 1 ? " photograph" : " photographs");
-      heading.append(headingText, count);
-      const grid = document.createElement("div");
-      grid.className = "graduation-photo-grid";
-
-      photos.forEach((photo, index) => {
-        const card = document.createElement("figure");
-        card.className = "graduation-photo-card";
-        const open = document.createElement("button");
-        open.className = "graduation-photo-open";
-        open.type = "button";
-        const photoNumber = String(index + 1).padStart(2, "0");
-        const alt = "Graduation photograph " + photoNumber + " from Teetop Orb Tech Academy's " + year + " collection.";
-        const image = document.createElement("img");
-        image.alt = alt;
-        image.loading = index < 6 && year === orderedYears[0] ? "eager" : "lazy";
-        image.decoding = "async";
-        image.width = 800;
-        image.height = 600;
-        image._archiveSource = photo.source;
-        image._archiveFile = photo;
-        open.setAttribute("aria-label", "View " + alt);
-        open.appendChild(image);
-        open.addEventListener("click", () => {
-          if (image.src && image.classList.contains("is-loaded")) {
-            lightbox.open(image.src, alt, "Graduation photograph " + photoNumber + " · " + year);
-          } else {
-            scheduleImage(image, photo.source, photo);
-            image.addEventListener("load", () => {
-              lightbox.open(image.src, alt, "Graduation photograph " + photoNumber + " · " + year);
-            }, { once: true });
-          }
-        });
-        const caption = document.createElement("figcaption");
-        const event = document.createElement("span");
-        event.className = "graduation-photo-event";
-        event.textContent = "GRADUATION MOMENT";
-        const text = document.createElement("p");
-        text.textContent = "A moment from the Teetop Orb " + year + " graduation collection.";
-        caption.append(event, text);
-        card.append(open, caption);
-        grid.appendChild(card);
-        if (observer) observer.observe(image);
-        else scheduleImage(image, photo.source, photo);
-      });
-      section.append(heading, grid);
-      root.appendChild(section);
-    });
-    // Start the first visible group immediately while the observer handles the rest.
-    root.querySelectorAll(".graduation-photo-card img").forEach((img, index) => {
-      if (index < 8) scheduleImage(img, img._archiveSource, img._archiveFile);
-    });
+    updateStatus("Loading graduation photographs · " + loadedPhotos.toLocaleString() + " ready…");
   };
 
-  const showArchiveNotice = message => {
+  const readZipStream = async (response) => {
+    if (!response.body || typeof response.body.getReader !== "function") {
+      throw new Error("Your browser could not stream the graduation archive.");
+    }
+    const reader = response.body.getReader();
+    const chunks = [];
+    let available = 0;
+    let finished = false;
+
+    const readExact = async (length) => {
+      while (available < length && !finished) {
+        const result = await reader.read();
+        if (result.done) {
+          finished = true;
+          break;
+        }
+        if (result.value && result.value.length) {
+          chunks.push(result.value);
+          available += result.value.length;
+        }
+      }
+      if (available < length) return null;
+      const output = new Uint8Array(length);
+      let written = 0;
+      while (written < length) {
+        const first = chunks[0];
+        const take = Math.min(first.length, length - written);
+        output.set(first.subarray(0, take), written);
+        written += take;
+        available -= take;
+        if (take === first.length) chunks.shift();
+        else chunks[0] = first.subarray(take);
+      }
+      return output;
+    };
+
+    const decode = new TextDecoder("utf-8");
+    let foundPhotos = 0;
+    try {
+      while (true) {
+        const signature = await readExact(4);
+        if (!signature) break;
+        const signatureView = new DataView(signature.buffer, signature.byteOffset, signature.byteLength);
+        const marker = signatureView.getUint32(0, true);
+
+        // The central directory follows all local file entries. Every photo has
+        // already been emitted by this point, so there is nothing more to wait for.
+        if (marker === 0x02014b50 || marker === 0x06054b50) break;
+        if (marker !== 0x04034b50) {
+          throw new Error("The graduation archive contains an unsupported ZIP entry.");
+        }
+
+        const header = await readExact(26);
+        if (!header) throw new Error("A graduation photo entry is incomplete.");
+        const view = new DataView(header.buffer, header.byteOffset, header.byteLength);
+        const flags = view.getUint16(2, true);
+        const compression = view.getUint16(4, true);
+        const compressedSize = view.getUint32(14, true);
+        const uncompressedSize = view.getUint32(18, true);
+        const nameLength = view.getUint16(22, true);
+        const extraLength = view.getUint16(24, true);
+
+        if ((flags & 0x08) !== 0 || compression !== 0 || compressedSize !== uncompressedSize) {
+          throw new Error("This graduation archive uses an unsupported photo format.");
+        }
+
+        const nameAndExtra = await readExact(nameLength + extraLength);
+        if (!nameAndExtra) throw new Error("A graduation photo filename is incomplete.");
+        const name = decode.decode(nameAndExtra.subarray(0, nameLength));
+        const photoBytes = await readExact(compressedSize);
+        if (!photoBytes) throw new Error("A graduation photograph is incomplete.");
+
+        const match = name.match(/^(19\d{2}|20\d{2})\/(.+\.webp)$/i) ||
+          name.match(/^year-to-confirm\/(.+\.webp)$/i);
+        if (!match || name.endsWith("/")) continue;
+        const year = name.startsWith("year-to-confirm/") ? "2022" : match[1];
+        addPhoto(year, name.split("/").pop(), photoBytes);
+        foundPhotos += 1;
+      }
+    } finally {
+      try { await reader.cancel(); } catch (_) { /* The stream may already be complete. */ }
+    }
+    return foundPhotos;
+  };
+
+  const loadArchive = async (source) => {
+    const response = await fetch(source.url, { cache: "force-cache" });
+    if (!response.ok) {
+      if (source.required) throw new Error("The main graduation archive could not be reached.");
+      return 0;
+    }
+    return readZipStream(response);
+  };
+
+  const showArchiveNotice = (message) => {
     const heading = empty.querySelector("h3");
     const description = empty.querySelector("p");
     if (heading) heading.textContent = "The graduation archive is temporarily unavailable.";
@@ -322,31 +238,30 @@
 
   const load = async () => {
     try {
-      const collections = await Promise.all(ARCHIVE_SOURCES.map(async config => {
-        const source = { ...config, size: 0, fullBytes: null };
+      const results = await Promise.all(ARCHIVE_SOURCES.map(async source => {
         try {
-          const files = await loadArchiveIndex(source);
-          return { source, files, available: true };
+          return await loadArchive(source);
         } catch (error) {
           if (source.required) throw error;
-          return { source, files: [], available: false };
+          return 0;
         }
       }));
-      const available = collections.filter(collection => collection.available);
-      const files = available.reduce((total, collection) => total + collection.files.length, 0);
-      if (!files) throw new Error("No graduation photographs were found in the archive.");
-      render(available);
-      const status = document.getElementById("graduation-gallery-status");
-      if (status) {
-        status.textContent = collections[1] && collections[1].available
-          ? "Showing " + files.toLocaleString() + " graduation photographs across 2022–2026. Photos load progressively as you browse."
-          : "Showing " + files.toLocaleString() + " photographs. Photos load progressively as you browse.";
-      }
+      if (!results[0] && !results[1]) throw new Error("No graduation photographs were found in the archive.");
+      updateStatus(
+        "Showing " + loadedPhotos.toLocaleString() +
+        " graduation photographs across 2022–2026."
+      );
     } catch (error) {
-      showArchiveNotice(error && error.message ? error.message : "");
+      if (loadedPhotos) {
+        updateStatus("Showing " + loadedPhotos.toLocaleString() + " photographs. Some archive files could not be loaded.");
+      } else {
+        showArchiveNotice(error && error.message ? error.message : "");
+      }
     }
   };
 
-  window.addEventListener("pagehide", () => objectUrls.forEach(URL.revokeObjectURL));
+  window.addEventListener("pagehide", () => {
+    objectUrls.forEach(src => URL.revokeObjectURL(src));
+  });
   load();
 })();

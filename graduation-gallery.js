@@ -24,27 +24,11 @@
     throw new Error("The photo archive could not be read.");
   };
 
-  const getZipIndex = (bytes, baseOffset, totalLength) => {
+  const parseCentralDirectory = (bytes, entryCount) => {
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    const endOffset = findEndRecord(view, bytes.length);
-    const disk = view.getUint16(endOffset + 4, true);
-    const centralDisk = view.getUint16(endOffset + 6, true);
-    const entriesOnDisk = view.getUint16(endOffset + 8, true);
-    const entryCount = view.getUint16(endOffset + 10, true);
-    const centralSize = view.getUint32(endOffset + 12, true);
-    const centralOffset = view.getUint32(endOffset + 16, true);
-
-    if (disk !== 0 || centralDisk !== 0 || entriesOnDisk !== entryCount) {
-      throw new Error("This photo archive format is not supported.");
-    }
-
-    if (baseOffset !== 0 || centralOffset + centralSize > bytes.length) {
-      throw new Error("The photo archive index is incomplete.");
-    }
-
     const decoder = new TextDecoder("utf-8");
     const files = [];
-    let cursor = centralOffset;
+    let cursor = 0;
     for (let i = 0; i < entryCount; i += 1) {
       if (view.getUint32(cursor, true) !== 0x02014b50) {
         throw new Error("A photo archive entry is damaged.");
@@ -58,8 +42,7 @@
       const localOffset = view.getUint32(cursor + 42, true);
       const name = decoder.decode(bytes.subarray(cursor + 46, cursor + 46 + nameLength));
       cursor += 46 + nameLength + extraLength + commentLength;
-
-      if (!/^(?:19|20)\d{2}\/.+\.webp$|^year-to-confirm\/.+\.webp$/i.test(name) || name.endsWith("/")) continue;
+      if (!/^(?:19|20)\\d{2}\\/.+\\.webp$|^year-to-confirm\\/.+\\.webp$/i.test(name) || name.endsWith("/")) continue;
       if (compression !== 0 || compressedSize !== uncompressedSize) {
         throw new Error("The photo archive must contain stored WebP images.");
       }
@@ -69,10 +52,26 @@
         filename: name.split("/").pop(),
         localOffset,
         compressedSize,
-        archiveLength: totalLength
+        archiveLength: 0
       });
     }
     return files;
+  };
+
+  const parseFullZip = bytes => {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const endOffset = findEndRecord(view, bytes.length);
+    const disk = view.getUint16(endOffset + 4, true);
+    const centralDisk = view.getUint16(endOffset + 6, true);
+    const entriesOnDisk = view.getUint16(endOffset + 8, true);
+    const entryCount = view.getUint16(endOffset + 10, true);
+    const centralSize = view.getUint32(endOffset + 12, true);
+    const centralOffset = view.getUint32(endOffset + 16, true);
+    if (disk !== 0 || centralDisk !== 0 || entriesOnDisk !== entryCount ||
+        centralOffset + centralSize > bytes.length) {
+      throw new Error("This photo archive format is not supported.");
+    }
+    return parseCentralDirectory(bytes.subarray(centralOffset, centralOffset + centralSize), entryCount);
   };
 
   const requestRange = async (url, start, end) => {
@@ -94,7 +93,7 @@
     if (first.response.status !== 206) {
       source.fullBytes = first.bytes;
       source.size = first.bytes.length;
-      return getZipIndex(source.fullBytes, 0, source.size);
+      return parseFullZip(source.fullBytes);
     }
 
     const contentRange = first.response.headers.get("Content-Range") || "";
@@ -110,9 +109,9 @@
     if (central.response.status !== 206) {
       source.fullBytes = central.bytes;
       source.size = central.bytes.length;
-      return getZipIndex(source.fullBytes, 0, source.size);
+      return parseFullZip(source.fullBytes);
     }
-    return getZipIndex(central.bytes, 0, source.size);
+    const files = parseCentralDirectory(central.bytes, entryCount);\n    files.forEach(file => { file.archiveLength = source.size; });\n    return files;
   };
 
   const getPhotoBlob = async (source, file) => {

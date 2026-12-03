@@ -102,6 +102,7 @@
     source.size = Number(match[3]);
     const endView = new DataView(first.bytes.buffer, first.bytes.byteOffset, first.bytes.byteLength);
     const endOffset = findEndRecord(endView, first.bytes.length);
+    const entryCount = endView.getUint16(endOffset + 10, true);
     const centralSize = endView.getUint32(endOffset + 12, true);
     const centralOffset = endView.getUint32(endOffset + 16, true);
     const central = await requestRange(source.url, centralOffset, centralOffset + centralSize - 1);
@@ -111,7 +112,9 @@
       source.size = central.bytes.length;
       return parseFullZip(source.fullBytes);
     }
-    const files = parseCentralDirectory(central.bytes, entryCount);\n    files.forEach(file => { file.archiveLength = source.size; });\n    return files;
+    const files = parseCentralDirectory(central.bytes, entryCount);
+    files.forEach(file => { file.archiveLength = source.size; });
+    return files;
   };
 
   const getPhotoBlob = async (source, file) => {

@@ -1706,9 +1706,9 @@ a.contact-detail-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rg
 
 /* Editorial paragraph alignment across every page.
    Headings, navigation, buttons and short interface labels retain their own alignment. */
-main p {
-  text-align: justify;
-  text-align-last: start;
+body p {
+  text-align: justify !important;
+  text-align-last: start !important;
   text-justify: inter-word;
   hyphens: auto;
 }

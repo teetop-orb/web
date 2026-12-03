@@ -7,7 +7,16 @@
 (() => {
   "use strict";
 
-  const ARCHIVE_URL = "assets/graduation/teetop-orb-graduation-archive-q65.zip";
+  const ARCHIVE_SOURCES = [
+    {
+      url: "assets/graduation/teetop-orb-graduation-archive-q65.zip",
+      required: true
+    },
+    {
+      url: "assets/graduation/teetop-orb-graduation-highlights-2025-q65.zip",
+      required: false
+    }
+  ];
   const root = document.getElementById("graduation-gallery-archive");
   const empty = document.getElementById("graduation-gallery-empty");
   const objectUrls = [];
@@ -221,11 +230,34 @@
 
   const load = async () => {
     try {
-      const response = await fetch(ARCHIVE_URL, { cache: "no-cache" });
-      if (!response.ok) throw new Error("The photo collection has not been published to the gallery yet.");
-      const buffer = await response.arrayBuffer();
-      const files = readStoredZip(buffer);
+      const archives = await Promise.all(ARCHIVE_SOURCES.map(async (source) => {
+        try {
+          const response = await fetch(source.url, { cache: "no-cache" });
+          if (!response.ok) {
+            if (source.required) {
+              throw new Error("The main graduation archive has not been published yet.");
+            }
+            return { files: [], available: false };
+          }
+          const buffer = await response.arrayBuffer();
+          return { files: readStoredZip(buffer), available: true };
+        } catch (error) {
+          if (source.required) throw error;
+          return { files: [], available: false };
+        }
+      }));
+
+      const files = archives.flatMap((archive) => archive.files);
       render(files);
+
+      const status = document.getElementById("graduation-gallery-status");
+      if (status) {
+        const total = files.length.toLocaleString();
+        const addOnAvailable = archives[1] && archives[1].available;
+        status.textContent = addOnAvailable
+          ? "Showing " + total + " graduation photographs across 2022–2026."
+          : "Showing " + total + " photographs. The additional 2025 Highlights collection will appear after its ZIP is uploaded.";
+      }
     } catch (error) {
       showArchiveNotice(error && error.message ? error.message : "");
     }

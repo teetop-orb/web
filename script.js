@@ -37,7 +37,7 @@
       try {
         const styleUrl = new URL(stylesheet.href);
         if (styleUrl.pathname.endsWith('/styles.css')) {
-          styleUrl.searchParams.set('v', '20261203-justified-gallery-progressive');
+          styleUrl.searchParams.set('v', '20261203-project-assets-v1');
           stylesheet.href = styleUrl.href;
         }
       } catch (_) { /* Keep external font and other stylesheets unchanged. */ }

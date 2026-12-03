@@ -35,25 +35,59 @@
   const navToggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.main-nav');
 
-  // Mobile navigation: accessible, keyboard-friendly, and closes after selection.
-  if (navToggle && nav) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-      navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+  // Accessible dropdowns and compact responsive navigation.
+  if (nav) {
+    const dropdowns = Array.from(nav.querySelectorAll('.nav-dropdown'));
+
+    dropdowns.forEach((dropdown) => {
+      dropdown.addEventListener('toggle', () => {
+        if (dropdown.open) {
+          dropdowns.forEach((other) => {
+            if (other !== dropdown) other.open = false;
+          });
+        }
+      });
     });
+
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      });
+    }
+
     nav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         nav.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.setAttribute('aria-label', 'Open navigation');
+        if (navToggle) {
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.setAttribute('aria-label', 'Open navigation');
+        }
+        dropdowns.forEach((dropdown) => { dropdown.open = false; });
       });
     });
+
+    document.addEventListener('click', (event) => {
+      if (!nav.contains(event.target)) {
+        dropdowns.forEach((dropdown) => { dropdown.open = false; });
+      }
+    });
+
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      if (event.key !== 'Escape') return;
+      const hadOpenDropdown = dropdowns.some((dropdown) => dropdown.open);
+      dropdowns.forEach((dropdown) => { dropdown.open = false; });
+      if (nav.classList.contains('is-open')) {
         nav.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.focus();
+        if (navToggle) {
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.setAttribute('aria-label', 'Open navigation');
+          navToggle.focus();
+        }
+      } else if (hadOpenDropdown) {
+        const trigger = nav.querySelector('.nav-dropdown > summary');
+        if (trigger) trigger.focus();
       }
     });
   }

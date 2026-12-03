@@ -4,24 +4,24 @@
   programmes and exact quotations have not yet been supplied for publication.
   Add those details only after the learner has approved them.
 */
-window.TEETOP_STUDENT_REVIEWS = [
+window.TEETOP_STUDENT_REVIEWS = [ 
+  {
+    videoUrl: "https://streamable.com/k5idru",
+    label: "VIDEO TESTIMONIAL 01",
+    title: "A Learner's Story",
+    description: "An individual account from the Teetop Orb learning community."
+  },
     {
     videoUrl: "https://streamable.com/wqrh7c",
-    label: "VIDEO TESTIMONIAL 01",
+    label: "VIDEO TESTIMONIAL 02",
     title: "Voices from Our Community",
     description: "A personal story shared by a member of the academy community."
   },
   {
     videoUrl: "https://streamable.com/7jp8nw",
-    label: "VIDEO TESTIMONIAL 02",
+    label: "VIDEO TESTIMONIAL 03",
     title: "The Teetop Orb Experience",
     description: "Discover another learner's perspective in their own words."
-  },
-  {
-    videoUrl: "https://streamable.com/k5idru",
-    label: "VIDEO TESTIMONIAL 03",
-    title: "A Learner's Story",
-    description: "An individual account from the Teetop Orb learning community."
   },
   {
     videoUrl: "https://streamable.com/169kar",

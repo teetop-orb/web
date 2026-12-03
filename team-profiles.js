@@ -15,13 +15,13 @@ window.TEETOP_TEAM_PROFILES = {
     {
       name: "Dorcas Funmi Adetona",
       position: "Board Advisor",
-      bio: "Her advisory role brings a valuable pause for perspective: keeping the academy's purpose in view and encouraging decisions that serve learners well. She represents the thoughtful guidance behind a learning community built on confidence, opportunity and steady progress.",
+      bio: "As a Board Advisor, Dorcas Funmi Adetona provides valuable guidance and strategic support to the academy's leadership. Her experience, wisdom and commitment to personal development contribute to strengthening the academy's vision, values and long-term growth.",
       imageUrl: "https://teetop-orb.github.io/web/assets/MRS%20Dorcas%20Funmi%20Adetona.png"
     },
     {
       name: "Ayanfe Olaoluwa Moses",
       position: "Board Advisor",
-      bio: "As a member of the Board of Advisors, Ayanfe is part of the conversations that help shape the academy's direction. His role reflects the importance of clear thinking, shared responsibility and keeping practical learning connected to the opportunities learners hope to pursue.",
+      bio: "As a Board Advisor, Ayanfe Olaoluwa Moses offers valuable guidance, wisdom and mentorship that contribute to the academy's vision and growth. Beyond his advisory role, he serves as a mentor and father figure, providing encouragement, experience and thoughtful direction. His commitment to nurturing people, sharing knowledge and supporting purposeful leadership makes him an invaluable part of the academy's journey towards building a strong foundation and creating lasting impact.",
       imageUrl: "https://teetop-orb.github.io/web/assets/Ayanfe%20Olaoluwa%20Moses.png"
     }
   ],
@@ -50,10 +50,10 @@ window.TEETOP_TEAM_PROFILES = {
   staff: [
     // Add as many staff profiles as needed. Example:
     // {
-    //   name: "Full Name",
+    //   name: "Olamilekan Muraina",
     //   position: "Staff Role",
-    //   bio: "A short, accurate introduction approved by the staff member.",
-    //   imageUrl: "https://example.com/portrait.jpg"
+    //   bio: "Olamilekan Muraina is a technology-driven creative professional, entrepreneur and founder of Freelankarx. With a keen interest in digital innovation, web development, creative solutions and emerging technologies, he is passionate about transforming ideas into meaningful digital experiences. He brings together creativity, technical thinking and an entrepreneurial mindset to support innovation, learning and digital advancement.",
+    //   imageUrl: "https://teetop-orb.github.io/web/assets/olamilekan%20muraina.png"
     // }
   ]
 };

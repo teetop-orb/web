@@ -7,7 +7,7 @@
 (() => {
   "use strict";
 
-  const ARCHIVE_URL = "assets/graduation/teetop-orb-graduation-archive.zip";
+  const ARCHIVE_URL = "assets/graduation/teetop-orb-graduation-archive-q65.zip";
   const root = document.getElementById("graduation-gallery-archive");
   const empty = document.getElementById("graduation-gallery-empty");
   const objectUrls = [];

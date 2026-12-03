@@ -1,8 +1,8 @@
 # Teetop Orb Graduation Archive
 
-Upload the combined, optimised archive to this exact repository path:
+Upload the downloaded file `teetop-orb-graduation-archive-q65.zip` to this exact repository path:
 
-`assets/graduation/teetop-orb-graduation-archive.zip`
+`assets/graduation/teetop-orb-graduation-archive-q65.zip`
 
 The ZIP contains 215 WebP photographs, grouped into folders by year:
 - 2022: 1 photograph
@@ -12,6 +12,6 @@ The ZIP contains 215 WebP photographs, grouped into folders by year:
 - 2026: 100 photographs
 - year-to-confirm: 1 photograph
 
-The package is approximately 20 MB and is designed to stay below GitHub's 25 MB browser upload limit. It uses ZIP_STORED so the browser gallery can read the WebP entries directly without a third-party ZIP library.
+The package is approximately 20 MB and stays below GitHub's 25 MB browser upload limit. Images are optimised WebP files, grouped in a ZIP_STORED archive so the browser gallery can read each image directly without a third-party ZIP library.
 
-The Graduation Gallery page loads this package and creates year sections and a click-to-enlarge photo viewer.
+After the file is uploaded, the Graduation Gallery page will load it and create the year sections and click-to-enlarge photo viewer.

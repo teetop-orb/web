@@ -1,5 +1,40 @@
-(() => {
+(async () => {
   'use strict';
+
+  // Load the shared site shell before wiring navigation, footer and page interactions.
+  try {
+    const [headerResponse, footerResponse] = await Promise.all([
+      fetch(new URL('includes/header.html', document.baseURI), { cache: 'no-cache' }),
+      fetch(new URL('includes/footer.html', document.baseURI), { cache: 'no-cache' })
+    ]);
+    if (!headerResponse.ok || !footerResponse.ok) {
+      throw new Error('The shared header or footer could not be loaded.');
+    }
+    const [headerMarkup, footerMarkup] = await Promise.all([
+      headerResponse.text(),
+      footerResponse.text()
+    ]);
+    const headerSlot = document.querySelector('[data-site-header]');
+    const footerSlot = document.querySelector('[data-site-footer]');
+    if (headerSlot) headerSlot.replaceWith(document.createRange().createContextualFragment(headerMarkup));
+    if (footerSlot) footerSlot.replaceWith(document.createRange().createContextualFragment(footerMarkup));
+
+    // Apply the current-page state from one shared navigation definition.
+    const currentPagePath = window.location.pathname.endsWith('/')
+      ? window.location.pathname + 'index.html'
+      : window.location.pathname;
+    document.querySelectorAll('.site-header .main-nav a[href]').forEach((link) => {
+      const destination = new URL(link.getAttribute('href'), window.location.href);
+      if (destination.pathname === currentPagePath) {
+        link.setAttribute('aria-current', 'page');
+        const dropdown = link.closest('.nav-dropdown');
+        const trigger = dropdown && dropdown.querySelector(':scope > summary');
+        if (trigger) trigger.classList.add('is-current');
+      }
+    });
+  } catch (error) {
+    console.error('Teetop Orb shared site shell:', error);
+  }
 
   document.documentElement.classList.add('js');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

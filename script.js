@@ -327,6 +327,13 @@
         const id = url.pathname.split("/").filter(Boolean).find(part => /^\d+$/.test(part));
         return id ? { type: "embed", src: "https://player.vimeo.com/video/" + id } : null;
       }
+      if (host === "streamable.com") {
+        const parts = url.pathname.split("/").filter(Boolean);
+        const id = parts[0] === "o" || parts[0] === "e" ? parts[1] : parts[0];
+        return id && /^[a-zA-Z0-9]+$/.test(id)
+          ? { type: "embed", src: "https://streamable.com/o/" + encodeURIComponent(id) }
+          : null;
+      }
       return { type: "file", src: safeUrl };
     } catch (_) { return null; }
   };
@@ -353,7 +360,9 @@
       } else {
         const frame = document.createElement("iframe");
         frame.src = source.src;
-        frame.title = "Student video review";
+        frame.title = typeof review.title === "string" && review.title.trim()
+          ? review.title.trim()
+          : "Student video review";
         frame.loading = "lazy";
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -364,11 +373,21 @@
       info.className = "student-review-info";
       const label = document.createElement("span");
       label.className = "student-review-label";
-      label.textContent = "Student video review";
+      label.textContent = typeof review.label === "string" && review.label.trim()
+        ? review.label.trim()
+        : "Student video review";
       info.appendChild(label);
       const title = document.createElement("h3");
-      title.textContent = typeof review.studentName === "string" && review.studentName.trim() ? review.studentName.trim() : "A Teetop Orb learner";
+      title.textContent = typeof review.title === "string" && review.title.trim()
+        ? review.title.trim()
+        : (typeof review.studentName === "string" && review.studentName.trim() ? review.studentName.trim() : "A Teetop Orb learner");
       info.appendChild(title);
+      if (typeof review.description === "string" && review.description.trim()) {
+        const description = document.createElement("p");
+        description.className = "student-review-description";
+        description.textContent = review.description.trim();
+        info.appendChild(description);
+      }
       if (typeof review.programme === "string" && review.programme.trim()) {
         const programme = document.createElement("p");
         programme.className = "student-review-programme";

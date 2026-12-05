@@ -1,4 +1,4 @@
-# Teetop Orb Tech Academy — Homepage refinement V2
+# Teetop Orb Academy — Homepage refinement V2
 
 This is a static HTML/CSS/JavaScript homepage package. It preserves the academy's navy, blue, orange and pale-blue direction, with shorter copy, more image-led sections and mobile-first refinements.
 

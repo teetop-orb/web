@@ -1,10 +1,8 @@
-/* Teetop Orb project showcase
-   Reads the small, uncompressed WebP archive once and uses the same approved
-   project collection on the homepage marquee and full portfolio page. */
+/* Teetop Orb project showcase: images are served directly from the GitHub Pages project root. */
 (() => {
   "use strict";
 
-  const IMAGE_BASE = "assets/projects/";
+  const IMAGE_BASE = "/web/assets/projects/";
   const PROJECTS = [
     {
       file: "amazing-yemi-clothing-business-card.webp",
@@ -94,6 +92,13 @@
     image.loading = index < 4 ? "eager" : "lazy";
     image.decoding = "async";
     image.src = project.imageUrl;
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      const notice = document.createElement("span");
+      notice.className = "project-image-error";
+      notice.textContent = "Image unavailable";
+      card.insertBefore(notice, caption);
+    }, { once: true });
 
     const caption = document.createElement("div");
     caption.className = "project-caption";
@@ -129,6 +134,13 @@
       image.className = "portfolio-project-image";
       image.src = project.imageUrl;
       image.alt = project.alt;
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        const notice = document.createElement("p");
+        notice.className = "project-image-error";
+        notice.textContent = "Project image temporarily unavailable.";
+        card.insertBefore(notice, info);
+      }, { once: true });
       image.loading = index < 3 ? "eager" : "lazy";
       image.decoding = "async";
 
@@ -149,7 +161,7 @@
   const load = () => {
     const projects = PROJECTS.map((project) => ({
       ...project,
-      imageUrl: new URL(IMAGE_BASE + encodeURIComponent(project.file), document.baseURI).href
+      imageUrl: new URL(IMAGE_BASE + encodeURIComponent(project.file), window.location.origin).href
     }));
     renderHomepage(projects);
     renderPortfolio(projects);

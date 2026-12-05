@@ -213,7 +213,7 @@
       if (!form.reportValidity()) return;
       const values = new FormData(form);
       const message = [
-        'Hello Teetop Orb Tech Academy, I would like to ask about a programme.',
+        'Hello Teetop Orb Academy, I would like to ask about a programme.',
         `Name: ${String(values.get('name') || '').trim()}`,
         `Phone: ${String(values.get('phone') || '').trim()}`,
         `Interested in: ${String(values.get('interest') || '').trim()}`,

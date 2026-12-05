@@ -1785,3 +1785,34 @@ body p {
   border-radius:2px;
 }
 #programme-enquiry-form{scroll-margin-top:110px}
+
+
+/* Portfolio gallery fix: legacy placeholder rules must never collapse project images. */
+.project-portfolio-item img.portfolio-project-image{
+  display:block!important;
+  width:100%!important;
+  height:280px!important;
+  min-height:280px!important;
+  max-height:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  object-fit:contain!important;
+  background:#eef2f7!important;
+}
+.project-portfolio-item:not(.has-image) img.portfolio-project-image{
+  height:280px!important;
+  min-height:280px!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+.project-portfolio-item:not(.has-image)>div:before{
+  content:none!important;
+  display:none!important;
+}
+@media(max-width:680px){
+  .project-portfolio-item img.portfolio-project-image,
+  .project-portfolio-item:not(.has-image) img.portfolio-project-image{
+    height:250px!important;
+    min-height:250px!important;
+  }
+}

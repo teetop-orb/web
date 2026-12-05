@@ -649,7 +649,7 @@
 .about-page{overflow:hidden;background:#f4f7fb}
 .about-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:640px;overflow:hidden;background:#071d42;color:#fff}
 .about-hero:before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,rgba(5,22,52,.96) 0%,rgba(5,22,52,.86) 43%,rgba(5,22,52,.42) 72%,rgba(5,22,52,.18) 100%),linear-gradient(0deg,rgba(5,22,52,.32),transparent 60%)}
-.about-hero-image{position:absolute;z-index:-1;inset:0;background-image:url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=88");background-size:cover;background-position:center 44%;transform:scale(1.015)}
+.about-hero-image{position:absolute;z-index:-1;inset:0;background-image:url("https://teetop-orb.github.io/web/assets/about%20us%20banner.png");background-size:cover;background-position:center 44%;transform:scale(1.015)}
 .about-hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:82px;padding-bottom:90px}
 .about-hero-copy{max-width:720px}
 .about-breadcrumb{display:flex;gap:10px;align-items:center;margin-bottom:35px;color:#b9cce6;font-size:.64rem;font-weight:800;letter-spacing:.15em}

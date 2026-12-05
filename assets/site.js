@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const requested = new URLSearchParams(window.location.search).get('programme');
   const select = document.getElementById('programme-select');
   if (!requested || !select) return;
-  const normalize = value => String(value || '').trim().toLowerCase().replace(/\\s+/g, ' ');
+  const normalize = value => String(value || '').trim().toLowerCase().replace(/&/g, 'and').replace(/\s+/g, ' ');
   const wanted = normalize(requested);
   const options = Array.from(select.options);
   const match = options.find(option => normalize(option.textContent) === wanted)

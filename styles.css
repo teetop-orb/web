@@ -1766,3 +1766,22 @@ body p {
   .project-portfolio-item .portfolio-project-image{height:250px}
 }
 @media(prefers-reduced-motion:reduce){.project-card-real,.project-card-real:hover{transform:none}}
+
+/* Clickable programme enquiry link and direct form navigation */
+.program-facts-grid .programme-enquiry-link{
+  color:var(--blue);
+  text-decoration:underline;
+  text-decoration-color:var(--orange);
+  text-decoration-thickness:2px;
+  text-underline-offset:4px;
+}
+.program-facts-grid .programme-enquiry-link:hover,
+.program-facts-grid .programme-enquiry-link:focus-visible{
+  color:var(--orange);
+}
+.program-facts-grid .programme-enquiry-link:focus-visible{
+  outline:3px solid rgba(245,130,32,.28);
+  outline-offset:4px;
+  border-radius:2px;
+}
+#programme-enquiry-form{scroll-margin-top:110px}

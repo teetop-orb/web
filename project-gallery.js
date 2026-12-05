@@ -4,7 +4,7 @@
 (() => {
   "use strict";
 
-  const ARCHIVE_URL = "assets/projects/teetop-orb-project-portfolio-optimized.zip";
+  const IMAGE_BASE = "assets/projects/";
   const PROJECTS = [
     {
       file: "amazing-yemi-clothing-business-card.webp",
@@ -71,7 +71,6 @@
     }
   ];
 
-  const objectUrls = [];
   const homepageTrack = document.getElementById("project-showcase-track");
   const portfolioGrid = document.getElementById("projects-portfolio");
   const statusElements = document.querySelectorAll("[data-project-status]");
@@ -82,50 +81,6 @@
       element.textContent = message;
       element.hidden = !message;
     });
-  };
-
-  const readArchive = (buffer) => {
-    const bytes = new Uint8Array(buffer);
-    const view = new DataView(buffer);
-    const decoder = new TextDecoder("utf-8");
-    const images = new Map();
-    let offset = 0;
-
-    while (offset + 30 <= bytes.length) {
-      const signature = view.getUint32(offset, true);
-      if (signature === 0x02014b50 || signature === 0x06054b50) break;
-      if (signature !== 0x04034b50) {
-        throw new Error("The project archive contains an unreadable entry.");
-      }
-
-      const flags = view.getUint16(offset + 6, true);
-      const method = view.getUint16(offset + 8, true);
-      const compressedSize = view.getUint32(offset + 18, true);
-      const originalSize = view.getUint32(offset + 22, true);
-      const nameLength = view.getUint16(offset + 26, true);
-      const extraLength = view.getUint16(offset + 28, true);
-      const nameStart = offset + 30;
-      const dataStart = nameStart + nameLength + extraLength;
-      const dataEnd = dataStart + compressedSize;
-
-      if ((flags & 0x08) !== 0 || method !== 0 || compressedSize !== originalSize) {
-        throw new Error("The project archive must contain uncompressed WebP images.");
-      }
-      if (dataEnd > bytes.length) {
-        throw new Error("A project image in the archive is incomplete.");
-      }
-
-      const name = decoder.decode(bytes.subarray(nameStart, nameStart + nameLength));
-      if (name.startsWith("projects/") && name.toLowerCase().endsWith(".webp")) {
-        const filename = name.split("/").pop();
-        const blob = new Blob([bytes.slice(dataStart, dataEnd)], { type: "image/webp" });
-        const url = URL.createObjectURL(blob);
-        objectUrls.push(url);
-        images.set(filename, url);
-      }
-      offset = dataEnd;
-    }
-    return images;
   };
 
   const createProjectCard = (project, index, duplicate) => {
@@ -191,31 +146,15 @@
     });
   };
 
-  const load = async () => {
-    setStatus("Loading the project collection…");
-    try {
-      const response = await fetch(ARCHIVE_URL, { cache: "force-cache" });
-      if (!response.ok) {
-        throw new Error("The project image package has not yet been uploaded to the website repository.");
-      }
-      const images = readArchive(await response.arrayBuffer());
-      const projects = PROJECTS
-        .filter((project) => images.has(project.file))
-        .map((project) => ({ ...project, imageUrl: images.get(project.file) }));
-
-      if (projects.length !== PROJECTS.length) {
-        throw new Error("Some project images are missing from the uploaded archive.");
-      }
-      renderHomepage(projects);
-      renderPortfolio(projects);
-      setStatus("");
-    } catch (error) {
-      setStatus(error && error.message ? error.message : "The project collection could not be loaded.");
-    }
+  const load = () => {
+    const projects = PROJECTS.map((project) => ({
+      ...project,
+      imageUrl: new URL(IMAGE_BASE + encodeURIComponent(project.file), document.baseURI).href
+    }));
+    renderHomepage(projects);
+    renderPortfolio(projects);
+    setStatus("");
   };
 
-  window.addEventListener("pagehide", () => {
-    objectUrls.forEach((url) => URL.revokeObjectURL(url));
-  });
   load();
 })();

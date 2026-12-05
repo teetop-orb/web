@@ -1,4 +1,4 @@
-TEETOP ORB TECH ACADEMY — FULL WEBSITE DRAFT
+TEETOP ORB ACADEMY — FULL WEBSITE DRAFT
 
 CONTENTS
 - Responsive multi-page website with blue/orange branding
@@ -25,7 +25,7 @@ HOW TO PREVIEW
 Open index.html in a browser. Keep the assets folder and all HTML files together.
 
 BRAND DETAILS
-Teetop Orb Tech Academy
+Teetop Orb Academy
 Slogan: Building Minds, Shaping Future.
 Phone/WhatsApp: +234 906 119 5469
 Email: teetoporbacademy@gmail.com

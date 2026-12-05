@@ -103,7 +103,7 @@
     open.type = "button";
 
     const image = document.createElement("img");
-    const alt = "Graduation photograph " + photoNumber + " from Teetop Orb Tech Academy's " + year + " collection.";
+    const alt = "Graduation photograph " + photoNumber + " from Teetop Orb Academy's " + year + " collection.";
     image.src = src;
     image.alt = alt;
     image.loading = record.total < 6 ? "eager" : "lazy";

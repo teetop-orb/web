@@ -57,6 +57,9 @@
         const dropdown = link.closest('.nav-dropdown');
         const trigger = dropdown && dropdown.querySelector(':scope > summary');
         if (trigger) trigger.classList.add('is-current');
+        const subDropdown = link.closest('.nav-subdropdown');
+        const subTrigger = subDropdown && subDropdown.querySelector(':scope > summary');
+        if (subTrigger) subTrigger.classList.add('is-current');
       }
     });
   } catch (error) {

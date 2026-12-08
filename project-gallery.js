@@ -1,8 +1,8 @@
-/* Teetop Orb project showcase: images are served directly from the GitHub Pages project root. */
+/* Teetop Orb project showcase: images are served directly from the custom-domain project root. */
 (() => {
   "use strict";
 
-  const IMAGE_BASE = "/web/assets/projects/";
+  const IMAGE_BASE = "/assets/projects/";
   const PROJECTS = [
     {
       file: "amazing-yemi-clothing-business-card.webp",

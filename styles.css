@@ -2042,3 +2042,100 @@ body p {
   background:#edf3fb;
   color:#1756a9;
 }
+
+
+/* Collapsible programme category groups in the shared footer */
+.site-footer .footer-programmes-column{
+  gap:9px;
+  min-width:0;
+}
+.site-footer .footer-programme-group{
+  display:block;
+  width:100%;
+  margin:0;
+  padding:0;
+  border-bottom:1px solid rgba(255,255,255,.11);
+}
+.site-footer .footer-programme-group>summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:38px;
+  padding:9px 2px;
+  color:#d8e4f4;
+  font-size:.74rem;
+  font-weight:800;
+  line-height:1.4;
+  cursor:pointer;
+  list-style:none;
+  user-select:none;
+  transition:color .18s;
+}
+.site-footer .footer-programme-group>summary::-webkit-details-marker{
+  display:none;
+}
+.site-footer .footer-programme-group>summary::after{
+  content:"";
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  margin:0 4px 3px 0;
+  border-right:1.7px solid #ffb15d;
+  border-bottom:1.7px solid #ffb15d;
+  transform:rotate(45deg);
+  transition:transform .18s,margin .18s;
+}
+.site-footer .footer-programme-group[open]>summary{
+  color:#ffb15d;
+}
+.site-footer .footer-programme-group[open]>summary::after{
+  margin-top:7px;
+  transform:rotate(225deg);
+}
+.site-footer .footer-programme-links{
+  display:grid;
+  gap:7px;
+  padding:2px 0 13px 12px;
+  border-left:1px solid rgba(255,177,93,.35);
+  margin:0 0 6px 2px;
+}
+.site-footer .footer-column .footer-programme-links>a{
+  display:block;
+  margin:0;
+  padding:2px 0 2px 9px;
+  color:rgba(255,255,255,.72);
+  font-size:.71rem;
+  line-height:1.5;
+}
+.site-footer .footer-column .footer-programme-links>a:hover{
+  color:#ffb15d;
+  transform:translateX(3px);
+}
+.site-footer .footer-column>a.footer-programmes-all{
+  align-self:flex-start;
+  margin-top:5px;
+  padding:8px 11px;
+  border:1px solid rgba(255,177,93,.35);
+  border-radius:999px;
+  color:#ffb15d;
+  font-size:.7rem;
+  line-height:1.35;
+}
+.site-footer .footer-column>a.footer-programmes-all:hover{
+  background:rgba(255,177,93,.09);
+}
+.site-footer .footer-programme-group>summary:focus-visible,
+.site-footer .footer-programme-links>a:focus-visible{
+  outline:2px solid #ffb15d;
+  outline-offset:3px;
+}
+@media(max-width:900px){
+  .site-footer .footer-programmes-column{gap:8px}
+  .site-footer .footer-programme-group>summary{font-size:.72rem}
+}
+@media(max-width:600px){
+  .site-footer .footer-programme-group>summary{min-height:40px;padding:10px 1px;font-size:.7rem}
+  .site-footer .footer-programme-links{gap:8px;padding-bottom:12px}
+  .site-footer .footer-column .footer-programme-links>a{font-size:.69rem}
+}

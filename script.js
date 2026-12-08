@@ -163,27 +163,35 @@
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
-      const activeSubDropdown = subDropdowns.find((sub) => sub.open);
-      const activeDropdown = dropdowns.find((dropdown) => dropdown.open);
-
-      subDropdowns.forEach((sub) => { sub.open = false; });
-      dropdowns.forEach((dropdown) => { dropdown.open = false; });
 
       if (nav.classList.contains('is-open')) {
+        subDropdowns.forEach((sub) => { sub.open = false; });
+        dropdowns.forEach((dropdown) => { dropdown.open = false; });
         nav.classList.remove('is-open');
         if (navToggle) {
           navToggle.setAttribute('aria-expanded', 'false');
           navToggle.setAttribute('aria-label', 'Open navigation');
           navToggle.focus();
         }
-      } else if (activeSubDropdown) {
+        return;
+      }
+
+      const activeSubDropdown = subDropdowns.find((sub) => sub.open);
+      if (activeSubDropdown) {
+        activeSubDropdown.open = false;
         const trigger = activeSubDropdown.querySelector(':scope > summary');
         if (trigger) trigger.focus();
-      } else if (activeDropdown) {
+        return;
+      }
+
+      const activeDropdown = dropdowns.find((dropdown) => dropdown.open);
+      if (activeDropdown) {
+        activeDropdown.open = false;
         const trigger = activeDropdown.querySelector(':scope > summary');
         if (trigger) trigger.focus();
       }
     });
+
   }
 
   // Reveal sections as they enter the viewport. Content stays visible without JS.

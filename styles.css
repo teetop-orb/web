@@ -1899,3 +1899,141 @@ body p {
  .tuition-category article h3{font-size:.8rem}
  .tuition-category-heading{font-size:.82rem}
 }
+
+
+/* Nested programme navigation: category first, course links inside each category. */
+.site-header .nav-dropdown-programmes>.nav-dropdown-menu{
+  min-width:365px;
+  max-width:min(430px,92vw);
+  max-height:min(78vh,680px);
+  padding:11px;
+  gap:5px;
+}
+.site-header .nav-dropdown-programmes .nav-menu-all{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:40px;
+  margin-bottom:4px;
+  padding:10px 12px;
+  border:1px solid #dce7f4;
+  border-radius:9px;
+  background:#edf3fb;
+  color:#1756a9;
+  font-size:.76rem;
+  font-weight:850;
+}
+.site-header .nav-dropdown-programmes .nav-menu-all:hover{
+  background:#e2edf9;
+  color:#10356f;
+}
+.site-header .nav-subdropdown{
+  display:block;
+  min-width:0;
+  border-top:1px solid #edf1f6;
+}
+.site-header .nav-subdropdown>summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:43px;
+  padding:10px 11px;
+  border-radius:8px;
+  color:#294867;
+  font-size:.75rem;
+  font-weight:850;
+  line-height:1.35;
+  cursor:pointer;
+  list-style:none;
+  user-select:none;
+  transition:background .18s,color .18s;
+}
+.site-header .nav-subdropdown>summary::-webkit-details-marker{display:none}
+.site-header .nav-subdropdown>summary::after{
+  content:"";
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  margin-right:3px;
+  border-right:1.7px solid currentColor;
+  border-bottom:1.7px solid currentColor;
+  transform:rotate(45deg);
+  transition:transform .18s;
+}
+.site-header .nav-subdropdown>summary:hover,
+.site-header .nav-subdropdown[open]>summary{
+  background:#f1f5fa;
+  color:#1756a9;
+}
+.site-header .nav-subdropdown[open]>summary::after{
+  transform:rotate(225deg);
+}
+.site-header .nav-submenu{
+  display:none;
+  gap:2px;
+  margin:0 8px 8px 13px;
+  padding:4px 0 4px 10px;
+  border-left:2px solid #dce7f4;
+}
+.site-header .nav-subdropdown[open]>.nav-submenu{display:grid}
+.site-header .nav-dropdown-programmes .nav-submenu a{
+  min-height:35px;
+  padding:8px 10px;
+  color:#53677f;
+  font-size:.72rem;
+  font-weight:650;
+  line-height:1.4;
+}
+.site-header .nav-dropdown-programmes .nav-submenu a:hover,
+.site-header .nav-dropdown-programmes .nav-submenu a[aria-current="page"]{
+  background:#edf3fb;
+  color:#1756a9;
+}
+.site-header .nav-subdropdown-pathway{
+  margin-top:3px;
+  border-top:1px solid #dce6f2;
+}
+.site-header .nav-subdropdown summary:focus-visible,
+.site-header .nav-dropdown-programmes .nav-menu-all:focus-visible{
+  outline:3px solid rgba(23,86,169,.28);
+  outline-offset:2px;
+}
+@media(min-width:1241px){
+  .site-header .nav-dropdown-programmes>.nav-dropdown-menu{left:-40px}
+}
+@media(max-width:1240px){
+  .site-header .nav-dropdown-programmes>.nav-dropdown-menu{
+    position:static;
+    min-width:0;
+    max-width:none;
+    max-height:min(68vh,560px);
+    margin:0 0 10px;
+    padding:7px 9px 10px 13px;
+    overflow:auto;
+    border:0;
+    border-left:2px solid #e1eaf5;
+    border-radius:0;
+    background:#f7f9fc;
+    box-shadow:none;
+  }
+  .site-header .nav-subdropdown>summary{
+    min-height:42px;
+    padding:10px 9px;
+    font-size:.78rem;
+  }
+  .site-header .nav-dropdown-programmes .nav-submenu{
+    margin-left:10px;
+    padding-left:9px;
+  }
+  .site-header .nav-dropdown-programmes .nav-submenu a{
+    min-height:38px;
+    padding:9px 10px;
+    font-size:.75rem;
+  }
+}
+@media(max-width:760px){
+  .site-header .nav-dropdown-programmes>.nav-dropdown-menu{
+    max-height:min(65vh,540px);
+  }
+}

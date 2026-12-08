@@ -1,22 +1,176 @@
+<style>
+  /* Compact shared footer: keep links organised without a long wall of text. */
+  .site-footer{padding:36px 0 15px!important}
+  .site-footer .footer-top{grid-template-columns:1.18fr repeat(4,minmax(0,1fr));gap:24px;padding-bottom:25px;align-items:start}
+  .site-footer .footer-brand-col{min-width:0}
+  .site-footer .footer-brand-col .brand-footer .brand-image{width:154px!important;height:48px!important;max-height:50px!important}
+  .site-footer .footer-brand-col>p{margin:12px 0 12px;font-size:.81rem;line-height:1.55}
+  .site-footer .footer-contact-link{font-size:.78rem}
+  .site-footer .footer-social-block{margin-top:15px}
+  .site-footer .footer-social-heading{display:block;margin-bottom:8px;font-size:.58rem;letter-spacing:.15em;color:#a9bfdd}
+  .site-footer .footer-social-links{display:flex;align-items:center;gap:8px}
+  .site-footer .footer-social-links .social-link{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:8px!important}
+  .site-footer .footer-social-links .social-link>svg.social-mark{width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;max-width:18px!important;max-height:18px!important;flex-basis:18px!important}
+  .site-footer .footer-column{display:block;min-width:0}
+  .site-footer .footer-link-group{display:block;width:100%;margin:0;padding:0;border-bottom:1px solid rgba(255,255,255,.13)}
+  .site-footer .footer-link-group>summary,
+  .site-footer .footer-subgroup>summary{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:39px;padding:9px 2px;
+    color:#f0f5fc;font-size:.77rem;font-weight:800;line-height:1.35;cursor:pointer;list-style:none;user-select:none
+  }
+  .site-footer .footer-link-group>summary::-webkit-details-marker,
+  .site-footer .footer-subgroup>summary::-webkit-details-marker{display:none}
+  .site-footer .footer-link-group>summary:after,
+  .site-footer .footer-subgroup>summary:after{
+    content:"";flex:0 0 7px;width:7px;height:7px;margin:0 4px 3px 0;
+    border-right:1.6px solid #ffb15d;border-bottom:1.6px solid #ffb15d;transform:rotate(45deg);transition:transform .18s
+  }
+  .site-footer .footer-link-group[open]>summary,
+  .site-footer .footer-subgroup[open]>summary{color:#ffb15d}
+  .site-footer .footer-link-group[open]>summary:after,
+  .site-footer .footer-subgroup[open]>summary:after{margin-top:6px;transform:rotate(225deg)}
+  .site-footer .footer-link-panel{display:grid;gap:2px;padding:2px 0 11px 11px;margin:0 0 3px 2px;border-left:1px solid rgba(255,177,93,.3)}
+  .site-footer .footer-link-panel>a{
+    display:block;margin:0;padding:4px 7px;color:rgba(255,255,255,.75);font-size:.71rem;line-height:1.45;overflow-wrap:anywhere
+  }
+  .site-footer .footer-link-panel>a:hover{color:#ffb15d;transform:translateX(2px)}
+  .site-footer .footer-subgroup{display:block;margin:0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .site-footer .footer-subgroup:last-child{border-bottom:0}
+  .site-footer .footer-subgroup>summary{min-height:33px;padding:7px 5px;color:#cbd9eb;font-size:.69rem}
+  .site-footer .footer-subgroup .footer-link-panel{padding-bottom:8px;margin-left:4px}
+  .site-footer .footer-programmes-column{display:block;gap:0}
+  .site-footer .footer-programmes-column .footer-link-panel{gap:0}
+  .site-footer .footer-programme-group{display:block;width:100%;margin:0;padding:0;border-bottom:1px solid rgba(255,255,255,.09)}
+  .site-footer .footer-programme-group>summary{min-height:34px;padding:7px 4px;font-size:.68rem;line-height:1.35}
+  .site-footer .footer-programme-links{gap:4px;padding:2px 0 8px 8px;margin:0 0 3px 2px}
+  .site-footer .footer-column .footer-programme-links>a{padding:3px 5px;font-size:.67rem;line-height:1.4}
+  .site-footer .footer-column>a.footer-programmes-all{display:inline-block;margin-top:8px;padding:7px 10px;font-size:.66rem}
+  .site-footer .footer-bottom{padding-top:15px;font-size:.69rem}
+  .site-footer .footer-link-group>summary:focus-visible,
+  .site-footer .footer-subgroup>summary:focus-visible,
+  .site-footer .footer-programme-group>summary:focus-visible,
+  .site-footer .footer-link-panel>a:focus-visible{outline:2px solid #ffb15d;outline-offset:3px}
+  @media(max-width:900px){
+    .site-footer .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 24px}
+    .site-footer .footer-brand-col{grid-column:1/-1}
+    .site-footer .footer-brand-col>p{margin:8px 0 10px}
+  }
+  @media(max-width:600px){
+    .site-footer{padding:30px 0 13px!important}
+    .site-footer .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px;padding-bottom:22px}
+    .site-footer .footer-brand-col{grid-column:1/-1}
+    .site-footer .footer-link-group>summary{min-height:37px;padding:8px 1px;font-size:.72rem}
+    .site-footer .footer-subgroup>summary{font-size:.66rem}
+    .site-footer .footer-link-panel>a{font-size:.68rem}
+    .site-footer .footer-bottom{gap:10px;flex-wrap:wrap;font-size:.64rem}
+  }
+</style>
+
 <footer class="site-footer">
   <div class="container footer-top">
-    <div class="footer-brand-col"><a class="brand brand-footer" href="index.html" aria-label="Teetop Orb Academy home"><img class="brand-image" src="https://teetop-orb.com/assets/TEETOP%20%26%20GEN%20LOGO.png" alt="Teetop &amp; Gen logo"></a><p>Practical learning.<br>Clear guidance. Room to grow.</p><a class="footer-contact-link" href="contact.html">Talk to our team ↗</a><div class="footer-social-block"><span class="footer-social-heading">FOLLOW THE ACADEMY</span><div class="footer-social-links">
-<a class="social-link social-link-instagram" href="https://www.instagram.com/teetoporbtechacademy/" target="_blank" rel="noopener noreferrer" aria-label="Teetop Orb Academy on Instagram" title="Teetop Orb Academy on Instagram"><svg class="social-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="17.7" cy="6.5" r="1.25" fill="currentColor"/></svg><span>Instagram</span></a>
-<a class="social-link social-link-facebook" href="https://www.facebook.com/share/1DfbMrZg33/" target="_blank" rel="noopener noreferrer" aria-label="Teetop Orb Academy on Facebook" title="Teetop Orb Academy on Facebook"><svg class="social-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.4 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5V10H7v3h2.8v8h3.6Z"/></svg><span>Facebook</span></a>
-<a class="social-link social-link-tiktok" href="https://www.tiktok.com/@teetoporbacademy" target="_blank" rel="noopener noreferrer" aria-label="Teetop Orb Academy on TikTok" title="Teetop Orb Academy on TikTok"><svg class="social-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 2h3.1c.16 1.55 1.03 2.94 2.42 3.72.75.43 1.55.65 2.28.68v3.13a9.1 9.1 0 0 1-4.7-1.4v7.15a6.15 6.15 0 1 1-6.15-6.15c.43 0 .86.04 1.27.13v3.25a3.06 3.06 0 1 0 1.77 2.77V2Z"/></svg><span>TikTok</span></a>
-</div></div></div>
-    <div class="footer-column"><h3>About</h3><a href="about.html">Our story</a><a href="team.html">Our team</a><a href="academy-info.html">Academy info</a><a href="campus.html">Campus</a><a href="news.html">News</a></div>
-    <div class="footer-column footer-programmes-column"><h3>Programmes</h3>
-      <details class="footer-programme-group"><summary>1. Digital &amp; Computer Skills</summary><div class="footer-programme-links"><a href="computer-literacy.html">Computer Literacy &amp; Microsoft Office</a><a href="web-design-ecommerce.html">Web Design (E-commerce)</a><a href="web-design-coding.html">Web Design (Coding)</a></div></details>
-      <details class="footer-programme-group"><summary>2. Creative Design &amp; Media</summary><div class="footer-programme-links"><a href="graphic-design.html">Graphics Design &amp; Photoshop</a><a href="content-creation-digital-storytelling.html">Content Creation &amp; Digital Storytelling</a><a href="branding-graphic-production-printing.html">Branding, Graphic Production &amp; Printing</a></div></details>
-      <details class="footer-programme-group"><summary>3. Business &amp; Digital Marketing</summary><div class="footer-programme-links"><a href="digital-marketing.html">Digital Marketing &amp; Product Design</a><a href="business-startup.html">Business Startup &amp; Entrepreneurship</a><a href="virtual-assistant-training.html">Virtual Assistant Training</a></div></details>
-      <details class="footer-programme-group"><summary>4. Professional &amp; Business Services</summary><div class="footer-programme-links"><a href="business-registration-trademark-compliance.html">Business Registration, Trademark &amp; Compliance</a><a href="professional-writing-business-communication.html">Professional Writing &amp; Business Communication</a><a href="leadership-professional-development.html">Leadership &amp; Professional Development</a></div></details>
-      <details class="footer-programme-group"><summary>5. Career &amp; Mentorship Development</summary><div class="footer-programme-links"><a href="career-coach.html">Career Coaching &amp; Development</a><a href="freelancing-remote-work.html">Freelancing &amp; Remote Work</a><a href="mentorship-hub.html">Mentorship Hub</a></div></details>
-      <details class="footer-programme-group"><summary>Further Studies</summary><div class="footer-programme-links"><a href="hnd-to-bsc.html">HND to B.Sc. Conversion Programme</a></div></details>
-      <a class="footer-programmes-all" href="programmes.html">View the full programme catalogue ↗</a>
+    <div class="footer-brand-col">
+      <a class="brand brand-footer" href="index.html" aria-label="Teetop Orb Academy home"><img class="brand-image" src="https://teetoporb.com/assets/TEETOP%20%26%20GEN%20LOGO.png" alt="Teetop &amp; Gen logo"></a>
+      <p>Practical learning.<br>Clear guidance. Room to grow.</p>
+      <a class="footer-contact-link" href="contact.html">Talk to our team ↗</a>
+      <div class="footer-social-block">
+        <span class="footer-social-heading">FOLLOW THE ACADEMY</span>
+        <div class="footer-social-links">
+          <a class="social-link social-link-instagram" href="https://www.instagram.com/teetoporbtechacademy/" target="_blank" rel="noopener noreferrer" aria-label="Teetop Orb Academy on Instagram" title="Teetop Orb Academy on Instagram"><svg class="social-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="17.7" cy="6.5" r="1.25" fill="currentColor"/></svg><span>Instagram</span></a>
+          <a class="social-link social-link-facebook" href="https://www.facebook.com/share/1DfbMrZg33/" target="_blank" rel="noopener noreferrer" aria-label="Teetop Orb Academy on Facebook" title="Teetop Orb Academy on Facebook"><svg class="social-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.4 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5V10H7v3h2.8v8h3.6Z"/></svg><span>Facebook</span></a>
+          <a class="social-link social-link-tiktok" href="https://www.tiktok.com/@teetoporbacademy" target="_blank" rel="noopener noreferrer" aria-label="Teetop Orb Academy on TikTok" title="Teetop Orb Academy on TikTok"><svg class="social-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 2h3.1c.16 1.55 1.03 2.94 2.42 3.72.75.43 1.55.65 2.28.68v3.13a9.1 9.1 0 0 1-4.7-1.4v7.15a6.15 6.15 0 1 1-6.15-6.15c.43 0 .86.04 1.27.13v3.25a3.06 3.06 0 1 0 1.77 2.77V2Z"/></svg><span>TikTok</span></a>
+        </div>
+      </div>
     </div>
-    <div class="footer-column"><h3>Registration &amp; admissions</h3><a href="student-registration.html">Student registration</a><a href="trademark-registration.html">Trademark training</a><a href="student-updates.html">Registration overview</a><a href="admissions.html">Admissions information</a><a href="apply.html">Apply for a programme</a><a href="mode-of-study.html">Mode of study</a><a href="tuition.html">Tuition and fees</a><a href="scholarship.html">TOTA Scholarship</a></div>
-    <div class="footer-column"><h3>Student &amp; resources</h3><a href="portfolio.html">Student portfolio</a><a href="testimonials.html">Student stories</a><a href="graduation-gallery.html">Graduation gallery</a><a href="student-portal.html">Student portal</a><a href="assets/Teetop%20Orb%20Academy%20-%20Student_Handbook.pdf" download="Teetop Orb Academy - Student Handbook.pdf">Student handbook</a><a href="certificate.html">Certificates</a><a href="faq.html">FAQs</a><a href="contact.html">Contact us</a><a href="staff-portal.html">Staff portal</a><a href="privacy-policy.html">Privacy policy</a><a href="terms-of-use.html">Terms of use</a><a href="cookie-policy.html">Cookie policy</a><a href="accessibility.html">Accessibility</a></div>
+
+    <div class="footer-column">
+      <details class="footer-link-group">
+        <summary>About</summary>
+        <div class="footer-link-panel">
+          <a href="about.html">Our story</a>
+          <a href="team.html">Our team</a>
+          <a href="academy-info.html">Academy info</a>
+          <a href="campus.html">Campus</a>
+          <a href="news.html">News</a>
+        </div>
+      </details>
+    </div>
+
+    <div class="footer-column">
+      <details class="footer-link-group footer-programmes-column">
+        <summary>Programmes</summary>
+        <div class="footer-link-panel">
+          <details class="footer-programme-group"><summary>1. Digital &amp; Computer Skills</summary><div class="footer-programme-links"><a href="computer-literacy.html">Computer Literacy &amp; Microsoft Office</a><a href="web-design-ecommerce.html">Web Design (E-commerce)</a><a href="web-design-coding.html">Web Design (Coding)</a></div></details>
+          <details class="footer-programme-group"><summary>2. Creative Design &amp; Media</summary><div class="footer-programme-links"><a href="graphic-design.html">Graphics Design &amp; Photoshop</a><a href="content-creation-digital-storytelling.html">Content Creation &amp; Digital Storytelling</a><a href="branding-graphic-production-printing.html">Branding, Graphic Production &amp; Printing</a></div></details>
+          <details class="footer-programme-group"><summary>3. Business &amp; Digital Marketing</summary><div class="footer-programme-links"><a href="digital-marketing.html">Digital Marketing &amp; Product Design</a><a href="business-startup.html">Business Startup &amp; Entrepreneurship</a><a href="virtual-assistant-training.html">Virtual Assistant Training</a></div></details>
+          <details class="footer-programme-group"><summary>4. Professional &amp; Business Services</summary><div class="footer-programme-links"><a href="business-registration-trademark-compliance.html">Business Registration, Trademark &amp; Compliance</a><a href="professional-writing-business-communication.html">Professional Writing &amp; Business Communication</a><a href="leadership-professional-development.html">Leadership &amp; Professional Development</a></div></details>
+          <details class="footer-programme-group"><summary>5. Career &amp; Mentorship Development</summary><div class="footer-programme-links"><a href="career-coach.html">Career Coaching &amp; Development</a><a href="freelancing-remote-work.html">Freelancing &amp; Remote Work</a><a href="mentorship-hub.html">Mentorship Hub</a></div></details>
+          <details class="footer-programme-group"><summary>Additional Academic Pathway</summary><div class="footer-programme-links"><a href="hnd-to-bsc.html">HND to B.Sc. Conversion Programme</a></div></details>
+          <a class="footer-programmes-all" href="programmes.html">View the full programme catalogue ↗</a>
+        </div>
+      </details>
+    </div>
+
+    <div class="footer-column">
+      <details class="footer-link-group">
+        <summary>Registration &amp; admissions</summary>
+        <div class="footer-link-panel">
+          <details class="footer-subgroup">
+            <summary>Register &amp; apply</summary>
+            <div class="footer-link-panel">
+              <a href="student-registration.html">Student registration</a>
+              <a href="student-updates.html">Registration overview</a>
+              <a href="admissions.html">Admissions information</a>
+              <a href="apply.html">Apply for a programme</a>
+            </div>
+          </details>
+          <details class="footer-subgroup">
+            <summary>Study information</summary>
+            <div class="footer-link-panel">
+              <a href="trademark-registration.html">Trademark training</a>
+              <a href="mode-of-study.html">Mode of study</a>
+              <a href="tuition.html">Tuition and fees</a>
+              <a href="scholarship.html">TOTA Scholarship</a>
+            </div>
+          </details>
+        </div>
+      </details>
+    </div>
+
+    <div class="footer-column">
+      <details class="footer-link-group">
+        <summary>Student &amp; resources</summary>
+        <div class="footer-link-panel">
+          <details class="footer-subgroup">
+            <summary>Student links</summary>
+            <div class="footer-link-panel">
+              <a href="portfolio.html">Student portfolio</a>
+              <a href="testimonials.html">Student stories</a>
+              <a href="graduation-gallery.html">Graduation gallery</a>
+              <a href="student-portal.html">Student portal</a>
+              <a href="assets/Teetop%20Orb%20Academy%20-%20Student_Handbook.pdf" download="Teetop Orb Academy - Student Handbook.pdf">Student handbook</a>
+              <a href="certificate.html">Certificates</a>
+              <a href="faq.html">FAQs</a>
+              <a href="contact.html">Contact us</a>
+              <a href="staff-portal.html">Staff portal</a>
+            </div>
+          </details>
+          <details class="footer-subgroup">
+            <summary>Policies &amp; accessibility</summary>
+            <div class="footer-link-panel">
+              <a href="privacy-policy.html">Privacy policy</a>
+              <a href="terms-of-use.html">Terms of use</a>
+              <a href="cookie-policy.html">Cookie policy</a>
+              <a href="accessibility.html">Accessibility</a>
+            </div>
+          </details>
+        </div>
+      </details>
+    </div>
   </div>
-  <div class="container footer-bottom"><span>© <span id="year"></span> Teetop Orb Academy</span><span>Ibadan, Nigeria</span><a href="#top">Back to top ↑</a></div>
+
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> Teetop Orb Academy</span>
+    <span>Ibadan, Nigeria</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
 </footer>

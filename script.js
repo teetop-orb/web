@@ -37,7 +37,7 @@
       try {
         const styleUrl = new URL(stylesheet.href);
         if (styleUrl.pathname.endsWith('/styles.css')) {
-          styleUrl.searchParams.set('v', '20261205-portfolio-images-visible-v4');
+          styleUrl.searchParams.set('v', '20261208-nested-programme-dropdowns-v1');
           stylesheet.href = styleUrl.href;
         }
       } catch (_) { /* Keep external font and other stylesheets unchanged. */ }

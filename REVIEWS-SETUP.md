@@ -31,7 +31,7 @@ The publishable key is intended for the browser because Row Level Security restr
 
 ## 3. Database migration (already applied)
 
-The migration `student_reviews_setup` and the follow-up `harden_review_policies` have been applied to the Supabase project. Public visitors can read published reviews, but cannot directly insert, update, or delete reviews. Only authorised administrators can moderate existing records.
+The migrations `student_reviews_setup`, `harden_review_policies`, and `review_rate_limit_policy_and_index` have been applied to the Supabase project. Public visitors can read published reviews, but cannot directly insert, update, or delete reviews. Only authorised administrators can moderate existing records.
 
 ## 4. Edge Function (already deployed)
 

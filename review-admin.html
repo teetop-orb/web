@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10356f">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Review Administration | Teetop Orb Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261210-student-reviews-v1">
+  <link rel="icon" type="image/jpeg" href="https://teetoporb.com/assets/teetop-logo.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+  <main id="main" class="review-admin-page">
+    <section class="inner-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">HOME</a> / PRIVATE ADMINISTRATION</div>
+        <span class="eyebrow eyebrow-light">ACADEMY ADMINISTRATION</span>
+        <h1>Review<br><span>management.</span></h1>
+        <p>Private tools for authorised Teetop Orb Academy review administrators.</p>
+      </div>
+    </section>
+    <section class="section section-white">
+      <div class="container">
+        <div class="review-admin-login" id="review-admin-login-panel">
+          <span class="eyebrow">AUTHORISED ACCESS ONLY</span>
+          <h2>Administrator sign in.</h2>
+          <p>Use the administrator account created in your Supabase project. Public student accounts cannot access this dashboard.</p>
+          <form id="review-admin-login-form">
+            <label for="review-admin-email">Administrator email</label>
+            <input id="review-admin-email" type="email" autocomplete="username" required>
+            <label for="review-admin-password">Password</label>
+            <input id="review-admin-password" type="password" autocomplete="current-password" required>
+            <button class="button button-orange" type="submit">Sign in</button>
+            <p id="review-admin-login-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <section class="review-admin-dashboard" id="review-admin-dashboard" hidden>
+          <div class="review-admin-heading">
+            <div><span class="eyebrow">STUDENT FEEDBACK</span><h2>Manage reviews.</h2><p id="review-admin-user"></p></div>
+            <button class="button button-blue" type="button" id="review-admin-logout">Sign out</button>
+          </div>
+          <div class="review-admin-stats">
+            <article><strong id="admin-total">0</strong><span>Total reviews</span></article>
+            <article><strong id="admin-published">0</strong><span>Published</span></article>
+            <article><strong id="admin-hidden">0</strong><span>Hidden</span></article>
+            <article><strong id="admin-average">—</strong><span>Average rating</span></article>
+          </div>
+          <div class="review-admin-toolbar">
+            <label for="review-admin-filter">Show
+              <select id="review-admin-filter"><option value="all">All reviews</option><option value="published">Published</option><option value="hidden">Hidden</option></select>
+            </label>
+            <button class="button button-blue" type="button" id="review-admin-refresh">Refresh reviews</button>
+          </div>
+          <div id="review-admin-list" class="review-admin-list" aria-live="polite"><p>Loading reviews…</p></div>
+          <p id="review-admin-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+  <script src="reviews-config.js?v=20261210-student-reviews-v1" defer></script>
+  <script src="script.js?v=20261210-student-reviews-v1" defer></script>
+  <script src="review-admin.js?v=20261210-student-reviews-v1" defer></script>
+</body>
+</html>

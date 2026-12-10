@@ -2279,3 +2279,8 @@ body p {
  .review-admin-toolbar select{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.review-rating-options label span{transition:none}}
+
+.reviews-global-stats{display:grid;gap:1px;min-width:95px;padding:10px 13px;border-left:1px solid rgba(255,255,255,.2)}
+.reviews-global-stats strong{color:#fff;font:800 1.35rem/1.15 Manrope;letter-spacing:-.04em}
+.reviews-global-stats small{color:#b8c9df;font-size:.61rem}
+@media(max-width:680px){.reviews-global-stats{display:flex;align-items:center;gap:10px;padding:0;border:0}.reviews-global-stats strong{font-size:1.15rem}}

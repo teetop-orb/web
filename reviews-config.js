@@ -4,9 +4,9 @@
  * browser use. NEVER put a Supabase service-role/secret key or Turnstile
  * secret key in this file.
  *
- * Fill these three values after creating the Supabase project and Turnstile
- * widget. Until then, the site shows the review layout but keeps submissions
- * disabled and does not display invented review content.
+ * The Supabase project URL and publishable key are configured.
+ * Add the public Cloudflare Turnstile site key here after creating the widget.
+ * The private Turnstile secret belongs in Supabase Edge Function Secrets.
  */
 window.TEETOP_REVIEWS_CONFIG = Object.freeze({
   supabaseUrl: "https://yxjgxurmuwagzjwmthxn.supabase.co",

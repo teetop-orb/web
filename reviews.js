@@ -81,12 +81,21 @@
     link.className = 'button button-orange';
     link.href = 'reviews.html' + (currentProgramme ? '?programme=' + encodeURIComponent(currentProgramme) : '') + '#write-a-review';
     link.textContent = 'Write a review →';
+    const stats = document.createElement('div');
+    stats.className = 'reviews-global-stats';
+    const average = document.createElement('strong');
+    average.id = 'site-review-average';
+    average.textContent = '—';
+    const count = document.createElement('small');
+    count.id = 'site-review-total';
+    count.textContent = 'student reviews';
+    stats.append(average, count);
     const browse = document.createElement('a');
     browse.className = 'reviews-global-text-link';
     browse.href = 'reviews.html';
     browse.textContent = 'Read student reviews ↗';
     actions.append(link, browse);
-    inner.append(copy, actions);
+    inner.append(copy, stats, actions);
     section.append(inner);
     footer.parentNode.insertBefore(section, footer);
   };
@@ -168,30 +177,40 @@
   const loadPublishedReviews = async () => {
     const homeGrid = byId('home-review-grid');
     const reviewGrid = byId('review-card-grid');
-    if (!homeGrid && !reviewGrid) return;
+    const globalAverage = byId('site-review-average');
+    const needsCards = Boolean(homeGrid || reviewGrid);
+    if (!needsCards && !globalAverage) return;
+
     if (!hasBackend) {
       const message = 'The secure review database is not connected yet. Published student reviews will appear here after setup.';
       if (homeGrid) setText(homeGrid.querySelector('.reviews-loading'), message);
       if (reviewGrid) setText(reviewGrid.querySelector('.reviews-loading'), message);
       setText(byId('reviews-average'), '—');
-      setText(byId('reviews-total'), '0');
+      setText(byId('reviews-total'), '—');
       setText(byId('home-review-average'), '—');
-      setText(byId('home-review-total'), '0');
+      setText(byId('home-review-total'), '—');
+      setText(globalAverage, '—');
+      setText(byId('site-review-total'), 'Student reviews');
       return;
     }
 
     try {
-      const [reviewResponse, statsResponse] = await Promise.all([
-        fetch(supabaseUrl + '/rest/v1/student_reviews?select=id,student_name,programme,rating,review_text,created_at&status=eq.published&order=created_at.desc&limit=120', { headers: apiHeaders, cache: 'no-store' }),
+      const requests = [
         fetch(supabaseUrl + '/rest/v1/rpc/get_public_review_stats', {
           method: 'POST',
           headers: { ...apiHeaders, 'Content-Type': 'application/json' },
           body: '{}',
           cache: 'no-store'
         })
-      ]);
-      if (!reviewResponse.ok) throw new Error('Reviews could not be loaded.');
-      allReviews = await reviewResponse.json();
+      ];
+      if (needsCards) {
+        requests.push(fetch(supabaseUrl + '/rest/v1/student_reviews?select=id,student_name,programme,rating,review_text,created_at&status=eq.published&order=created_at.desc&limit=120', { headers: apiHeaders, cache: 'no-store' }));
+      }
+      const responses = await Promise.all(requests);
+      const statsResponse = responses[0];
+      const reviewResponse = needsCards ? responses[1] : null;
+      if (reviewResponse && !reviewResponse.ok) throw new Error('Reviews could not be loaded.');
+      allReviews = reviewResponse ? await reviewResponse.json() : [];
       const statsData = statsResponse.ok ? await statsResponse.json() : null;
       const stats = Array.isArray(statsData) ? statsData[0] : statsData;
       const total = stats && Number.isFinite(Number(stats.total_reviews)) ? Number(stats.total_reviews) : allReviews.length;
@@ -201,6 +220,8 @@
       setText(byId('reviews-total'), String(total));
       setText(byId('home-review-average'), average);
       setText(byId('home-review-total'), String(total));
+      setText(globalAverage, average);
+      setText(byId('site-review-total'), total + (total === 1 ? ' student review' : ' student reviews'));
       const filter = byId('reviews-filter');
       if (filter && filter.options.length <= 1) {
         programmes.forEach((programme) => {
@@ -210,7 +231,7 @@
           filter.append(option);
         });
       }
-      renderCards(homeGrid, allReviews.slice(0, 3));
+      if (homeGrid) renderCards(homeGrid, allReviews.slice(0, 3));
       if (reviewGrid) applyFilter();
     } catch (error) {
       if (homeGrid) setText(homeGrid.querySelector('.reviews-loading'), 'We could not load student reviews at the moment. Please try again later.');
@@ -218,7 +239,6 @@
       setText(byId('reviews-list-status'), error.message || 'Reviews are temporarily unavailable.');
     }
   };
-
   const setupSubmissionForm = () => {
     const form = byId('student-review-form');
     if (!form) return;

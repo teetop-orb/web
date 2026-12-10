@@ -219,7 +219,7 @@
       const statsData = statsResponse.ok ? await statsResponse.json() : null;
       const stats = Array.isArray(statsData) ? statsData[0] : statsData;
       const total = stats && Number.isFinite(Number(stats.total_reviews)) ? Number(stats.total_reviews) : allReviews.length;
-      const average = stats && Number.isFinite(Number(stats.average_rating)) ? Number(stats.average_rating).toFixed(1) : (allReviews.length ? (allReviews.reduce((sum, item) => sum + Number(item.rating), 0) / allReviews.length).toFixed(1) : '—');
+      const average = total > 0 && stats && Number.isFinite(Number(stats.average_rating)) ? Number(stats.average_rating).toFixed(1) : (allReviews.length ? (allReviews.reduce((sum, item) => sum + Number(item.rating), 0) / allReviews.length).toFixed(1) : '—');
 
       setText(byId('reviews-average'), average);
       setText(byId('reviews-total'), String(total));

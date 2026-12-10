@@ -160,11 +160,25 @@
       dashboard.hidden = true;
     };
     const showDashboard = async () => {
-      loginPanel.hidden = true;
-      dashboard.hidden = false;
-      const session = getSession();
-      el('review-admin-user').textContent = session && session.user && session.user.email ? 'Signed in as ' + session.user.email : 'Authorised administrator';
-      await loadReviews();
+      try {
+        const session = await refreshSession();
+        if (!session) throw new Error('Please sign in again.');
+        const profile = await request('/auth/v1/user', {}, session);
+        const membership = profile && profile.id
+          ? await request('/rest/v1/review_admins?select=user_id&user_id=eq.' + encodeURIComponent(profile.id), {}, session)
+          : [];
+        if (!Array.isArray(membership) || !membership.length) {
+          throw new Error('This account is not authorised to manage student reviews.');
+        }
+        loginPanel.hidden = true;
+        dashboard.hidden = false;
+        el('review-admin-user').textContent = session && session.user && session.user.email ? 'Signed in as ' + session.user.email : 'Authorised administrator';
+        await loadReviews();
+      } catch (error) {
+        clearSession();
+        showLogin();
+        loginStatus.textContent = error.message || 'Please sign in with an authorised review administrator account.';
+      }
     };
 
     loginForm.addEventListener('submit', async (event) => {

@@ -316,13 +316,20 @@
         }
       };
 
-      if (!hasBackend) {
-        setStatus('The review database is not connected. Please contact the Academy.', true);
-      } else if (!String(config.turnstileSiteKey || '').trim()) {
-        setStatus('The security check is not configured yet. Please contact the Academy.', true);
-      } else if (window.turnstile) {
-        renderWidget();
-      } else {
+      const loadTurnstile = () => {
+        if (!hasBackend) {
+          setStatus('The review database is not connected. Please contact the Academy.', true);
+          return;
+        }
+        if (!String(config.turnstileSiteKey || '').trim()) {
+          setStatus('The security check is not configured yet. Please contact the Academy.', true);
+          return;
+        }
+        if (window.turnstile) {
+          renderWidget();
+          return;
+        }
+
         setStatus('Loading security check…');
         const loadFailed = () => setStatus('Cloudflare security protection could not load. Allow challenges.cloudflare.com and reload this page.', true);
         const existing = document.querySelector('script[data-teetop-turnstile]');
@@ -344,8 +351,24 @@
             setStatus('Cloudflare security protection is taking too long to load. Check your connection or browser extensions, then reload.', true);
           }
         }, 10000);
-      }
+      };
 
+      setStatus('The security check loads as you reach this form.');
+      form.addEventListener('focusin', loadTurnstile, { once: true });
+      form.addEventListener('pointerdown', loadTurnstile, { once: true });
+      if ('IntersectionObserver' in window) {
+        const securityObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              observer.unobserve(entry.target);
+              loadTurnstile();
+            }
+          });
+        }, { rootMargin: '260px 0px' });
+        securityObserver.observe(turnstileContainer);
+      } else {
+        loadTurnstile();
+      }
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!form.reportValidity()) return;

@@ -49,10 +49,8 @@
 
   const byId = (id) => document.getElementById(id);
   const setText = (node, value) => { if (node) node.textContent = value; };
-  const apiHeaders = {
-    apikey: anonKey,
-    Authorization: 'Bearer ' + anonKey
-  };
+  // Publishable keys are API keys, not JWTs: send them only via apikey.
+  const apiHeaders = { apikey: anonKey };
 
   const addGlobalReviewPrompt = () => {
     const existingPrompt = document.querySelector('.reviews-global-prompt');

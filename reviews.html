@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10356f">
+  <meta name="description" content="Read and share student reviews of Teetop Orb Academy. Explore real learner experiences and rate your programme.">
+  <title>Student Reviews | Teetop Orb Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261210-student-reviews-v1">
+  <link rel="icon" type="image/jpeg" href="https://teetoporb.com/assets/teetop-logo.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+  <main id="main">
+    <section class="inner-hero reviews-page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">HOME</a> / STUDENT REVIEWS</div>
+        <span class="eyebrow eyebrow-light">STUDENT VOICES</span>
+        <h1>Experiences worth<br><span>sharing.</span></h1>
+        <p>Read feedback from learners and share your own experience with Teetop Orb Academy.</p>
+      </div>
+    </section>
+
+    <section class="section section-white reviews-page-section">
+      <div class="container">
+        <div class="reviews-summary-panel" aria-live="polite">
+          <div><span class="eyebrow">OUR LEARNING COMMUNITY</span><h2>Student feedback, <span>in their words.</span></h2><p>Every published review is shared with the learner's permission.</p></div>
+          <div class="reviews-summary-stats">
+            <div><strong id="reviews-average">—</strong><span class="review-stars" aria-label="Average rating">★★★★★</span><small>Average rating</small></div>
+            <div><strong id="reviews-total">—</strong><small>Published reviews</small></div>
+          </div>
+        </div>
+
+        <div class="reviews-page-layout">
+          <section class="reviews-list-panel" aria-labelledby="reviews-list-title">
+            <div class="reviews-list-heading">
+              <div><span class="eyebrow">LEARNER EXPERIENCES</span><h2 id="reviews-list-title">Recent reviews</h2></div>
+              <label class="reviews-filter-label" for="reviews-filter">Programme
+                <select id="reviews-filter"><option value="">All programmes</option></select>
+              </label>
+            </div>
+            <div class="review-card-grid" id="review-card-grid" aria-live="polite">
+              <p class="reviews-loading">Loading published reviews…</p>
+            </div>
+            <p class="reviews-list-status" id="reviews-list-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <aside class="review-form-card" id="write-a-review" aria-labelledby="review-form-title">
+            <span class="eyebrow">SHARE YOUR EXPERIENCE</span>
+            <h2 id="review-form-title">Write a review.</h2>
+            <p class="review-form-intro">Tell us what learning at Teetop Orb Academy has been like for you. Please share an honest and respectful account.</p>
+            <form id="student-review-form" novalidate>
+              <label for="review-student-name">Your name</label>
+              <input id="review-student-name" name="studentName" type="text" minlength="2" maxlength="70" autocomplete="name" placeholder="Enter the name you want displayed" required>
+
+              <label for="review-programme">Programme attended</label>
+              <select id="review-programme" name="programme" required>
+                <option value="">Choose your programme</option>
+                <option>Computer Literacy &amp; Microsoft Office Applications</option>
+                <option>Web Design (E-commerce)</option>
+                <option>Web Design (Coding)</option>
+                <option>Graphics Design &amp; Photoshop</option>
+                <option>Content Creation &amp; Digital Storytelling</option>
+                <option>Branding, Graphic Production &amp; Printing</option>
+                <option>Digital Marketing &amp; Product Design</option>
+                <option>Business Startup &amp; Entrepreneurship</option>
+                <option>Virtual Assistant Training</option>
+                <option>Business Registration, Trademark &amp; Compliance Training</option>
+                <option>Professional Writing &amp; Business Communication</option>
+                <option>Leadership &amp; Professional Development</option>
+                <option>Career Coaching &amp; Development</option>
+                <option>Freelancing &amp; Remote Work</option>
+                <option>Mentorship Hub</option>
+                <option>HND to B.Sc. Conversion Programme</option>
+              </select>
+
+              <fieldset class="review-rating-fieldset">
+                <legend>Your rating</legend>
+                <div class="review-rating-options">
+                  <label><input type="radio" name="rating" value="5" required><span aria-hidden="true">★</span><small>5</small></label>
+                  <label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><small>4</small></label>
+                  <label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><small>3</small></label>
+                  <label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><small>2</small></label>
+                  <label><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><small>1</small></label>
+                </div>
+              </fieldset>
+
+              <label for="review-text">Your review</label>
+              <textarea id="review-text" name="reviewText" rows="5" minlength="20" maxlength="1200" placeholder="Share what you learned and what your experience was like (20–1,200 characters)." required></textarea>
+              <small class="review-character-hint">Please do not include private contact details.</small>
+
+              <div class="review-consent">
+                <input id="review-consent" name="consent" type="checkbox" required>
+                <label for="review-consent">I give Teetop Orb Academy permission to publish this review with the name and programme shown above.</label>
+              </div>
+
+              <div class="review-honeypot" aria-hidden="true">
+                <label for="review-website">Leave this field empty</label>
+                <input id="review-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="review-turnstile" id="review-turnstile"></div>
+              <button class="button button-orange button-full" id="review-submit" type="submit" disabled>Submit my review <span>→</span></button>
+              <p class="review-form-status" id="review-form-status" role="status" aria-live="polite">The secure review service is being connected. Review submissions will open when setup is complete.</p>
+              <p class="review-privacy-note">Your review is public after submission. We do not ask for your phone number or email address on this form.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+  <script src="reviews-config.js?v=20261210-student-reviews-v1" defer></script>
+  <script src="script.js?v=20261210-student-reviews-v1" defer></script>
+</body>
+</html>

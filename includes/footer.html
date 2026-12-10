@@ -64,6 +64,28 @@
     .site-footer .footer-link-panel>a{font-size:.68rem}
     .site-footer .footer-bottom{gap:10px;flex-wrap:wrap;font-size:.64rem}
   }
+
+  /* Shared student review invitation, visible on all pages through the injected footer. */
+  .site-footer .footer-review-invitation{margin:0 0 26px;padding:25px 0;background:#09244b}
+  .site-footer .footer-review-invitation .reviews-global-prompt-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
+  .site-footer .footer-review-invitation .reviews-global-prompt-copy{max-width:570px}
+  .site-footer .footer-review-invitation .eyebrow{margin-bottom:7px;color:#bfd6fa}
+  .site-footer .footer-review-invitation h2{margin:0 0 5px;color:#fff;font:800 clamp(1.25rem,2.5vw,1.75rem)/1.15 Manrope;letter-spacing:-.045em}
+  .site-footer .footer-review-invitation p{margin:0;color:#c5d5ea;font-size:.76rem;line-height:1.6}
+  .site-footer .footer-review-invitation .reviews-global-stats{display:grid;gap:2px;min-width:88px;padding:7px 12px;border-left:1px solid rgba(255,255,255,.2)}
+  .site-footer .footer-review-invitation .reviews-global-stats strong{color:#fff;font:800 1.25rem/1.15 Manrope}
+  .site-footer .footer-review-invitation .reviews-global-stats small{color:#b8c9df;font-size:.6rem}
+  .site-footer .footer-review-invitation .reviews-global-prompt-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+  .site-footer .footer-review-invitation .button{min-height:40px;padding:9px 14px;font-size:.7rem}
+  .site-footer .footer-review-invitation .reviews-global-text-link{color:#ffd09d;font-size:.7rem;font-weight:800;white-space:nowrap}
+  @media(max-width:760px){
+    .site-footer .footer-review-invitation{padding:20px 0;margin-bottom:22px}
+    .site-footer .footer-review-invitation .reviews-global-prompt-inner{align-items:flex-start;flex-wrap:wrap}
+    .site-footer .footer-review-invitation .reviews-global-prompt-copy{flex:1 1 100%}
+    .site-footer .footer-review-invitation .reviews-global-stats{display:flex;align-items:center;gap:9px;padding:0;border:0}
+    .site-footer .footer-review-invitation .reviews-global-stats strong{font-size:1.05rem}
+    .site-footer .footer-review-invitation .reviews-global-prompt-actions{flex:1 1 100%}
+  }
 </style>
 
 <footer class="site-footer">

@@ -37,7 +37,7 @@
       try {
         const styleUrl = new URL(stylesheet.href);
         if (styleUrl.pathname.endsWith('/styles.css')) {
-          styleUrl.searchParams.set('v', '20261210-turnstile-sitekey-v3');
+          styleUrl.searchParams.set('v', '20261210-review-form-feedback-v4');
           stylesheet.href = styleUrl.href;
         }
       } catch (_) { /* Keep external font and other stylesheets unchanged. */ }
@@ -554,7 +554,7 @@
   // Load the shared student review experience on every page using this shell.
   const loadStudentReviews = () => {
     const reviewScript = document.createElement('script');
-    reviewScript.src = new URL('reviews.js?v=20261210-turnstile-sitekey-v3', document.baseURI).href;
+    reviewScript.src = new URL('reviews.js?v=20261210-review-form-feedback-v4', document.baseURI).href;
     reviewScript.defer = true;
     document.body.append(reviewScript);
   };
@@ -562,7 +562,7 @@
     loadStudentReviews();
   } else {
     const configScript = document.createElement('script');
-    configScript.src = new URL('reviews-config.js?v=20261210-turnstile-sitekey-v3', document.baseURI).href;
+    configScript.src = new URL('reviews-config.js?v=20261210-review-form-feedback-v4', document.baseURI).href;
     configScript.addEventListener('load', loadStudentReviews, { once: true });
     configScript.addEventListener('error', () => console.error('Teetop Orb review configuration could not be loaded.'), { once: true });
     document.head.append(configScript);

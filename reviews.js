@@ -55,8 +55,15 @@
   };
 
   const addGlobalReviewPrompt = () => {
+    const existingPrompt = document.querySelector('.reviews-global-prompt');
+    if (existingPrompt) {
+      const writeLink = existingPrompt.querySelector('[data-review-write-link]');
+      if (writeLink && currentProgramme) {
+        writeLink.href = 'reviews.html?programme=' + encodeURIComponent(currentProgramme) + '#write-a-review';
+      }
+      return;
+    }
     if (!document.querySelector('main') || currentPath.endsWith('/reviews.html') || currentPath.endsWith('/review-admin.html') || currentPath.endsWith('/index.html') || currentPath === '/') return;
-    if (document.querySelector('.reviews-global-prompt')) return;
     const footer = document.querySelector('.site-footer');
     if (!footer || !footer.parentNode) return;
     const section = document.createElement('section');

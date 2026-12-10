@@ -14,12 +14,10 @@ The website files provide the public reviews page, homepage and site-wide review
 
 ## 1. Create the Supabase project
 
-1. Create a project at https://supabase.com/dashboard.
-2. Choose a strong database password and keep it private.
-3. In Project Settings → API, copy the Project URL and the anon/publishable key.
-4. Put only those two public values into `reviews-config.js`:
-   - `supabaseUrl`: your Project URL, for example `https://YOUR_PROJECT_REF.supabase.co`.
-   - `supabaseAnonKey`: your anon/publishable key.
+1. The Supabase project has been created at `https://yxjgxurmuwagzjwmthxn.supabase.co`.
+2. The project URL and the `sb_publishable_` key you supplied have already been added to `reviews-config.js` and committed to the website repository.
+3. No private database password, service-role key or secret key has been added to the website.
+4. The remaining database and server setup must be completed in this Supabase project.
 
 The anon/publishable key is intended for the browser when Row Level Security is correctly configured. Never put a service-role/secret key in website files, HTML, or GitHub.
 
@@ -28,7 +26,7 @@ The anon/publishable key is intended for the browser when Row Level Security is 
 1. Open https://dash.cloudflare.com/ and choose Turnstile.
 2. Create a widget named `Teetop Orb Academy Student Reviews`.
 3. Choose Managed mode and allow only `teetoporb.com` and `www.teetoporb.com`.
-4. Copy the **site key** into `turnstileSiteKey` in `reviews-config.js`.
+4. Copy the **site key** into `turnstileSiteKey` in `reviews-config.js`. This is the only remaining public website setting.
 5. Keep the **secret key** private. It belongs in the Supabase Edge Function secrets, never in GitHub or browser code.
 
 ## 3. Apply the database migration

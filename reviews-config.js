@@ -9,8 +9,8 @@
  * disabled and does not display invented review content.
  */
 window.TEETOP_REVIEWS_CONFIG = Object.freeze({
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://yxjgxurmuwagzjwmthxn.supabase.co",
+  supabaseAnonKey: "sb_publishable_PTnk2p1ctG0uFW02hsNy9w_zqlkGOtd",
   turnstileSiteKey: "",
   submitFunctionName: "submit-review"
 });

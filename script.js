@@ -542,7 +542,7 @@
   // Load the shared student review experience on every page using this shell.
   const loadStudentReviews = () => {
     const reviewScript = document.createElement('script');
-    reviewScript.src = new URL('reviews.js?v=20261210-home-reviews-performance-v6', document.baseURI).href;
+    reviewScript.src = new URL('reviews.js?v=20261210-home-reviews-performance-v7', document.baseURI).href;
     reviewScript.defer = true;
     document.body.append(reviewScript);
   };
@@ -550,7 +550,7 @@
     loadStudentReviews();
   } else {
     const configScript = document.createElement('script');
-    configScript.src = new URL('reviews-config.js?v=20261210-home-reviews-performance-v6', document.baseURI).href;
+    configScript.src = new URL('reviews-config.js?v=20261210-home-reviews-performance-v7', document.baseURI).href;
     configScript.addEventListener('load', loadStudentReviews, { once: true });
     configScript.addEventListener('error', () => console.error('Teetop Orb review configuration could not be loaded.'), { once: true });
     document.head.append(configScript);

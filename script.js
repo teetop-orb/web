@@ -10,15 +10,15 @@
     try {
       const styleUrl = new URL(stylesheet.href);
       if (styleUrl.pathname.endsWith('/styles.css')) {
-        styleUrl.searchParams.set('v', '20261210-company-credentials-v2');
+        styleUrl.searchParams.set('v', '20261210-company-credentials-v3');
         stylesheet.href = styleUrl.href;
       }
     } catch (_) { /* Keep external font and other stylesheets unchanged. */ }
   });
   try {
     const [headerResponse, footerResponse] = await Promise.all([
-      fetch(new URL('includes/header.html', document.baseURI), { cache: 'default' }),
-      fetch(new URL('includes/footer.html?v=20261210-company-credentials-v2', document.baseURI), { cache: 'default' })
+      fetch(new URL('includes/header.html?v=20261210-company-credentials-v3', document.baseURI), { cache: 'default' }),
+      fetch(new URL('includes/footer.html?v=20261210-company-credentials-v3', document.baseURI), { cache: 'default' })
     ]);
     if (!headerResponse.ok || !footerResponse.ok) {
       throw new Error('The shared header or footer could not be loaded.');

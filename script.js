@@ -392,7 +392,7 @@
 
   // Render student video reviews from approved URLs in student-reviews.js.
   // Keep the section hidden until at least one valid video is configured.
-  const reviewsSection = document.getElementById("student-video-stories");
+  const reviewsSection = document.getElementById("student-reviews");
   const reviewsGrid = document.getElementById("student-review-grid");
   const reviewsEmpty = document.getElementById("testimonials-empty");
   const reviews = Array.isArray(window.TEETOP_STUDENT_REVIEWS) ? window.TEETOP_STUDENT_REVIEWS : [];

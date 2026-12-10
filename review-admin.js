@@ -26,15 +26,16 @@
     const adminStatus = el('review-admin-status');
     let reviews = [];
 
-    const request = async (path, options = {}, sessionOverride = null) => {
-      const session = sessionOverride || getSession();
+    const request = async (path, options = {}, sessionOverride = undefined) => {
+      const { omitAuthorization = false, ...fetchOptions } = options;
+      const session = sessionOverride === undefined ? getSession() : sessionOverride;
       if (!baseUrl || !anonKey) throw new Error('The Supabase review configuration has not been completed.');
-      const headers = {
-        apikey: anonKey,
-        Authorization: 'Bearer ' + (session && session.access_token ? session.access_token : anonKey),
-        ...(options.headers || {})
-      };
-      const response = await fetch(baseUrl + path, { ...options, headers });
+      const headers = { apikey: anonKey };
+      if (!omitAuthorization && session && session.access_token) {
+        headers.Authorization = 'Bearer ' + session.access_token;
+      }
+      Object.assign(headers, fetchOptions.headers || {});
+      const response = await fetch(baseUrl + path, { ...fetchOptions, headers });
       const text = await response.text();
       let data = null;
       try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
@@ -48,6 +49,7 @@
       if (session.expires_at && session.expires_at > Math.floor(Date.now() / 1000) + 60) return session;
       const refreshed = await request('/auth/v1/token?grant_type=refresh_token', {
         method: 'POST',
+        omitAuthorization: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refresh_token: session.refresh_token })
       }, null);

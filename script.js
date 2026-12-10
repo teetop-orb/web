@@ -18,7 +18,7 @@
   try {
     const [headerResponse, footerResponse] = await Promise.all([
       fetch(new URL('includes/header.html', document.baseURI), { cache: 'default' }),
-      fetch(new URL('includes/footer.html', document.baseURI), { cache: 'no-cache' })
+      fetch(new URL('includes/footer.html', document.baseURI), { cache: 'default' })
     ]);
     if (!headerResponse.ok || !footerResponse.ok) {
       throw new Error('The shared header or footer could not be loaded.');
@@ -392,7 +392,7 @@
 
   // Render student video reviews from approved URLs in student-reviews.js.
   // Keep the section hidden until at least one valid video is configured.
-  const reviewsSection = document.getElementById("student-reviews");
+  const reviewsSection = document.getElementById("student-video-stories");
   const reviewsGrid = document.getElementById("student-review-grid");
   const reviewsEmpty = document.getElementById("testimonials-empty");
   const reviews = Array.isArray(window.TEETOP_STUDENT_REVIEWS) ? window.TEETOP_STUDENT_REVIEWS : [];

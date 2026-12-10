@@ -19,7 +19,7 @@ The website files provide the public reviews page, homepage and site-wide review
 3. No private database password, service-role key or secret key has been added to the website.
 4. The remaining database and server setup must be completed in this Supabase project.
 
-The anon/publishable key is intended for the browser when Row Level Security is correctly configured. Never put a service-role/secret key in website files, HTML, or GitHub.
+The publishable key is intended for the browser because Row Level Security restricts the records it can access. Never put a service-role/secret key or the Turnstile secret in website files, HTML, or GitHub.
 
 ## 2. Create the Cloudflare Turnstile widget
 
@@ -29,30 +29,18 @@ The anon/publishable key is intended for the browser when Row Level Security is 
 4. Copy the **site key** into `turnstileSiteKey` in `reviews-config.js`. This is the only remaining public website setting.
 5. Keep the **secret key** private. It belongs in the Supabase Edge Function secrets, never in GitHub or browser code.
 
-## 3. Apply the database migration
+## 3. Database migration (already applied)
 
-Open Supabase Dashboard → SQL Editor. Paste and run the complete contents of:
+The migration `student_reviews_setup` and the follow-up `harden_review_policies` have been applied to the Supabase project. Public visitors can read published reviews, but cannot directly insert, update, or delete reviews. Only authorised administrators can moderate existing records.
 
-`supabase/migrations/20261210_student_reviews.sql`
+## 4. Edge Function (already deployed)
 
-The migration enables row-level security. Public visitors can read published reviews, but cannot directly insert, update, or delete reviews. Only authorised administrators can moderate existing records.
-
-## 4. Deploy the submission function
-
-Install the Supabase CLI, then from the repository root:
-
-```bash
-supabase login
-supabase link --project-ref YOUR_PROJECT_REF
-supabase functions deploy submit-review
-```
-
-In Supabase Dashboard → Edge Functions → Secrets, add:
+The `submit-review` Edge Function is active in Supabase. After creating the Cloudflare Turnstile widget, open Supabase Dashboard → Edge Functions → Secrets and add:
 
 - `TURNSTILE_SECRET_KEY`: the private Turnstile secret key.
-- `REVIEW_RATE_LIMIT_SALT`: a new, long random value used to hash rate-limit identifiers.
+- `REVIEW_RATE_LIMIT_SALT`: optional, a new long random value used to hash rate-limit identifiers. The function uses the private Supabase API key as a fallback if this value is not set.
 
-Supabase provides `SUPABASE_URL` and its secret/service key to the deployed function. Do not place those in the public configuration.
+Supabase supplies its project URL and server-side secret key to the deployed function. Do not put either in the public website configuration.
 
 ## 5. Create the review administrator
 
@@ -83,4 +71,4 @@ The administrator account must exist in Supabase Auth **and** in `public.review_
 - Student reviews are automatically published after server-side validation; the dashboard can hide or delete abusive submissions.
 - The form asks for a display name, programme, rating, review and publication consent. It does not ask for a phone number or email address.
 - Do not invent or pre-fill example testimonials. The site starts with an honest empty state until real learners submit reviews.
-- The public review page and shared site-wide prompts can be deployed before Supabase is connected, but the submission button stays disabled until the three public configuration values are filled and the backend is deployed.
+- The public review page, homepage section and site-wide prompts are connected to the database. The submission button remains disabled until the public Turnstile site key is added to `reviews-config.js` and the private Turnstile secret is stored in Supabase Edge Function Secrets.

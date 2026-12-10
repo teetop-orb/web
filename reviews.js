@@ -250,44 +250,87 @@
     const submit = byId('review-submit');
     const status = byId('review-form-status');
     const turnstileContainer = byId('review-turnstile');
-    if (!hasBackend || !String(config.turnstileSiteKey || '').trim()) {
-      submit.disabled = true;
-      setText(status, 'The secure review service is being connected. Submissions will open after the database and spam protection are configured.');
-      return;
-    }
-
-    addProgrammeOptions();
     let turnstileToken = '';
     let widgetId = null;
-    submit.disabled = true;
-    setText(status, 'Complete the security check to enable submission.');
+
+    // Keep the button responsive. The click handler explains what is missing
+    // rather than leaving visitors with a control that appears unresponsive.
+    submit.disabled = false;
+
+    const showTurnstileError = (errorCode) => {
+      turnstileToken = '';
+      const code = String(errorCode || '');
+      let message = 'The security check could not be completed. Please reload the page and try again.';
+      if (code === '110100' || code === '110110' || code === '400020') {
+        message = 'The Cloudflare security key is invalid or not active. Please contact the Academy.';
+      } else if (code === '110200') {
+        message = 'Cloudflare has not authorised this website address. The Turnstile widget must allow teetoporb.com and www.teetoporb.com.';
+      } else if (code === '400070') {
+        message = 'The Cloudflare security widget has been disabled. Please contact the Academy.';
+      } else if (code === '200500') {
+        message = 'Your browser or network could not load Cloudflare security protection. Allow challenges.cloudflare.com, then reload this page.';
+      } else if (code) {
+        message = 'Cloudflare security check error (' + code + '). Please reload the page or try another browser.';
+      }
+      setText(status, message);
+      submit.disabled = false;
+      return true;
+    };
+
     window.onTeetopReviewToken = (token) => {
       turnstileToken = String(token || '');
-      submit.disabled = !turnstileToken;
+      submit.disabled = false;
       if (turnstileToken) setText(status, 'Security check complete. You can submit your review.');
     };
+
     window.onTeetopReviewExpired = () => {
       turnstileToken = '';
-      submit.disabled = true;
+      submit.disabled = false;
       setText(status, 'The security check expired. Please complete it again.');
     };
 
     const renderWidget = () => {
       if (!window.turnstile || !turnstileContainer || widgetId !== null) return;
-      widgetId = window.turnstile.render(turnstileContainer, {
-        sitekey: String(config.turnstileSiteKey),
-        action: 'student_review',
-        callback: window.onTeetopReviewToken,
-        'expired-callback': window.onTeetopReviewExpired,
-        'error-callback': window.onTeetopReviewExpired
-      });
+      try {
+        widgetId = window.turnstile.render(turnstileContainer, {
+          sitekey: String(config.turnstileSiteKey || ''),
+          action: 'student_review',
+          callback: window.onTeetopReviewToken,
+          'expired-callback': window.onTeetopReviewExpired,
+          'timeout-callback': window.onTeetopReviewExpired,
+          'unsupported-callback': () => {
+            setText(status, 'This browser cannot complete Cloudflare security verification. Please use an updated browser.');
+            return true;
+          },
+          'error-callback': showTurnstileError
+        });
+      } catch (error) {
+        console.error('Teetop review Turnstile rendering failed:', error);
+        showTurnstileError('');
+      }
     };
-    if (window.turnstile) {
+
+    if (!hasBackend) {
+      setText(status, 'The review database is not connected. Please contact the Academy.');
+    } else if (!String(config.turnstileSiteKey || '').trim()) {
+      setText(status, 'The security check is not configured yet. Please contact the Academy.');
+    } else if (!turnstileContainer) {
+      setText(status, 'The security check could not be displayed. Please reload the page.');
+    } else if (window.turnstile) {
       renderWidget();
     } else {
+      setText(status, 'Loading Cloudflare security check…');
       const existing = document.querySelector('script[data-teetop-turnstile]');
       if (existing) {
         existing.addEventListener('load', renderWidget, { once: true });
+        existing.addEventListener('error', () => {
+          setText(status, 'Cloudflare security protection could not load. Allow challenges.cloudflare.com and reload this page.');
+        }, { once: true });
+        window.setTimeout(() => {
+          if (!window.turnstile) {
+            setText(status, 'Cloudflare security protection is taking too long to load. Check your connection or browser extensions, then reload.');
+          }
+        }, 10000);
       } else {
         const script = document.createElement('script');
         script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -295,15 +338,28 @@
         script.defer = true;
         script.dataset.teetopTurnstile = 'true';
         script.addEventListener('load', renderWidget, { once: true });
+        script.addEventListener('error', () => {
+          setText(status, 'Cloudflare security protection could not load. Allow challenges.cloudflare.com and reload this page.');
+        }, { once: true });
         document.head.append(script);
+        window.setTimeout(() => {
+          if (!window.turnstile) {
+            setText(status, 'Cloudflare security protection is taking too long to load. Check your connection or browser extensions, then reload.');
+          }
+        }, 10000);
       }
     }
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
+      if (!hasBackend) {
+        setText(status, 'The review service is not fully configured. Please contact the Academy.');
+        return;
+      }
       if (!turnstileToken) {
-        setText(status, 'Please complete the security check before submitting.');
+        setText(status, 'Please complete the Cloudflare security check above before submitting your review.');
+        if (turnstileContainer) turnstileContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
       const values = new FormData(form);
@@ -329,7 +385,6 @@
         if (!response.ok) throw new Error(result.error || 'Your review could not be submitted. Please try again.');
         form.reset();
         turnstileToken = '';
-        submit.disabled = true;
         if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
         setText(status, 'Thank you. Your review has been published on the website.');
         await loadPublishedReviews();
@@ -337,13 +392,12 @@
         setText(status, error.message || 'Your review could not be submitted. Please try again.');
         if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
         turnstileToken = '';
-        submit.disabled = true;
       } finally {
+        submit.disabled = false;
         submit.innerHTML = 'Submit my review <span>→</span>';
       }
     });
   };
-
   const initialise = () => {
     addGlobalReviewPrompt();
     addProgrammeOptions();

@@ -1,0 +1,46 @@
+name: Restore certificate image files
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "certificate-source/**"
+
+permissions:
+  contents: write
+
+jobs:
+  restore-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Rebuild and verify certificate images
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets /tmp/teetop-certs
+          for name in inc tin scuml; do
+            test -n "$(find certificate-source -maxdepth 1 -type f -name "${name}-*.b64" -print -quit)"
+            cat certificate-source/${name}-*.b64 | tr -d '\r\n ' | base64 --decode > "/tmp/teetop-certs/${name}.webp"
+          done
+
+          test "$(wc -c < /tmp/teetop-certs/inc.webp)" -eq 14186
+          test "$(wc -c < /tmp/teetop-certs/tin.webp)" -eq 15102
+          test "$(wc -c < /tmp/teetop-certs/scuml.webp)" -eq 18666
+
+          file /tmp/teetop-certs/*.webp
+          cp /tmp/teetop-certs/inc.webp assets/teetop-company-incorporation.webp
+          cp /tmp/teetop-certs/tin.webp assets/teetop-taxpayer-identification.webp
+          cp /tmp/teetop-certs/scuml.webp assets/teetop-scuml-registration.webp
+
+          rm -rf certificate-source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/teetop-company-incorporation.webp assets/teetop-taxpayer-identification.webp assets/teetop-scuml-registration.webp certificate-source
+          git commit -m "Restore complete company certificate images"
+          git push

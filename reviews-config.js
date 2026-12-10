@@ -11,6 +11,6 @@
 window.TEETOP_REVIEWS_CONFIG = Object.freeze({
   supabaseUrl: "https://yxjgxurmuwagzjwmthxn.supabase.co",
   supabaseAnonKey: "sb_publishable_PTnk2p1ctG0uFW02hsNy9w_zqlkGOtd",
-  turnstileSiteKey: "",
+  turnstileSiteKey: "0x4AAAAAAGpT_9B_-KsDfFlT",
   submitFunctionName: "submit-review"
 });

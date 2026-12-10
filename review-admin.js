@@ -189,7 +189,10 @@
         saveSession(session);
         const profile = await request('/auth/v1/user', {}, session);
         if (!profile || !profile.id) throw new Error('The account could not be verified.');
-        await request('/rest/v1/student_reviews?select=id&limit=1', {}, session);
+        const membership = await request('/rest/v1/review_admins?select=user_id&user_id=eq.' + encodeURIComponent(profile.id), {}, session);
+        if (!Array.isArray(membership) || !membership.length) {
+          throw new Error('This account is not authorised to manage student reviews. Ask the project owner to grant review administrator access.');
+        }
         await showDashboard();
       } catch (error) {
         clearSession();

@@ -2,9 +2,22 @@
   'use strict';
 
   // Load the shared site shell before wiring navigation, footer and page interactions.
+
+  // Start the shared stylesheet refresh immediately, in parallel with the
+  // header/footer fetch. The homepage already carries this exact URL in its
+  // head, so it does not download the same CSS twice.
+  document.querySelectorAll('link[rel="stylesheet"][href]').forEach((stylesheet) => {
+    try {
+      const styleUrl = new URL(stylesheet.href);
+      if (styleUrl.pathname.endsWith('/styles.css')) {
+        styleUrl.searchParams.set('v', '20261210-home-reviews-performance-v5');
+        stylesheet.href = styleUrl.href;
+      }
+    } catch (_) { /* Keep external font and other stylesheets unchanged. */ }
+  });
   try {
     const [headerResponse, footerResponse] = await Promise.all([
-      fetch(new URL('includes/header.html', document.baseURI), { cache: 'no-cache' }),
+      fetch(new URL('includes/header.html', document.baseURI), { cache: 'default' }),
       fetch(new URL('includes/footer.html', document.baseURI), { cache: 'no-cache' })
     ]);
     if (!headerResponse.ok || !footerResponse.ok) {
@@ -31,18 +44,6 @@
       iconLink.href = officialLogoUrl;
       iconLink.type = 'image/png';
     });
-
-    // Load the newest shared styles even on pages with older stylesheet query strings.
-    document.querySelectorAll('link[rel="stylesheet"][href]').forEach((stylesheet) => {
-      try {
-        const styleUrl = new URL(stylesheet.href);
-        if (styleUrl.pathname.endsWith('/styles.css')) {
-          styleUrl.searchParams.set('v', '20261210-review-form-feedback-v4');
-          stylesheet.href = styleUrl.href;
-        }
-      } catch (_) { /* Keep external font and other stylesheets unchanged. */ }
-    });
-
     // Remove visible platform labels; each link keeps its accessible aria-label and title.
     document.querySelectorAll('.social-link > span').forEach((label) => label.remove());
 
@@ -194,21 +195,8 @@
 
   }
 
-  // Reveal sections as they enter the viewport. Content stays visible without JS.
-  const revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reducedMotion) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-  }
+  // Sections render immediately. No scroll-triggered reveal delay.
+  document.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
 
   // Pause moving ribbons when a keyboard user focuses a link or control inside them.
   document.querySelectorAll('.ticker, .skills-marquee, .project-marquee, .outcome-marquee').forEach((rail) => {

@@ -2404,3 +2404,140 @@ body p {
 
 /* Render content immediately; scroll reveal must never hide a section while JS waits. */
 .reveal,.js .reveal,.js .reveal.is-visible{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+
+
+/* Official company credentials and registrations */
+.company-credentials-section{
+  position:relative;overflow:hidden;
+  padding:clamp(58px,6vw,88px) 0;
+  background:
+    radial-gradient(circle at 92% 8%,rgba(19,119,72,.08),transparent 28%),
+    linear-gradient(180deg,#f4f8f5 0%,#edf3f2 100%);
+}
+.company-credentials-section:before{
+  content:"";position:absolute;right:-155px;top:-225px;width:390px;height:390px;
+  border:1px solid rgba(16,91,59,.12);border-radius:50%;
+  box-shadow:0 0 0 30px rgba(16,91,59,.025),0 0 0 60px rgba(16,91,59,.02);
+  pointer-events:none
+}
+.company-credentials-section>.container{position:relative;z-index:1}
+.company-credentials-heading{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.75fr);
+  align-items:end;gap:42px;margin-bottom:34px
+}
+.company-credentials-heading h2{
+  margin:0;color:#102f2c;font-size:clamp(2.1rem,4.2vw,3.65rem);
+  line-height:1.02;letter-spacing:-.06em
+}
+.company-credentials-heading h2 span{color:#15814e}
+.company-credentials-intro{max-width:500px}
+.company-credentials-intro p{margin:0 0 13px;color:#536b64;font-size:.9rem;line-height:1.7}
+.company-credentials-intro .text-link{color:#126942}
+.company-credential-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;align-items:stretch
+}
+.company-credential-card{
+  min-width:0;overflow:hidden;display:flex;flex-direction:column;
+  border:1px solid #d9e5dd;border-radius:17px;background:#fff;
+  box-shadow:0 12px 30px rgba(15,63,43,.065);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+.company-credential-card:hover{
+  transform:translateY(-4px);border-color:#a9cbb7;
+  box-shadow:0 17px 36px rgba(15,63,43,.11)
+}
+.company-credential-image{
+  position:relative;display:grid;place-items:center;height:208px;min-height:208px;
+  padding:13px;overflow:hidden;background:linear-gradient(145deg,#eef5f0,#e4eee8);
+  border-bottom:1px solid #e1eae4
+}
+.company-credential-image img{
+  width:100%;height:100%;object-fit:contain;object-position:center;
+  filter:drop-shadow(0 5px 9px rgba(9,39,27,.12))
+}
+.company-credential-image>span{
+  position:absolute;right:10px;bottom:10px;padding:6px 9px;
+  border:1px solid rgba(255,255,255,.45);border-radius:999px;
+  background:rgba(7,45,34,.88);color:#fff;font-size:.57rem;font-weight:800;
+  opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s
+}
+.company-credential-image:hover>span,.company-credential-image:focus-visible>span{opacity:1;transform:none}
+.company-credential-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:17px 16px 18px}
+.company-credential-type{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:9px;
+  color:#15804b;font-size:.55rem;font-weight:900;letter-spacing:.13em
+}
+.company-credential-type:before{content:"";width:6px;height:6px;border-radius:50%;background:#ee982d}
+.company-credential-copy h3{
+  margin:0 0 8px;color:#123b31;font-size:1.05rem;line-height:1.2;letter-spacing:-.035em
+}
+.company-credential-copy p{
+  margin:0 0 13px;color:#677c74;font-size:.68rem;line-height:1.55
+}
+.company-credential-copy>strong{
+  margin-top:auto;padding:7px 9px;border-radius:8px;
+  background:#eff6f1;color:#17633f;font-size:.65rem;line-height:1.3
+}
+.company-credential-trademark{
+  position:relative;justify-content:space-between;min-height:0;
+  border-color:#d4e4d9;background:
+    radial-gradient(circle at 86% 10%,rgba(238,159,57,.2),transparent 33%),
+    linear-gradient(145deg,#0c442f,#0a2b30);
+  color:#fff
+}
+.company-trademark-mark{
+  position:relative;display:grid;place-items:center;align-self:center;
+  width:118px;height:118px;margin:24px auto 12px;border:1px solid rgba(255,255,255,.55);
+  border-radius:50%;background:linear-gradient(145deg,#f4b64d,#c67d22);
+  box-shadow:0 0 0 8px rgba(255,255,255,.06),0 13px 29px rgba(0,0,0,.2);
+  color:#123b2d
+}
+.company-trademark-mark:before,.company-trademark-mark:after{
+  content:"";position:absolute;inset:8px;border:1px dashed rgba(17,56,41,.55);border-radius:50%
+}
+.company-trademark-mark:after{inset:-7px;border:1px solid rgba(255,255,255,.2)}
+.company-trademark-mark span{font:900 2.35rem/1 Manrope,sans-serif;letter-spacing:-.08em}
+.company-trademark-mark i{position:absolute;right:14px;top:10px;color:#fff;font-size:1.05rem;font-style:normal}
+.company-credential-trademark .company-credential-copy{padding-top:10px}
+.company-credential-trademark .company-credential-type{color:#ffd08a}
+.company-credential-trademark .company-credential-copy h3{color:#fff}
+.company-credential-trademark .company-credential-copy p{color:#d0e0d7}
+.company-credential-trademark .company-credential-status{
+  background:rgba(255,255,255,.12);color:#ffe0a3;border:1px solid rgba(255,255,255,.16)
+}
+.company-credentials-note{
+  margin:17px 0 0;color:#71847a;font-size:.66rem;line-height:1.6
+}
+.company-credentials-page{padding-top:66px}
+.company-credentials-page .company-credential-grid{row-gap:18px}
+@media(max-width:1050px){
+  .company-credential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .company-credential-image{height:230px;min-height:230px}
+}
+@media(max-width:720px){
+  .company-credentials-section{padding:52px 0}
+  .company-credentials-heading{grid-template-columns:1fr;gap:13px;margin-bottom:24px}
+  .company-credentials-heading h2{font-size:clamp(2.05rem,8.6vw,3rem)}
+  .company-credentials-intro p{font-size:.8rem}
+  .company-credential-grid{grid-template-columns:1fr;gap:13px}
+  .company-credential-card{display:grid;grid-template-columns:minmax(112px,.78fr) minmax(0,1fr);align-items:stretch}
+  .company-credential-image{height:auto;min-height:180px;padding:9px;border-right:1px solid #e1eae4;border-bottom:0}
+  .company-credential-image>span{right:6px;bottom:6px;padding:5px 7px;font-size:.51rem;opacity:1;transform:none}
+  .company-credential-copy{padding:14px 13px}
+  .company-credential-copy h3{font-size:.94rem}
+  .company-credential-copy p{font-size:.63rem}
+  .company-credential-copy>strong{font-size:.59rem;padding:6px 7px}
+  .company-credential-trademark{min-height:180px}
+  .company-credential-trademark .company-trademark-mark{width:84px;height:84px;margin:18px auto}
+  .company-trademark-mark span{font-size:1.8rem}
+}
+@media(max-width:390px){
+  .company-credential-card{grid-template-columns:108px minmax(0,1fr)}
+  .company-credential-image{min-height:170px}
+  .company-credential-copy{padding:12px 10px}
+  .company-credential-copy h3{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .company-credential-card,.company-credential-image>span{transition:none}
+  .company-credential-card:hover{transform:none}
+}

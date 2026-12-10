@@ -4,9 +4,9 @@
  * browser use. NEVER put a Supabase service-role/secret key or Turnstile
  * secret key in this file.
  *
- * The Supabase project URL and publishable key are configured.
- * Add the public Cloudflare Turnstile site key here after creating the widget.
- * The private Turnstile secret belongs in Supabase Edge Function Secrets.
+ * The Supabase project URL, publishable key and public Cloudflare Turnstile
+ * site key are configured. Keep the private Turnstile secret in Supabase
+ * Edge Function Secrets; never add it to this public file.
  */
 window.TEETOP_REVIEWS_CONFIG = Object.freeze({
   supabaseUrl: "https://yxjgxurmuwagzjwmthxn.supabase.co",

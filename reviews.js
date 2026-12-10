@@ -1,0 +1,333 @@
+(() => {
+  'use strict';
+
+  const config = window.TEETOP_REVIEWS_CONFIG || {};
+  const supabaseUrl = String(config.supabaseUrl || '').replace(/\/$/, '');
+  const anonKey = String(config.supabaseAnonKey || '');
+  const functionName = String(config.submitFunctionName || 'submit-review');
+  const programmes = [
+    'Computer Literacy & Microsoft Office Applications',
+    'Web Design (E-commerce)',
+    'Web Design (Coding)',
+    'Graphics Design & Photoshop',
+    'Content Creation & Digital Storytelling',
+    'Branding, Graphic Production & Printing',
+    'Digital Marketing & Product Design',
+    'Business Startup & Entrepreneurship',
+    'Virtual Assistant Training',
+    'Business Registration, Trademark & Compliance Training',
+    'Professional Writing & Business Communication',
+    'Leadership & Professional Development',
+    'Career Coaching & Development',
+    'Freelancing & Remote Work',
+    'Mentorship Hub',
+    'HND to B.Sc. Conversion Programme'
+  ];
+
+  const courseByPath = {
+    '/computer-literacy.html': programmes[0],
+    '/web-design-ecommerce.html': programmes[1],
+    '/web-design-coding.html': programmes[2],
+    '/graphic-design.html': programmes[3],
+    '/content-creation-digital-storytelling.html': programmes[4],
+    '/branding-graphic-production-printing.html': programmes[5],
+    '/digital-marketing.html': programmes[6],
+    '/business-startup.html': programmes[7],
+    '/virtual-assistant-training.html': programmes[8],
+    '/business-registration-trademark-compliance.html': programmes[9],
+    '/professional-writing-business-communication.html': programmes[10],
+    '/leadership-professional-development.html': programmes[11],
+    '/career-coach.html': programmes[12],
+    '/freelancing-remote-work.html': programmes[13],
+    '/mentorship-hub.html': programmes[14],
+    '/hnd-to-bsc.html': programmes[15]
+  };
+
+  const currentPath = window.location.pathname.toLowerCase();
+  const currentProgramme = courseByPath[currentPath] || '';
+  const hasBackend = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl) && anonKey.length > 20;
+
+  const byId = (id) => document.getElementById(id);
+  const setText = (node, value) => { if (node) node.textContent = value; };
+  const apiHeaders = {
+    apikey: anonKey,
+    Authorization: 'Bearer ' + anonKey
+  };
+
+  const addGlobalReviewPrompt = () => {
+    if (!document.querySelector('main') || currentPath.endsWith('/reviews.html') || currentPath.endsWith('/review-admin.html') || currentPath.endsWith('/index.html') || currentPath === '/') return;
+    if (document.querySelector('.reviews-global-prompt')) return;
+    const footer = document.querySelector('.site-footer');
+    if (!footer || !footer.parentNode) return;
+    const section = document.createElement('section');
+    section.className = 'reviews-global-prompt';
+    const inner = document.createElement('div');
+    inner.className = 'container reviews-global-prompt-inner';
+    const copy = document.createElement('div');
+    copy.className = 'reviews-global-prompt-copy';
+    const kicker = document.createElement('span');
+    kicker.className = 'eyebrow eyebrow-light';
+    kicker.textContent = 'STUDENT VOICES';
+    const heading = document.createElement('h2');
+    heading.textContent = currentProgramme ? 'Studied this programme?' : 'Learnt with Teetop Orb?';
+    const paragraph = document.createElement('p');
+    paragraph.textContent = currentProgramme
+      ? 'Share your experience with ' + currentProgramme + ' and help future learners make an informed choice.'
+      : 'Read learner feedback or share your own experience with the Academy.';
+    copy.append(kicker, heading, paragraph);
+    const actions = document.createElement('div');
+    actions.className = 'reviews-global-prompt-actions';
+    const link = document.createElement('a');
+    link.className = 'button button-orange';
+    link.href = 'reviews.html' + (currentProgramme ? '?programme=' + encodeURIComponent(currentProgramme) : '') + '#write-a-review';
+    link.textContent = 'Write a review →';
+    const browse = document.createElement('a');
+    browse.className = 'reviews-global-text-link';
+    browse.href = 'reviews.html';
+    browse.textContent = 'Read student reviews ↗';
+    actions.append(link, browse);
+    inner.append(copy, actions);
+    section.append(inner);
+    footer.parentNode.insertBefore(section, footer);
+  };
+
+  const addProgrammeOptions = () => {
+    const select = byId('review-programme');
+    if (!select) return;
+    const existing = new Set(Array.from(select.options).map((option) => option.value));
+    programmes.forEach((programme) => {
+      if (existing.has(programme)) return;
+      const option = document.createElement('option');
+      option.value = programme;
+      option.textContent = programme;
+      select.append(option);
+    });
+    const requested = new URLSearchParams(window.location.search).get('programme') || currentProgramme;
+    if (requested && programmes.includes(requested)) select.value = requested;
+  };
+
+  const makeReviewCard = (review) => {
+    const card = document.createElement('article');
+    card.className = 'review-public-card';
+    const top = document.createElement('div');
+    top.className = 'review-public-card-top';
+    const stars = document.createElement('span');
+    stars.className = 'review-card-stars';
+    stars.setAttribute('aria-label', Number(review.rating) + ' out of 5 stars');
+    stars.textContent = '★'.repeat(Number(review.rating)) + '☆'.repeat(5 - Number(review.rating));
+    const date = document.createElement('time');
+    date.className = 'review-public-date';
+    const created = new Date(review.created_at);
+    date.dateTime = Number.isNaN(created.getTime()) ? '' : created.toISOString();
+    date.textContent = Number.isNaN(created.getTime()) ? '' : created.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    top.append(stars, date);
+
+    const quote = document.createElement('p');
+    quote.className = 'review-public-copy';
+    quote.textContent = '“' + String(review.review_text || '') + '”';
+
+    const footer = document.createElement('div');
+    footer.className = 'review-public-card-footer';
+    const name = document.createElement('strong');
+    name.textContent = String(review.student_name || 'Teetop Orb learner');
+    const programme = document.createElement('span');
+    programme.textContent = String(review.programme || '');
+    footer.append(name, programme);
+    card.append(top, quote, footer);
+    return card;
+  };
+
+  let allReviews = [];
+  const renderCards = (target, items) => {
+    if (!target) return;
+    target.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'reviews-empty-state';
+      const title = document.createElement('strong');
+      title.textContent = 'No published reviews yet.';
+      const copy = document.createElement('p');
+      copy.textContent = 'Be one of the first learners to share an honest experience.';
+      empty.append(title, copy);
+      target.append(empty);
+      return;
+    }
+    items.forEach((review) => target.append(makeReviewCard(review)));
+  };
+
+  const applyFilter = () => {
+    const filter = byId('reviews-filter');
+    const grid = byId('review-card-grid');
+    if (!grid) return;
+    const selected = filter ? filter.value : '';
+    const items = selected ? allReviews.filter((review) => review.programme === selected) : allReviews;
+    renderCards(grid, items);
+    setText(byId('reviews-list-status'), items.length + (items.length === 1 ? ' review shown.' : ' reviews shown.'));
+  };
+
+  const loadPublishedReviews = async () => {
+    const homeGrid = byId('home-review-grid');
+    const reviewGrid = byId('review-card-grid');
+    if (!homeGrid && !reviewGrid) return;
+    if (!hasBackend) {
+      const message = 'The secure review database is not connected yet. Published student reviews will appear here after setup.';
+      if (homeGrid) setText(homeGrid.querySelector('.reviews-loading'), message);
+      if (reviewGrid) setText(reviewGrid.querySelector('.reviews-loading'), message);
+      setText(byId('reviews-average'), '—');
+      setText(byId('reviews-total'), '0');
+      setText(byId('home-review-average'), '—');
+      setText(byId('home-review-total'), '0');
+      return;
+    }
+
+    try {
+      const [reviewResponse, statsResponse] = await Promise.all([
+        fetch(supabaseUrl + '/rest/v1/student_reviews?select=id,student_name,programme,rating,review_text,created_at&status=eq.published&order=created_at.desc&limit=120', { headers: apiHeaders, cache: 'no-store' }),
+        fetch(supabaseUrl + '/rest/v1/rpc/get_public_review_stats', {
+          method: 'POST',
+          headers: { ...apiHeaders, 'Content-Type': 'application/json' },
+          body: '{}',
+          cache: 'no-store'
+        })
+      ]);
+      if (!reviewResponse.ok) throw new Error('Reviews could not be loaded.');
+      allReviews = await reviewResponse.json();
+      const statsData = statsResponse.ok ? await statsResponse.json() : null;
+      const stats = Array.isArray(statsData) ? statsData[0] : statsData;
+      const total = stats && Number.isFinite(Number(stats.total_reviews)) ? Number(stats.total_reviews) : allReviews.length;
+      const average = stats && Number.isFinite(Number(stats.average_rating)) ? Number(stats.average_rating).toFixed(1) : (allReviews.length ? (allReviews.reduce((sum, item) => sum + Number(item.rating), 0) / allReviews.length).toFixed(1) : '—');
+
+      setText(byId('reviews-average'), average);
+      setText(byId('reviews-total'), String(total));
+      setText(byId('home-review-average'), average);
+      setText(byId('home-review-total'), String(total));
+      const filter = byId('reviews-filter');
+      if (filter && filter.options.length <= 1) {
+        programmes.forEach((programme) => {
+          const option = document.createElement('option');
+          option.value = programme;
+          option.textContent = programme;
+          filter.append(option);
+        });
+      }
+      renderCards(homeGrid, allReviews.slice(0, 3));
+      if (reviewGrid) applyFilter();
+    } catch (error) {
+      if (homeGrid) setText(homeGrid.querySelector('.reviews-loading'), 'We could not load student reviews at the moment. Please try again later.');
+      if (reviewGrid) setText(reviewGrid.querySelector('.reviews-loading'), 'We could not load student reviews at the moment. Please refresh the page.');
+      setText(byId('reviews-list-status'), error.message || 'Reviews are temporarily unavailable.');
+    }
+  };
+
+  const setupSubmissionForm = () => {
+    const form = byId('student-review-form');
+    if (!form) return;
+    const submit = byId('review-submit');
+    const status = byId('review-form-status');
+    const turnstileContainer = byId('review-turnstile');
+    if (!hasBackend || !String(config.turnstileSiteKey || '').trim()) {
+      submit.disabled = true;
+      setText(status, 'The secure review service is being connected. Submissions will open after the database and spam protection are configured.');
+      return;
+    }
+
+    addProgrammeOptions();
+    let turnstileToken = '';
+    let widgetId = null;
+    submit.disabled = true;
+    setText(status, 'Complete the security check to enable submission.');
+    window.onTeetopReviewToken = (token) => {
+      turnstileToken = String(token || '');
+      submit.disabled = !turnstileToken;
+      if (turnstileToken) setText(status, 'Security check complete. You can submit your review.');
+    };
+    window.onTeetopReviewExpired = () => {
+      turnstileToken = '';
+      submit.disabled = true;
+      setText(status, 'The security check expired. Please complete it again.');
+    };
+
+    const renderWidget = () => {
+      if (!window.turnstile || !turnstileContainer || widgetId !== null) return;
+      widgetId = window.turnstile.render(turnstileContainer, {
+        sitekey: String(config.turnstileSiteKey),
+        action: 'student_review',
+        callback: window.onTeetopReviewToken,
+        'expired-callback': window.onTeetopReviewExpired,
+        'error-callback': window.onTeetopReviewExpired
+      });
+    };
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      const existing = document.querySelector('script[data-teetop-turnstile]');
+      if (existing) {
+        existing.addEventListener('load', renderWidget, { once: true });
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.dataset.teetopTurnstile = 'true';
+        script.addEventListener('load', renderWidget, { once: true });
+        document.head.append(script);
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      if (!turnstileToken) {
+        setText(status, 'Please complete the security check before submitting.');
+        return;
+      }
+      const values = new FormData(form);
+      const payload = {
+        studentName: String(values.get('studentName') || '').trim(),
+        programme: String(values.get('programme') || '').trim(),
+        rating: Number(values.get('rating')),
+        reviewText: String(values.get('reviewText') || '').trim(),
+        consent: values.get('consent') === 'on',
+        website: String(values.get('website') || ''),
+        turnstileToken
+      };
+      submit.disabled = true;
+      submit.textContent = 'Submitting…';
+      setText(status, 'Checking your submission securely…');
+      try {
+        const response = await fetch(supabaseUrl + '/functions/v1/' + encodeURIComponent(functionName), {
+          method: 'POST',
+          headers: { ...apiHeaders, 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Your review could not be submitted. Please try again.');
+        form.reset();
+        turnstileToken = '';
+        submit.disabled = true;
+        if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+        setText(status, 'Thank you. Your review has been published on the website.');
+        await loadPublishedReviews();
+      } catch (error) {
+        setText(status, error.message || 'Your review could not be submitted. Please try again.');
+        if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+        turnstileToken = '';
+        submit.disabled = true;
+      } finally {
+        submit.innerHTML = 'Submit my review <span>→</span>';
+      }
+    });
+  };
+
+  const initialise = () => {
+    addGlobalReviewPrompt();
+    addProgrammeOptions();
+    const filter = byId('reviews-filter');
+    if (filter) filter.addEventListener('change', applyFilter);
+    loadPublishedReviews();
+    setupSubmissionForm();
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialise, { once: true });
+  else initialise();
+})();

@@ -1,0 +1,41 @@
+# Student Handbook Email Delivery
+
+The public Student Handbook page is `student-handbook.html`. It collects an email address, verifies the request with Cloudflare Turnstile, sends the official PDF as an email attachment through Resend, and records the request in Supabase.
+
+## Already configured
+
+- Supabase table: `public.handbook_downloads`
+- Row Level Security: enabled; only accounts in `public.review_admins` can read request records.
+- Edge Function: `send-handbook`
+- Public page: `https://teetoporb.com/student-handbook.html`
+- The function reuses the existing `TURNSTILE_SECRET_KEY` secret.
+- The existing Student Handbook PDF is attached to the email and also linked in the email body.
+
+## Required one-time email setup
+
+Email delivery needs a transactional sender. Resend is used by the deployed function.
+
+1. Add `teetoporb.com` as a sending domain in Resend.
+2. Add the DNS records Resend gives you at the domain's DNS provider. Keep any existing mail-routing records that your current mailbox needs; only add or change records as instructed by Resend.
+3. After Resend verifies the domain, create an API key with **Sending access** and restrict it to `teetoporb.com` if that option is available.
+4. Open Supabase → Edge Functions → Secrets for project `yxjgxurmuwagzjwmthxn`.
+5. Add these secrets:
+   - `RESEND_API_KEY` = the private Resend sending key
+   - `HANDBOOK_FROM_EMAIL` = `Teetop Orb Academy <handbook@teetoporb.com>`
+   - `HANDBOOK_RATE_LIMIT_SALT` = optional long random private value. If omitted, the function uses the Supabase server key as its rate-limit salt.
+6. Save the secrets. Supabase makes new Edge Function secrets available without redeploying.
+
+Do not place the Resend API key or any Supabase secret key in website files, GitHub, browser code, or chat messages.
+
+## Verify the flow
+
+1. Open `https://teetoporb.com/student-handbook.html`.
+2. Enter an email address you can access and complete the security check.
+3. Submit the form. A successful response means Resend accepted the message for delivery; inbox placement can still depend on the receiving email provider.
+4. Check the inbox and spam/junk folder for the message with the Student Handbook PDF attached.
+5. Sign in to `https://teetoporb.com/review-admin.html`.
+6. Open **Handbook email requests**. The list shows email address, request time and delivery status. Use **Export CSV** to download the current list.
+
+## Privacy and access
+
+The form uses the supplied address only for one-time handbook delivery and internal delivery records. It does not add the address to a marketing list. Request records are protected by row-level security and visible only to authorised review administrators.

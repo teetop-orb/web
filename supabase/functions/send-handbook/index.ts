@@ -194,6 +194,7 @@ Deno.serve(async (request: Request) => {
       select: "id",
       email: "eq." + email,
       requested_at: "gte." + new Date(Date.now() - 10 * 60 * 1000).toISOString(),
+      email_status: "in.(pending,sent)",
       limit: "1"
     });
     const recentResponse = await restRequest(

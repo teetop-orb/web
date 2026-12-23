@@ -27,13 +27,13 @@ The private bucket is not public. The email function reads the PDF server-side a
 
 Email delivery needs a transactional sender. Resend is used by the deployed function.
 
-1. Add `teetoporb.com` as a sending domain in Resend.
-2. Add the DNS records Resend gives you at the domain's DNS provider. Keep any existing mail-routing records that your current mailbox needs; only add or change records as instructed by Resend.
+1. Add `mail.teetoporb.com` as a sending domain in Resend. Using a dedicated subdomain keeps handbook-delivery mail separate from the root domain's normal email reputation.
+2. Add the sending DNS records Resend gives you for `mail.teetoporb.com` at the provider managing `teetoporb.com` DNS. Do not enable Receiving, replace the root domain's existing MX records, or remove any records used by your current mailbox. Only add the sending records shown for the `mail` subdomain.
 3. After Resend verifies the domain, create an API key with **Sending access** and restrict it to `teetoporb.com` if that option is available.
 4. Open Supabase → Edge Functions → Secrets for project `yxjgxurmuwagzjwmthxn`.
 5. Add these secrets:
    - `RESEND_API_KEY` = the private Resend sending key
-   - `HANDBOOK_FROM_EMAIL` = `Teetop Orb Academy <handbook@teetoporb.com>`
+   - `HANDBOOK_FROM_EMAIL` = `Teetop Orb Academy <handbook@mail.teetoporb.com>`
    - `HANDBOOK_RATE_LIMIT_SALT` = optional long random private value. If omitted, the function uses the Supabase server key as its rate-limit salt.
 6. Save the secrets. Supabase makes new Edge Function secrets available without redeploying.
 

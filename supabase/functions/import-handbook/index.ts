@@ -100,10 +100,13 @@ Deno.serve(async (request: Request) => {
         allowed_mime_types: ["application/pdf"]
       })
     });
-    if (!bucketResponse.ok && bucketResponse.status !== 409) {
+    if (!bucketResponse.ok) {
       const message = await bucketResponse.text();
-      console.error("Private handbook bucket creation failed:", bucketResponse.status, message.slice(0, 500));
-      return json({ error: "Private file storage could not be prepared. Please try again." }, 503, origin);
+      const alreadyExists = bucketResponse.status === 409 || /already exists|duplicate/i.test(message);
+      if (!alreadyExists) {
+        console.error("Private handbook bucket creation failed:", bucketResponse.status, message.slice(0, 500));
+        return json({ error: "Private file storage could not be prepared. Please try again." }, 503, origin);
+      }
     }
 
     const uploadHeaders = new Headers(storageHeaders);

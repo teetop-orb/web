@@ -17,8 +17,8 @@
   });
   try {
     const [headerResponse, footerResponse] = await Promise.all([
-      fetch(new URL('includes/header.html?v=20261210-company-credentials-v3', document.baseURI), { cache: 'default' }),
-      fetch(new URL('includes/footer.html?v=20261210-company-credentials-v3', document.baseURI), { cache: 'default' })
+      fetch(new URL('includes/header.html?v=20261223-handbook-v1', document.baseURI), { cache: 'default' }),
+      fetch(new URL('includes/footer.html?v=20261223-handbook-v1', document.baseURI), { cache: 'default' })
     ]);
     if (!headerResponse.ok || !footerResponse.ok) {
       throw new Error('The shared header or footer could not be loaded.');

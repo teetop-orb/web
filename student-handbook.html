@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09264f">
+  <meta name="description" content="Request the official Teetop Orb Academy Student Handbook and receive the PDF directly in your email inbox.">
+  <title>Student Handbook | Teetop Orb Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261210-company-credentials-v3">
+  <link rel="icon" type="image/jpeg" href="https://teetoporb.com/assets/teetop-logo.jpg">
+  <style>
+    .handbook-page{--hb-navy:#09264f;--hb-blue:#174b83;--hb-orange:#f18b36;--hb-ink:#172c47;--hb-muted:#60738d;color:var(--hb-ink);overflow:hidden}
+    .handbook-hero{position:relative;isolation:isolate;padding:clamp(58px,8vw,104px) 0 78px;background:radial-gradient(circle at 78% 32%,rgba(44,105,164,.4),transparent 31%),linear-gradient(122deg,#071d3d 0%,#0b2b56 56%,#123f6d 100%);color:#fff}
+    .handbook-hero:before{content:"";position:absolute;z-index:-1;width:470px;height:470px;right:-180px;top:-210px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 46px rgba(255,255,255,.025),0 0 0 92px rgba(255,255,255,.02)}
+    .handbook-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);align-items:center;gap:clamp(35px,6vw,80px)}
+    .handbook-breadcrumb{margin-bottom:28px;color:#a9c4e3;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .handbook-breadcrumb a{color:#fff}
+    .handbook-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px;color:#ffd09c;font-size:.67rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .handbook-kicker:before{content:"";width:25px;height:2px;background:var(--hb-orange)}
+    .handbook-hero h1{max-width:720px;margin:0 0 18px;color:#fff;font:800 clamp(2.45rem,5.2vw,4.7rem)/1.02 Manrope, sans-serif;letter-spacing:-.065em}
+    .handbook-hero h1 span{color:#f8b16d}
+    .handbook-hero-copy{max-width:570px;margin:0 0 27px;color:#d5e3f4;font-size:clamp(.96rem,1.45vw,1.08rem);line-height:1.75}
+    .handbook-hero-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+    .handbook-hero-actions .button{min-height:48px;padding:13px 20px}
+    .handbook-hero-note{color:#b9cde4;font-size:.72rem}
+    .handbook-proof-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+    .handbook-proof{display:flex;align-items:center;gap:9px;color:#d8e5f4;font-size:.72rem}
+    .handbook-proof-mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(255,187,119,.55);border-radius:50%;color:#ffc58f;font-size:.72rem}
+    .handbook-art{position:relative;display:grid;place-items:center;min-height:430px;perspective:1200px}
+    .handbook-art-glow{position:absolute;width:min(88%,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(62,128,190,.35),rgba(36,87,137,.08) 56%,transparent 70%);filter:blur(5px)}
+    .handbook-book{position:relative;display:flex;width:min(72%,330px);min-height:400px;transform:rotateY(-12deg) rotateZ(-3deg);border-radius:7px 17px 17px 7px;background:linear-gradient(145deg,#164b83,#0c2e5a 66%,#071d3d);box-shadow:28px 34px 45px rgba(0,0,0,.36),inset 5px 0 0 rgba(255,255,255,.12),inset -1px 0 0 rgba(255,255,255,.2);overflow:hidden}
+    .handbook-book:before{content:"";position:absolute;inset:0 auto 0 15px;width:1px;background:rgba(255,255,255,.17)}
+    .handbook-book:after{content:"";position:absolute;left:16px;right:12px;bottom:15px;height:3px;border-radius:50%;background:rgba(0,0,0,.3);filter:blur(7px)}
+    .handbook-book-inner{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;padding:30px 26px 26px 34px}
+    .handbook-book-brand{color:#dceaff;font-size:.62rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .handbook-book-symbol{display:grid;place-items:center;width:62px;height:62px;margin:48px 0 25px;border:1px solid rgba(255,191,127,.72);border-radius:18px;color:#ffc48e;font-size:1.55rem}
+    .handbook-book-title{max-width:220px;margin:0;color:#fff;font:800 2.15rem/1.03 Manrope,sans-serif;letter-spacing:-.055em}
+    .handbook-book-subtitle{margin:12px 0 0;color:#c1d4ea;font-size:.72rem;line-height:1.5}
+    .handbook-book-rule{width:58px;height:3px;margin-top:auto;background:#f4a052}
+    .handbook-book-footer{margin-top:13px;color:#a8c3e2;font-size:.55rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .handbook-float-card{position:absolute;right:2%;bottom:14%;display:flex;align-items:center;gap:11px;padding:13px 16px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.12);box-shadow:0 14px 32px rgba(0,0,0,.18);backdrop-filter:blur(12px)}
+    .handbook-float-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:#f2a153;color:#102b4d;font-weight:900}
+    .handbook-float-card strong{display:block;color:#fff;font-size:.75rem}
+    .handbook-float-card small{display:block;margin-top:2px;color:#c9d9ec;font-size:.62rem}
+    .handbook-benefits{padding:clamp(54px,7vw,82px) 0;background:#f5f8fc}
+    .handbook-section-heading{max-width:680px;margin:0 auto 32px;text-align:center}
+    .handbook-section-heading .eyebrow{color:var(--hb-blue)}
+    .handbook-section-heading h2{margin:10px 0 11px;color:var(--hb-ink);font:800 clamp(1.8rem,3vw,2.55rem)/1.12 Manrope,sans-serif;letter-spacing:-.05em}
+    .handbook-section-heading p{margin:0;color:var(--hb-muted);font-size:.9rem;line-height:1.7}
+    .handbook-benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .handbook-benefit{padding:25px 23px;border:1px solid #e2e9f2;border-radius:17px;background:#fff;box-shadow:0 10px 28px rgba(14,48,88,.045)}
+    .handbook-benefit-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:17px;border-radius:13px;background:#eaf2fb;color:#164a7d;font-size:1.05rem;font-weight:900}
+    .handbook-benefit h3{margin:0 0 8px;color:#14365d;font:800 1rem/1.3 Manrope,sans-serif}
+    .handbook-benefit p{margin:0;color:#64758a;font-size:.78rem;line-height:1.65}
+    .handbook-access{padding:clamp(55px,7vw,88px) 0;background:#fff}
+    .handbook-access-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(340px,1.1fr);align-items:start;gap:clamp(30px,6vw,76px)}
+    .handbook-access-copy .eyebrow{color:var(--hb-blue)}
+    .handbook-access-copy h2{margin:11px 0 14px;color:var(--hb-ink);font:800 clamp(2rem,3.5vw,3rem)/1.08 Manrope,sans-serif;letter-spacing:-.055em}
+    .handbook-access-copy>p{max-width:490px;color:var(--hb-muted);font-size:.9rem;line-height:1.75}
+    .handbook-step-list{display:grid;gap:13px;margin:24px 0 0;padding:0;list-style:none}
+    .handbook-step-list li{display:flex;align-items:flex-start;gap:11px;color:#38516e;font-size:.81rem;line-height:1.55}
+    .handbook-step-number{flex:0 0 25px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#eaf2fb;color:#174b83;font-size:.68rem;font-weight:900}
+    .handbook-form-card{padding:clamp(23px,4vw,35px);border:1px solid #e0e8f2;border-radius:22px;background:linear-gradient(150deg,#fff 0%,#f6f9fd 100%);box-shadow:0 20px 55px rgba(13,44,80,.1)}
+    .handbook-form-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+    .handbook-form-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:#0e315c;color:#ffc181;font-size:1.2rem}
+    .handbook-form-top h3{margin:0;color:#132f51;font:800 1.15rem/1.2 Manrope,sans-serif}
+    .handbook-form-top p{margin:4px 0 0;color:#718199;font-size:.7rem}
+    .handbook-form-card label{display:block;margin:0 0 7px;color:#294461;font-size:.75rem;font-weight:800}
+    .handbook-form-card input[type=email]{width:100%;min-height:49px;padding:12px 14px;border:1px solid #d6e1ed;border-radius:11px;background:#fff;color:#152e4c;font-size:.9rem;outline:none}
+    .handbook-form-card input[type=email]:focus{border-color:#3978b8;box-shadow:0 0 0 3px rgba(36,104,169,.12)}
+    .handbook-captcha{min-height:65px;margin:14px 0 9px}
+    .handbook-submit{display:flex;justify-content:center;width:100%;min-height:49px;margin-top:12px;padding:13px 18px;border:0;border-radius:11px;background:#f18b36;color:#fff;font-size:.82rem;font-weight:900;cursor:pointer;transition:background .2s,transform .2s}
+    .handbook-submit:hover:not(:disabled){background:#dd7624;transform:translateY(-1px)}
+    .handbook-submit:disabled{opacity:.55;cursor:not-allowed}
+    .handbook-form-status{min-height:22px;margin:12px 0 0;color:#2b5b8d;font-size:.76rem;line-height:1.5}
+    .handbook-form-status.is-error{color:#ad382c}
+    .handbook-privacy-note{margin:8px 0 0;color:#718096;font-size:.66rem;line-height:1.6}
+    .handbook-privacy-note a{color:#164d80;text-decoration:underline}
+    .handbook-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+    .handbook-faq{padding:52px 0 68px;background:#f4f7fb}
+    .handbook-faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .handbook-faq-item{padding:19px 20px;border:1px solid #e0e8f1;border-radius:14px;background:#fff}
+    .handbook-faq-item h3{margin:0 0 7px;color:#18395f;font:800 .88rem/1.35 Manrope,sans-serif}
+    .handbook-faq-item p{margin:0;color:#62748b;font-size:.77rem;line-height:1.65}
+    @media(max-width:850px){.handbook-hero-grid,.handbook-access-grid{grid-template-columns:1fr}.handbook-art{min-height:390px}.handbook-art-glow{width:370px;max-width:88%}.handbook-benefit-grid{grid-template-columns:1fr}.handbook-benefit{padding:21px}.handbook-access-copy{max-width:650px}}
+    @media(max-width:600px){.handbook-hero{padding:42px 0 55px}.handbook-breadcrumb{margin-bottom:22px}.handbook-hero h1{font-size:2.45rem}.handbook-hero-actions{align-items:flex-start}.handbook-proof-row{gap:10px 15px}.handbook-art{min-height:330px;margin-top:-10px}.handbook-book{width:min(69%,270px);min-height:330px}.handbook-book-inner{padding:25px 20px 22px 28px}.handbook-book-symbol{width:52px;height:52px;margin:37px 0 22px}.handbook-book-title{font-size:1.75rem}.handbook-float-card{right:0;bottom:8%;padding:10px 12px}.handbook-faq-list{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.handbook-submit{transition:none}.handbook-submit:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+  <main id="main" class="handbook-page">
+    <section class="handbook-hero">
+      <div class="container handbook-hero-grid">
+        <div>
+          <div class="handbook-breadcrumb"><a href="index.html">HOME</a> / STUDENT HUB / HANDBOOK</div>
+          <span class="handbook-kicker">A useful guide for every learner</span>
+          <h1>Your student guide.<br><span>All in one place.</span></h1>
+          <p class="handbook-hero-copy">Get the official Teetop Orb Academy Student Handbook and keep an important reference for your learning journey close at hand.</p>
+          <div class="handbook-hero-actions">
+            <a class="button button-orange" href="#handbook-access">Get the handbook <span aria-hidden="true">↗</span></a>
+            <span class="handbook-hero-note">Delivered as a PDF to your email inbox.</span>
+          </div>
+          <div class="handbook-proof-row">
+            <div class="handbook-proof"><span class="handbook-proof-mark">✓</span> Official academy guide</div>
+            <div class="handbook-proof"><span class="handbook-proof-mark">PDF</span> Easy to keep and revisit</div>
+          </div>
+        </div>
+        <div class="handbook-art" aria-hidden="true">
+          <div class="handbook-art-glow"></div>
+          <div class="handbook-book">
+            <div class="handbook-book-inner">
+              <span class="handbook-book-brand">Teetop Orb Academy</span>
+              <div class="handbook-book-symbol">✦</div>
+              <h2 class="handbook-book-title">Student<br>Handbook.</h2>
+              <p class="handbook-book-subtitle">A practical reference for your academy experience.</p>
+              <span class="handbook-book-rule"></span>
+              <span class="handbook-book-footer">Learn · Grow · Progress</span>
+            </div>
+          </div>
+          <div class="handbook-float-card"><span class="handbook-float-icon">PDF</span><span><strong>Keep your copy</strong><small>Attached to your email</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="handbook-benefits">
+      <div class="container">
+        <div class="handbook-section-heading">
+          <span class="eyebrow">WHY KEEP IT CLOSE?</span>
+          <h2>A clearer, more confident student experience.</h2>
+          <p>Your handbook is a reference you can return to whenever you need guidance about your academy experience.</p>
+        </div>
+        <div class="handbook-benefit-grid">
+          <article class="handbook-benefit"><span class="handbook-benefit-icon">01</span><h3>Know what to expect</h3><p>Keep important student guidance in one organised document.</p></article>
+          <article class="handbook-benefit"><span class="handbook-benefit-icon">02</span><h3>Stay informed</h3><p>Use the handbook as a reference alongside updates and guidance from the academy.</p></article>
+          <article class="handbook-benefit"><span class="handbook-benefit-icon">03</span><h3>Keep it within reach</h3><p>Receive a PDF copy you can save and revisit on your phone or computer.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="handbook-access" id="handbook-access">
+      <div class="container handbook-access-grid">
+        <div class="handbook-access-copy">
+          <span class="eyebrow">GET YOUR COPY</span>
+          <h2>Send the handbook straight to your inbox.</h2>
+          <p>Enter an email address you can access. Once your request is verified, the Student Handbook PDF will be sent to that inbox as an attachment.</p>
+          <ol class="handbook-step-list">
+            <li><span class="handbook-step-number">1</span><span>Enter your email address.</span></li>
+            <li><span class="handbook-step-number">2</span><span>Complete the quick security check.</span></li>
+            <li><span class="handbook-step-number">3</span><span>Open the email and save your PDF copy.</span></li>
+          </ol>
+        </div>
+        <div class="handbook-form-card">
+          <div class="handbook-form-top">
+            <span class="handbook-form-icon">✉</span>
+            <div><h3>Email me the handbook</h3><p>One email with your PDF copy attached.</p></div>
+          </div>
+          <form id="handbook-download-form" novalidate>
+            <label for="handbook-email">Email address</label>
+            <input id="handbook-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+            <div class="handbook-honeypot" aria-hidden="true">
+              <label for="handbook-website">Leave this field empty</label>
+              <input id="handbook-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div id="handbook-turnstile" class="handbook-captcha" aria-label="Security verification"></div>
+            <button id="handbook-submit" class="handbook-submit" type="submit" disabled>Complete security check</button>
+            <p id="handbook-form-status" class="handbook-form-status" role="status" aria-live="polite">The secure email form is loading.</p>
+            <p class="handbook-privacy-note">We record your email and request time to manage handbook delivery. Your address is visible only to authorised academy administrators and is not used to subscribe you to marketing emails. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+          </form>
+          <noscript><p class="handbook-form-status is-error">Please enable JavaScript to request the handbook by email.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="handbook-faq">
+      <div class="container">
+        <div class="handbook-section-heading">
+          <span class="eyebrow">QUICK ANSWERS</span>
+          <h2>Before you request your copy.</h2>
+        </div>
+        <div class="handbook-faq-list">
+          <article class="handbook-faq-item"><h3>How will I receive the handbook?</h3><p>It will arrive as a PDF attachment in the email address you enter.</p></article>
+          <article class="handbook-faq-item"><h3>What if I cannot see the email?</h3><p>Check your spam, junk or promotions folder and confirm that you entered the correct email address.</p></article>
+          <article class="handbook-faq-item"><h3>Can I open it on my phone?</h3><p>Yes. The PDF can be saved and opened on a phone, tablet or computer using a PDF reader.</p></article>
+          <article class="handbook-faq-item"><h3>Will I receive promotional emails?</h3><p>No. This form is for delivering the Student Handbook. It does not subscribe you to marketing messages.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+  <script src="reviews-config.js?v=20261223-handbook-v1" defer></script>
+  <script src="script.js?v=20261223-handbook-v1" defer></script>
+  <script src="student-handbook.js?v=20261223-handbook-v1" defer></script>
+</body>
+</html>

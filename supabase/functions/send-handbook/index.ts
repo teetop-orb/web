@@ -3,7 +3,8 @@ const ALLOWED_ORIGINS = new Set([
   "https://www.teetoporb.com"
 ]);
 
-const HANDBOOK_PDF_URL = "https://teetoporb.com/assets/Teetop%20Orb%20Academy%20-%20Student_Handbook.pdf";
+const HANDBOOK_BUCKET = "private-handbook-documents";
+const HANDBOOK_OBJECT = "student-handbook.pdf";
 const HANDBOOK_FILENAME = "Teetop Orb Academy - Student Handbook.pdf";
 
 const json = (body: Record<string, unknown>, status = 200, origin = "https://teetoporb.com") =>
@@ -52,6 +53,15 @@ const restRequest = async (
   headers.set("apikey", apiKey);
   if (authorization) headers.set("Authorization", authorization);
   return fetch(projectUrl + path, { ...init, headers });
+};
+
+const toBase64 = (bytes: Uint8Array): string => {
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+  }
+  return btoa(binary);
 };
 
 const updateRequestStatus = async (
@@ -224,6 +234,33 @@ Deno.serve(async (request: Request) => {
       return json({ error: "Your request could not be completed. Please try again." }, 503, origin);
     }
 
+    const handbookResponse = await restRequest(
+      projectUrl,
+      serverKey.apiKey,
+      serverKey.authorization,
+      "/storage/v1/object/" + HANDBOOK_BUCKET + "/" + HANDBOOK_OBJECT,
+      { method: "GET" }
+    );
+    if (!handbookResponse.ok) {
+      console.error("Private handbook file is unavailable:", handbookResponse.status);
+      await updateRequestStatus(projectUrl, serverKey, requestId, {
+        email_status: "failed",
+        failure_code: "handbook_file_unavailable"
+      });
+      return json({ error: "The handbook file is being prepared. Please try again shortly." }, 503, origin);
+    }
+
+    const handbookBytes = new Uint8Array(await handbookResponse.arrayBuffer());
+    if (!handbookBytes.length || handbookBytes.length > 3 * 1024 * 1024) {
+      console.error("Private handbook PDF has an unexpected size:", handbookBytes.length);
+      await updateRequestStatus(projectUrl, serverKey, requestId, {
+        email_status: "failed",
+        failure_code: "handbook_file_invalid"
+      });
+      return json({ error: "The handbook file is temporarily unavailable. Please try again later." }, 503, origin);
+    }
+    const handbookContent = toBase64(handbookBytes);
+
     const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -245,15 +282,16 @@ Deno.serve(async (request: Request) => {
     <div style="padding:30px">
       <p style="margin:0 0 14px;font-size:15px;line-height:1.7">Thank you for requesting the Teetop Orb Academy Student Handbook.</p>
       <p style="margin:0 0 22px;font-size:15px;line-height:1.7">The PDF is attached to this email so you can keep it and refer to it when you need it.</p>
-      <p style="margin:0 0 24px"><a href="${HANDBOOK_PDF_URL}" style="display:inline-block;padding:13px 19px;border-radius:9px;background:#f28a31;color:#ffffff;text-decoration:none;font-weight:bold">Open the handbook online</a></p>
+      <p style="margin:0 0 24px;font-size:15px;line-height:1.7"><strong>Your PDF copy is attached.</strong> Save the attachment to your phone or computer so you can refer to it whenever you need it.</p>
       <p style="margin:0;color:#65758a;font-size:12px;line-height:1.7">This is a one-time handbook delivery email. Your address is not being added to a marketing mailing list.</p>
     </div>
   </div>
 </body></html>`,
-        text: "Thank you for requesting the Teetop Orb Academy Student Handbook. The PDF is attached to this email. You can also open it here: " + HANDBOOK_PDF_URL + "\n\nThis is a one-time handbook delivery email. Your address is not being added to a marketing mailing list.",
+        text: "Thank you for requesting the Teetop Orb Academy Student Handbook. Your PDF copy is attached to this email.\n\nThis is a one-time handbook delivery email. Your address is not being added to a marketing mailing list.",
         attachments: [{
-          path: HANDBOOK_PDF_URL,
-          filename: HANDBOOK_FILENAME
+          filename: HANDBOOK_FILENAME,
+          content: handbookContent,
+          content_type: "application/pdf"
         }]
       })
     });

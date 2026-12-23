@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.send-handbook]
 verify_jwt = false
+
+[functions.import-handbook]
+verify_jwt = false

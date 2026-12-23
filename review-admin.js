@@ -213,6 +213,55 @@
       URL.revokeObjectURL(url);
     };
 
+    const secureHandbookFile = async () => {
+      const button = el('handbook-file-secure');
+      const status = el('handbook-file-secure-status');
+      if (!button || !status) return;
+
+      button.disabled = true;
+      button.textContent = 'Securing PDF…';
+      status.textContent = 'Copying the current handbook into private storage. Keep this page open.';
+      status.classList.remove('is-error');
+
+      try {
+        const session = await refreshSession();
+        if (!session || !session.access_token) throw new Error('Please sign in again before securing the handbook.');
+
+        const sourceUrl = new URL('assets/Teetop%20Orb%20Academy%20-%20Student_Handbook.pdf', document.baseURI);
+        const sourceResponse = await fetch(sourceUrl.href, { cache: 'no-store' });
+        if (!sourceResponse.ok) throw new Error('The current public handbook PDF could not be opened.');
+        const fileBytes = await sourceResponse.arrayBuffer();
+        if (!fileBytes.byteLength || fileBytes.byteLength > 3 * 1024 * 1024) {
+          throw new Error('The handbook PDF is empty or larger than expected.');
+        }
+
+        const response = await fetch(baseUrl + '/functions/v1/import-handbook', {
+          method: 'POST',
+          headers: {
+            apikey: anonKey,
+            Authorization: 'Bearer ' + session.access_token,
+            'Content-Type': 'application/pdf'
+          },
+          body: fileBytes
+        });
+        const responseText = await response.text();
+        let result = {};
+        try { result = responseText ? JSON.parse(responseText) : {}; } catch (_) {}
+        if (!response.ok || result.success !== true) {
+          throw new Error(result.error || 'The handbook could not be secured in private storage.');
+        }
+
+        status.textContent = result.message || 'The handbook is now in private storage.';
+        button.textContent = 'Private copy secured ✓';
+        button.disabled = true;
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : 'The handbook could not be secured. Please try again.';
+        status.classList.add('is-error');
+        button.disabled = false;
+        button.textContent = 'Try securing the PDF again';
+      }
+    };
+
     const updateStatus = async (id, status) => {
       setStatus('Updating review…');
       try {
@@ -310,6 +359,7 @@
     el('handbook-download-refresh')?.addEventListener('click', loadHandbookDownloads);
     el('handbook-download-search')?.addEventListener('input', renderHandbookDownloads);
     el('handbook-download-export')?.addEventListener('click', exportHandbookDownloads);
+    el('handbook-file-secure')?.addEventListener('click', secureHandbookFile);
 
     if (getSession()) showDashboard();
     else showLogin();

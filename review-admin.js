@@ -25,6 +25,7 @@
     const loginStatus = el('review-admin-login-status');
     const adminStatus = el('review-admin-status');
     let reviews = [];
+    let handbookDownloads = [];
 
     const request = async (path, options = {}, sessionOverride = undefined) => {
       const { omitAuthorization = false, ...fetchOptions } = options;
@@ -133,6 +134,85 @@
       }
     };
 
+    const setHandbookStatus = (message, isError = false) => {
+      const node = el('handbook-download-status');
+      if (!node) return;
+      node.textContent = message;
+      node.classList.toggle('is-error', isError);
+    };
+
+    const renderHandbookDownloads = () => {
+      const body = el('handbook-download-list');
+      const search = String(el('handbook-download-search')?.value || '').trim().toLowerCase();
+      if (!body) return;
+      body.replaceChildren();
+
+      const visible = handbookDownloads.filter((item) => !search || String(item.email || '').toLowerCase().includes(search));
+      const sent = handbookDownloads.filter((item) => item.email_status === 'sent').length;
+      const failed = handbookDownloads.filter((item) => item.email_status === 'failed').length;
+      const pending = handbookDownloads.filter((item) => item.email_status === 'pending').length;
+      if (el('handbook-download-total')) el('handbook-download-total').textContent = String(handbookDownloads.length);
+      if (el('handbook-download-sent')) el('handbook-download-sent').textContent = String(sent);
+      if (el('handbook-download-failed')) el('handbook-download-failed').textContent = String(failed);
+      if (el('handbook-download-pending')) el('handbook-download-pending').textContent = String(pending);
+
+      if (!visible.length) {
+        const row = make('tr', '', undefined);
+        const cell = make('td', 'handbook-admin-empty', search ? 'No matching email addresses.' : 'No handbook requests have been recorded yet.');
+        cell.colSpan = 3;
+        row.append(cell);
+        body.append(row);
+        return;
+      }
+
+      visible.forEach((item) => {
+        const row = make('tr', '', undefined);
+        const email = make('td', 'handbook-admin-email', item.email);
+        const date = make('td', '', item.requested_at ? new Date(item.requested_at).toLocaleString() : '—');
+        const statusCell = make('td', '', undefined);
+        const statusName = ['sent', 'failed', 'pending'].includes(item.email_status) ? item.email_status : 'pending';
+        const status = make('span', 'handbook-admin-status-pill status-' + statusName, statusName === 'sent' ? 'Email sent' : statusName === 'failed' ? 'Send failed' : 'Pending');
+        statusCell.append(status);
+        row.append(email, date, statusCell);
+        body.append(row);
+      });
+    };
+
+    const loadHandbookDownloads = async () => {
+      setHandbookStatus('Loading handbook requests…');
+      try {
+        const data = await authRequest('/rest/v1/handbook_downloads?select=id,email,requested_at,email_status,email_sent_at&order=requested_at.desc&limit=1000');
+        handbookDownloads = Array.isArray(data) ? data : [];
+        renderHandbookDownloads();
+        setHandbookStatus('Handbook request records are up to date.');
+      } catch (error) {
+        setHandbookStatus(error.message || 'Could not load handbook requests.', true);
+      }
+    };
+
+    const exportHandbookDownloads = () => {
+      const rows = [
+        ['Email address', 'Request date', 'Delivery status', 'Email sent date'],
+        ...handbookDownloads.map((item) => [
+          item.email || '',
+          item.requested_at || '',
+          item.email_status || '',
+          item.email_sent_at || ''
+        ])
+      ];
+      const csvCell = (value) => '"' + String(value).replace(/"/g, '""') + '"';
+      const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'teetop-orb-handbook-requests.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    };
+
     const updateStatus = async (id, status) => {
       setStatus('Updating review…');
       try {
@@ -141,7 +221,7 @@
           headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
           body: JSON.stringify({ status })
         });
-        await loadReviews();
+        await Promise.all([loadReviews(), loadHandbookDownloads()]);
       } catch (error) { setStatus(error.message, true); }
     };
 
@@ -227,6 +307,9 @@
     });
     el('review-admin-refresh').addEventListener('click', loadReviews);
     el('review-admin-filter').addEventListener('change', renderReviews);
+    el('handbook-download-refresh')?.addEventListener('click', loadHandbookDownloads);
+    el('handbook-download-search')?.addEventListener('input', renderHandbookDownloads);
+    el('handbook-download-export')?.addEventListener('click', exportHandbookDownloads);
 
     if (getSession()) showDashboard();
     else showLogin();

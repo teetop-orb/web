@@ -15,6 +15,12 @@
     .handbook-admin-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
     .handbook-admin-heading h2{margin:7px 0 5px;color:#15375c;font:800 clamp(1.2rem,2.4vw,1.65rem)/1.2 Manrope,sans-serif;letter-spacing:-.04em}
     .handbook-admin-heading p{margin:0;color:#64758b;font-size:.78rem;line-height:1.5}
+    .handbook-secure-file-box{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0;padding:16px 18px;border:1px solid #c9d9ea;border-radius:13px;background:#edf4fb}
+    .handbook-secure-file-box strong{display:block;color:#173a60;font:800 .86rem Manrope,sans-serif}
+    .handbook-secure-file-box p{margin:5px 0 0;color:#60758e;font-size:.7rem;line-height:1.5}
+    .handbook-secure-file-box .button{min-height:40px;padding:9px 14px;font-size:.7rem;white-space:nowrap}
+    #handbook-file-secure-status{min-height:15px;font-weight:700}
+    #handbook-file-secure-status.is-error{color:#ad382c}
     .handbook-admin-summary{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
     .handbook-admin-summary span{padding:8px 11px;border:1px solid #e0e8f2;border-radius:10px;background:#fff;color:#63748a;font-size:.7rem}
     .handbook-admin-summary strong{margin-right:4px;color:#143a63;font:800 .9rem Manrope,sans-serif}
@@ -96,6 +102,14 @@
               </div>
               <button class="button button-blue" type="button" id="handbook-download-export">Export CSV</button>
             </div>
+            <div class="handbook-secure-file-box">
+              <div>
+                <strong>Protect the handbook PDF</strong>
+                <p>One-time step: copy the current PDF into private storage. After this succeeds, the public website copy can be removed.</p>
+                <p id="handbook-file-secure-status" role="status" aria-live="polite"></p>
+              </div>
+              <button class="button button-blue" type="button" id="handbook-file-secure">Secure handbook PDF</button>
+            </div>
             <div class="handbook-admin-summary" aria-live="polite">
               <span><strong id="handbook-download-total">0</strong> total</span>
               <span><strong id="handbook-download-sent">0</strong> sent</span>
@@ -122,6 +136,6 @@
   <div data-site-footer></div>
   <script src="reviews-config.js?v=20261210-review-form-feedback-v4" defer></script>
   <script src="script.js?v=20261210-review-form-feedback-v4" defer></script>
-  <script src="review-admin.js?v=20261223-handbook-admin-v1" defer></script>
+  <script src="review-admin.js?v=20261223-handbook-private-file-v1" defer></script>
 </body>
 </html>

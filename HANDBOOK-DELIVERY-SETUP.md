@@ -6,10 +6,22 @@ The public Student Handbook page is `student-handbook.html`. It collects an emai
 
 - Supabase table: `public.handbook_downloads`
 - Row Level Security: enabled; only accounts in `public.review_admins` can read request records.
-- Edge Function: `send-handbook`
+- Edge Functions: `import-handbook` (admin-only private-file import) and `send-handbook` (email delivery).
 - Public page: `https://teetoporb.com/student-handbook.html`
-- The function reuses the existing `TURNSTILE_SECRET_KEY` secret.
-- The existing Student Handbook PDF is attached to the email and also linked in the email body.
+- The functions reuse the existing `TURNSTILE_SECRET_KEY` secret.
+- The email function attaches the PDF from a private Supabase Storage bucket; it does not send a public PDF URL.
+
+## Secure the handbook file once
+
+Before removing the existing public PDF from the website:
+
+1. Wait for the new website build to finish.
+2. Open `https://teetoporb.com/review-admin.html` and sign in with one of the authorised review administrator accounts.
+3. In **Handbook email requests**, find the **Protect the handbook PDF** panel.
+4. Select **Secure handbook PDF** and wait for the success message. This admin-only action copies the existing PDF into the private Supabase Storage bucket `private-handbook-documents`.
+5. After the private copy is confirmed, remove `assets/Teetop Orb Academy - Student_Handbook.pdf` from the public website repository. The email function already reads the private Storage copy.
+
+The private bucket is not public. The email function reads the PDF server-side and attaches it to the email.
 
 ## Required one-time email setup
 
